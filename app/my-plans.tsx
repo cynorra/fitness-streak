@@ -106,7 +106,7 @@ export default function MyPlans() {
       <AmbientBackground />
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Ionicons name="arrow-back" size={24} color="#fff" />
+          <Ionicons name="arrow-back" size={24} color="#1F2A24" />
         </TouchableOpacity>
         <Text style={styles.title}>{t('dietitianCare.my_plans')}</Text>
       </View>

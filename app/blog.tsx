@@ -161,7 +161,7 @@ export default function BlogScreen() {
             router.back();
           }}
         >
-          <Ionicons name="arrow-back" size={24} color="#fff" />
+          <Ionicons name="arrow-back" size={24} color="#1F2A24" />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>{t('blog.title')}</Text>
 
@@ -395,7 +395,7 @@ const styles = StyleSheet.create({
   detailTitle: { color: '#1F2A24', fontSize: 20, fontWeight: '900', lineHeight: 26 },
   detailMeta: { color: '#6B7468', fontSize: 12 },
   detailDivider: { height: 1, backgroundColor: '#F1ECE3', marginVertical: 8 },
-  detailBody: { color: '#cbd5e1', fontSize: 14, lineHeight: 22 },
+  detailBody: { color: '#3F4A43', fontSize: 14, lineHeight: 22 },
   label: { color: '#6B7468', fontSize: 10, fontWeight: '900', letterSpacing: 1, marginTop: 4 },
   input: {
     backgroundColor: '#F1ECE3',

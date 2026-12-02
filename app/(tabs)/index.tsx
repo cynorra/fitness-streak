@@ -1,15 +1,4 @@
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View, RefreshControl } from 'react-native';
-import Animated, {
-  useSharedValue,
-  useAnimatedStyle,
-  withSpring,
-  withTiming,
-  withDelay,
-  Easing,
-  FadeInDown,
-  FadeInUp,
-  ZoomIn,
-} from 'react-native-reanimated';
 import { useAuth } from '../../lib/auth';
 import { useEffect, useState, useCallback } from 'react';
 import { useRouter } from 'expo-router';
@@ -19,19 +8,11 @@ import { format, parseISO, subDays } from 'date-fns';
 import { useTranslation } from '../../lib/i18n/i18n';
 import { getDateLocale } from '../../lib/i18n/dateUtils';
 import { displayWorkoutType } from '../../lib/workoutTypes';
-import AnimatedStreakNumber from '../../components/AnimatedStreakNumber';
-import StreakFitLogo from '../../components/StreakFitLogo';
 import AdMobBanner from '../../components/AdMobBanner';
 import FeaturedDietitians from '../../components/FeaturedDietitians';
 import * as Haptics from 'expo-haptics';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import AppIcon from '../../components/AppIcon';
-import AmbientBackground from '../../components/AmbientBackground';
-import GradientCard from '../../components/GradientCard';
-import { LinearGradient } from 'expo-linear-gradient';
-import PressableScale from '../../components/PressableScale';
-
-const AnimatedTouchable = Animated.createAnimatedComponent(TouchableOpacity);
+import { theme } from '../../lib/theme';
 
 export default function StreakHome() {
   const { profile, refreshProfile } = useAuth();
@@ -41,29 +22,6 @@ export default function StreakHome() {
   const [weekWorkouts, setWeekWorkouts] = useState<Workout[]>([]);
   const [refreshing, setRefreshing] = useState(false);
   const dateLocale = getDateLocale(locale);
-
-  // FAB animasyonu
-  const fabScale = useSharedValue(0);
-  const fabRotate = useSharedValue(0);
-
-  useEffect(() => {
-    fabScale.value = withDelay(400, withSpring(1, { damping: 12, stiffness: 150 }));
-  }, []);
-
-  const fabStyle = useAnimatedStyle(() => ({
-    transform: [
-      { scale: fabScale.value },
-      { rotate: `${fabRotate.value}deg` },
-    ],
-  }));
-
-  const handleFabPress = () => {
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-    fabRotate.value = withSpring(45, { damping: 8 }, () => {
-      fabRotate.value = withSpring(0, { damping: 8 });
-    });
-    router.push('/log' as any);
-  };
 
   const loadWeek = useCallback(async () => {
     if (!profile) return;
@@ -123,444 +81,272 @@ export default function StreakHome() {
     ? t('dashboard.streak_serious')
     : t('dashboard.streak_legend');
 
+  const hour = new Date().getHours();
+  const salutation = hour < 12 ? t('home.good_morning') : hour < 18 ? t('home.good_afternoon') : t('home.good_evening');
+  const firstName = (profile?.display_name || profile?.username || '').split(' ')[0];
+  const initial = (firstName[0] || '?').toUpperCase();
+  const isDietitian = profile?.role === 'dietitian';
+  const todayStr = format(new Date(), 'yyyy-MM-dd');
+  const go = (path: string) => {
+    Haptics.selectionAsync();
+    router.push(path as any);
+  };
+
+  const exploreRows: { icon: keyof typeof Ionicons.glyphMap; title: string; sub?: string; path: string }[] = [
+    { icon: 'timer-outline', title: t('home.fasting'), sub: t('home.fasting_sub'), path: '/fasting' },
+    { icon: 'stats-chart-outline', title: t('home.analytics'), sub: t('home.analytics_sub'), path: '/analytics' },
+    { icon: 'trophy-outline', title: t('home.leaderboard'), path: '/leaderboard' },
+    { icon: 'flag-outline', title: t('home.challenges'), path: '/challenges' },
+    { icon: 'bulb-outline', title: t('learn.link'), path: '/learn' },
+    { icon: 'book-outline', title: t('home.blog'), sub: t('home.blog_sub'), path: '/blog' },
+    { icon: 'location-outline', title: t('home.gps'), sub: t('home.gps_sub'), path: '/tracker' },
+    { icon: 'barbell-outline', title: t('home.gyms'), sub: t('home.gyms_sub'), path: '/gyms' },
+  ];
+
+  const toolRows: { icon: keyof typeof Ionicons.glyphMap; title: string; sub?: string; path: string }[] = [
+    { icon: 'people-outline', title: t('home.tool_clients'), sub: t('home.tool_clients_sub'), path: '/dietitian/clients' },
+    { icon: 'calendar-outline', title: t('home.tool_appts'), path: '/appointments' },
+    { icon: 'time-outline', title: t('home.tool_avail'), path: '/dietitian/availability' },
+    { icon: 'document-text-outline', title: t('home.tool_templates'), path: '/dietitian/templates' },
+    { icon: 'chatbubble-ellipses-outline', title: t('home.tool_messages'), path: '/messages' },
+  ];
+
+  const renderRows = (rows: typeof exploreRows) => (
+    <View style={styles.listCard}>
+      {rows.map((r, i) => (
+        <TouchableOpacity
+          key={r.path}
+          activeOpacity={0.6}
+          onPress={() => go(r.path)}
+          style={[styles.row, i > 0 && styles.rowDivider]}
+        >
+          <View style={styles.rowIcon}>
+            <Ionicons name={r.icon} size={19} color={theme.primary} />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.rowTitle}>{r.title}</Text>
+            {!!r.sub && <Text style={styles.rowSub}>{r.sub}</Text>}
+          </View>
+          <Ionicons name="chevron-forward" size={18} color={theme.textFaint} />
+        </TouchableOpacity>
+      ))}
+    </View>
+  );
+
+  const streakCard = (
+    <View style={styles.card}>
+      <View style={styles.streakTop}>
+        <View style={styles.flameWrap}>
+          <Ionicons name="flame" size={22} color={streak > 0 ? theme.accent : theme.textFaint} />
+        </View>
+        <View style={{ flex: 1 }}>
+          <Text style={styles.streakTitle}>
+            {streak > 0 ? t('home.streak_days', { n: streak }) : greeting}
+          </Text>
+          {streak > 0 && (
+            <Text style={styles.streakSub}>
+              {t('home.streak_best', { n: Math.max(profile?.longest_streak ?? 0, streak) })}
+            </Text>
+          )}
+        </View>
+      </View>
+      <View style={styles.weekStrip}>
+        {last7Days.map(({ date, dateStr, hasWorkout }) => {
+          const isToday = dateStr === todayStr;
+          return (
+            <View key={dateStr} style={styles.dayCol}>
+              <Text style={[styles.dayLabel, isToday && { color: theme.text }]}>
+                {format(date, 'EEEEE', { locale: dateLocale })}
+              </Text>
+              <View style={[styles.dayDot, hasWorkout && styles.dayDotActive, isToday && !hasWorkout && styles.dayDotToday]}>
+                {hasWorkout ? (
+                  <Ionicons name="checkmark" size={16} color={theme.onPrimary} />
+                ) : (
+                  <Text style={[styles.dayNum, isToday && { color: theme.text }]}>{format(date, 'd')}</Text>
+                )}
+              </View>
+            </View>
+          );
+        })}
+      </View>
+    </View>
+  );
+
+  const quickLog = (
+    <View>
+      <Text style={styles.sectionLabel}>{t('home.today')}</Text>
+      <View style={styles.quickRow}>
+        {([
+          ['restaurant-outline', t('home.log_meal'), '/nutrition/log'],
+          ['barbell-outline', t('home.log_workout'), '/log'],
+          ['water-outline', t('home.log_water'), '/water'],
+        ] as const).map(([icon, label, path]) => (
+          <TouchableOpacity key={path} activeOpacity={0.7} style={styles.quickTile} onPress={() => go(path)}>
+            <Ionicons name={icon} size={24} color={theme.primary} />
+            <Text style={styles.quickLabel}>{label}</Text>
+          </TouchableOpacity>
+        ))}
+      </View>
+    </View>
+  );
+
   return (
     <View style={styles.root}>
-      <AmbientBackground />
       <ScrollView
         style={styles.container}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#2E7D5B" />}
+        contentContainerStyle={{ paddingTop: insets.top + 16, paddingBottom: 48, gap: 20 }}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={theme.primary} />}
         showsVerticalScrollIndicator={false}
       >
         {/* Header */}
-        <Animated.View entering={FadeInDown.duration(400).springify()} style={[styles.header, { paddingTop: insets.top + 20 }]}>
-          <View style={styles.logoRow}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, flex: 1 }}>
-              <StreakFitLogo size={36} animated />
-              <Text style={styles.logoText} numberOfLines={1} adjustsFontSizeToFit>
-                DIETITIAN<Text style={{ color: '#C96A12' }}>FIT</Text>
-              </Text>
-            </View>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-              <TouchableOpacity
-                onPress={() => {
-                  Haptics.selectionAsync();
-                  router.push('/(tabs)/notifications' as any);
-                }}
-                style={styles.msgBtn}
-              >
-                <Ionicons name="notifications-outline" size={20} color="#C96A12" />
-              </TouchableOpacity>
-              <TouchableOpacity
-                onPress={() => {
-                  Haptics.selectionAsync();
-                  router.push('/messages' as any);
-                }}
-                style={styles.msgBtn}
-              >
-                <Ionicons name="paper-plane-outline" size={20} color="#C96A12" />
-              </TouchableOpacity>
-            </View>
+        <View style={[styles.header, styles.pad]}>
+          <TouchableOpacity activeOpacity={0.8} onPress={() => go('/(tabs)/profile')} style={styles.avatar}>
+            <Text style={styles.avatarText}>{initial}</Text>
+          </TouchableOpacity>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.hello} numberOfLines={1}>{salutation}, {firstName}</Text>
+            <Text style={styles.date}>{format(new Date(), 'EEEE, d MMMM', { locale: dateLocale })}</Text>
           </View>
-          <Text style={styles.hello}>
-            {t('common.hello')}, {profile?.display_name?.toUpperCase() || profile?.username?.toUpperCase()}
-          </Text>
-        </Animated.View>
-
-        {/* Streak Kartı */}
-        <Animated.View
-          entering={FadeInUp.delay(100).duration(500).springify()}
-          style={styles.streakCard}
-        >
-          <GradientCard radius={20} padding={22} accent="#2E7D5B" contentStyle={{ alignItems: 'center' }}>
-            <AnimatedStreakNumber streak={streak} />
-            <Animated.View
-              entering={FadeInDown.delay(300).duration(400)}
-              style={styles.greetingBox}
-            >
-              <Text style={styles.greeting}>{greeting.toUpperCase()}</Text>
-            </Animated.View>
-          </GradientCard>
-        </Animated.View>
-
-        {/* Dietitian overview */}
-        {profile?.role === 'dietitian' && dtStats && (
-          <Animated.View entering={FadeInUp.delay(150).duration(450).springify()} style={{ paddingHorizontal: 16, marginBottom: 20 }}>
-            <PressableScale onPress={() => router.push('/dietitian/clients' as any)}>
-              <GradientCard accent="#2E7D5B" padding={18}>
-                <View style={styles.dtHeader}>
-                  <AppIcon name="medkit" color="#2E7D5B" size={40} />
-                  <View style={{ flex: 1 }}>
-                    <Text style={styles.dtTitle}>{t('home.dt_title')}</Text>
-                    <Text style={styles.dtSub}>
-                      {dtStats.pending > 0 ? t('home.dt_pending', { n: dtStats.pending }) : t('home.dt_none')}
-                    </Text>
-                  </View>
-                  <Ionicons name="chevron-forward" size={20} color="#2E7D5B" />
-                </View>
-                <View style={styles.dtRow}>
-                  <View style={styles.dtCell}>
-                    <Text style={[styles.dtValue, dtStats.pending > 0 && { color: '#f59e0b' }]}>{dtStats.pending}</Text>
-                    <Text style={styles.dtLabel}>{t('home.dt_requests')}</Text>
-                  </View>
-                  <View style={styles.dtCell}>
-                    <Text style={styles.dtValue}>{dtStats.clients}</Text>
-                    <Text style={styles.dtLabel}>{t('home.dt_clients')}</Text>
-                  </View>
-                  <TouchableOpacity style={styles.dtCell} onPress={() => router.push('/appointments' as any)}>
-                    <Text style={styles.dtValue}>{dtStats.appts}</Text>
-                    <Text style={styles.dtLabel}>{t('home.dt_appts')}</Text>
-                  </TouchableOpacity>
-                </View>
-              </GradientCard>
-            </PressableScale>
-          </Animated.View>
-        )}
-
-        {/* Dietitian side promo (clients only) */}
-        {profile && profile.role !== 'dietitian' && (
-          <Animated.View entering={FadeInUp.delay(160).duration(450).springify()}>
-            <FeaturedDietitians userId={profile.id} />
-          </Animated.View>
-        )}
-
-        {/* Haftalık Şerit */}
-        <Animated.View
-          entering={FadeInUp.delay(200).duration(450).springify()}
-          style={styles.weekStrip}
-        >
-          {last7Days.map(({ date, dateStr, hasWorkout }, idx) => (
-            <Animated.View
-              key={dateStr}
-              entering={ZoomIn.delay(250 + idx * 50).springify()}
-              style={styles.dayCol}
-            >
-              <Text style={styles.dayLabel}>
-                {format(date, 'EEEEE', { locale: dateLocale })}
-              </Text>
-              <View style={[styles.dayDot, hasWorkout && styles.dayDotActive]}>
-                {hasWorkout && <Text style={styles.checkmark}>✓</Text>}
-              </View>
-              <Text style={styles.dayNum}>{format(date, 'd')}</Text>
-            </Animated.View>
-          ))}
-        </Animated.View>
-
-        {/* 2026 Athletic Performance Widgets: Today's Focus & Quick Action */}
-        <Animated.View
-          entering={FadeInUp.delay(300).duration(450).springify()}
-          style={styles.performanceRow}
-        >
-          {/* Quick Workout Launcher */}
-          <GradientCard style={{ flex: 1.1 }} accent="#C96A12" padding={18}>
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-              <View style={styles.badgePill}>
-                <View style={[styles.pulseDot, { backgroundColor: '#C96A12' }]} />
-                <Text style={styles.badgePillText}>DAILY TARGET</Text>
-              </View>
-              <Ionicons name="flash" size={16} color="#C96A12" />
-            </View>
-            <Text style={styles.targetTitle}>
-              {weekWorkouts.length > 0 ? `${weekWorkouts.length} Logged This Week` : '30 Min Target'}
-            </Text>
-            <Text style={styles.targetSub}>
-              {streak > 0 ? `${streak} Day Momentum Active` : 'Log workout to ignite streak'}
-            </Text>
-            <TouchableOpacity
-              style={styles.quickStartBtn}
-              onPress={() => {
-                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-                router.push('/log' as any);
-              }}
-            >
-              <Text style={styles.quickStartText}>+ QUICK LOG</Text>
-              <Ionicons name="arrow-forward" size={14} color="#000" />
-            </TouchableOpacity>
-          </GradientCard>
-
-          {/* Athletic Consistency / Record Dial */}
-          <GradientCard style={{ flex: 0.9 }} accent="#2E7D5B" padding={18}>
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-              <Text style={styles.metricLabel}>BEST RECORD</Text>
-              <Ionicons name="trophy-outline" size={16} color="#2E7D5B" />
-            </View>
-            <Text style={styles.metricBigNum}>{profile?.longest_streak ?? 0}</Text>
-            <Text style={styles.metricUnit}>DAYS PEAK</Text>
-            <View style={styles.metricDivider} />
-            <Text style={styles.metricSub}>
-              {weekWorkouts.length} sessions in last 7 days
-            </Text>
-          </GradientCard>
-        </Animated.View>
-
-        {/* AdMob Banner */}
-        <View style={{ paddingHorizontal: 16, marginBottom: 16 }}>
-          <AdMobBanner />
+          <TouchableOpacity style={styles.iconBtn} onPress={() => go('/(tabs)/notifications')}>
+            <Ionicons name="notifications-outline" size={21} color={theme.text} />
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.iconBtn} onPress={() => go('/messages')}>
+            <Ionicons name="chatbubble-ellipses-outline" size={21} color={theme.text} />
+          </TouchableOpacity>
         </View>
 
-        {/* Gamification Links */}
-        <Animated.View
-          entering={FadeInUp.delay(350).duration(450).springify()}
-          style={styles.gamificationRow}
-        >
-          <PressableScale index={0} 
-            style={styles.gamificationCard}
-            onPress={() => router.push('/leaderboard' as any)}
-          >
-            <AppIcon name="trophy" color="#eab308" size={44} style={{ marginBottom: 8 }} />
-            <Text style={styles.gamificationLabel}>{t('home.leaderboard')}</Text>
-          </PressableScale>
-          <PressableScale index={1} 
-            style={styles.gamificationCard}
-            onPress={() => router.push('/challenges' as any)}
-          >
-            <AppIcon name="locate" color="#ef4444" size={44} style={{ marginBottom: 8 }} />
-            <Text style={styles.gamificationLabel}>{t('home.challenges')}</Text>
-          </PressableScale>
-        </Animated.View>
+        {isDietitian ? (
+          <>
+            {/* Dietitian overview */}
+            {dtStats && (
+              <View style={styles.pad}>
+                <TouchableOpacity activeOpacity={0.8} style={styles.card} onPress={() => go('/dietitian/clients')}>
+                  <View style={styles.dtHead}>
+                    <View style={{ flex: 1 }}>
+                      <Text style={styles.dtTitle}>{t('home.dt_title')}</Text>
+                      <Text style={styles.dtSub}>
+                        {dtStats.pending > 0 ? t('home.dt_pending', { n: dtStats.pending }) : t('home.dt_none')}
+                      </Text>
+                    </View>
+                    <Ionicons name="chevron-forward" size={18} color={theme.textFaint} />
+                  </View>
+                  <View style={styles.dtRow}>
+                    <View style={styles.dtCell}>
+                      <Text style={[styles.dtValue, dtStats.pending > 0 && { color: theme.accent }]}>{dtStats.pending}</Text>
+                      <Text style={styles.dtLabel}>{t('home.dt_requests')}</Text>
+                    </View>
+                    <View style={styles.dtCell}>
+                      <Text style={styles.dtValue}>{dtStats.clients}</Text>
+                      <Text style={styles.dtLabel}>{t('home.dt_clients')}</Text>
+                    </View>
+                    <View style={styles.dtCell}>
+                      <Text style={styles.dtValue}>{dtStats.appts}</Text>
+                      <Text style={styles.dtLabel}>{t('home.dt_appts')}</Text>
+                    </View>
+                  </View>
+                </TouchableOpacity>
+              </View>
+            )}
+            <View style={styles.pad}>
+              <Text style={styles.sectionLabel}>{t('home.your_tools')}</Text>
+              {renderRows(toolRows)}
+            </View>
+            <View style={styles.pad}>{streakCard}</View>
+            <View style={styles.pad}>{quickLog}</View>
+          </>
+        ) : (
+          <>
+            <View style={styles.pad}>{streakCard}</View>
+            <View style={styles.pad}>{quickLog}</View>
+            {profile && <FeaturedDietitians userId={profile.id} />}
+          </>
+        )}
 
-        {/* Growth links: share card + learn feed */}
-        <Animated.View
-          entering={FadeInUp.delay(365).duration(450).springify()}
-          style={[styles.gamificationRow, { marginTop: 10 }]}
-        >
-          <PressableScale index={2}
-            style={styles.gamificationCard}
-            onPress={() => router.push('/share-card' as any)}
-          >
-            <AppIcon name="camera" color="#ec4899" size={44} style={{ marginBottom: 8 }} />
-            <Text style={styles.gamificationLabel}>{t('share.link')}</Text>
-          </PressableScale>
-          <PressableScale index={3}
-            style={styles.gamificationCard}
-            onPress={() => router.push('/learn' as any)}
-          >
-            <AppIcon name="bulb" color="#facc15" size={44} style={{ marginBottom: 8 }} />
-            <Text style={styles.gamificationLabel}>{t('learn.link')}</Text>
-          </PressableScale>
-        </Animated.View>
-
-        {/* Quick Feature Modules Grid */}
-        <Animated.View
-          entering={FadeInUp.delay(380).duration(450).springify()}
-          style={styles.quickModulesSection}
-        >
-          <Text style={styles.sectionTitle}>{t('home.quick')}</Text>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.modulesScroll}>
-            <PressableScale index={4}
-              style={[styles.moduleCard, { borderColor: '#38bdf840' }]}
-              onPress={() => {
-                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-                router.push('/water' as any);
-              }}
-            >
-              <AppIcon name="water" color="#38bdf8" size={48} style={{ marginBottom: 6 }} />
-              <Text style={styles.moduleTitle}>{t('home.water')}</Text>
-              <Text style={styles.moduleSub}>{t('home.water_sub')}</Text>
-            </PressableScale>
-
-            <PressableScale index={5}
-              style={[styles.moduleCard, { borderColor: '#f9731640' }]}
-              onPress={() => {
-                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-                router.push('/fasting' as any);
-              }}
-            >
-              <AppIcon name="timer" color="#f97316" size={48} style={{ marginBottom: 6 }} />
-              <Text style={styles.moduleTitle}>{t('home.fasting')}</Text>
-              <Text style={styles.moduleSub}>{t('home.fasting_sub')}</Text>
-            </PressableScale>
-
-            <PressableScale index={6}
-              style={[styles.moduleCard, { borderColor: '#3b82f640' }]}
-              onPress={() => {
-                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-                router.push('/analytics' as any);
-              }}
-            >
-              <AppIcon name="stats-chart" color="#3b82f6" size={48} style={{ marginBottom: 6 }} />
-              <Text style={styles.moduleTitle}>{t('home.analytics')}</Text>
-              <Text style={styles.moduleSub}>{t('home.analytics_sub')}</Text>
-            </PressableScale>
-
-            <PressableScale index={7}
-              style={[styles.moduleCard, { borderColor: '#10b98140' }]}
-              onPress={() => {
-                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-                router.push('/tracker' as any);
-              }}
-            >
-              <AppIcon name="location" color="#2E7D5B" size={48} style={{ marginBottom: 6 }} />
-              <Text style={styles.moduleTitle}>{t('home.gps')}</Text>
-              <Text style={styles.moduleSub}>{t('home.gps_sub')}</Text>
-            </PressableScale>
-
-            <PressableScale index={8}
-              style={[styles.moduleCard, { borderColor: '#ec489940' }]}
-              onPress={() => {
-                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-                router.push('/blog' as any);
-              }}
-            >
-              <AppIcon name="book" color="#ec4899" size={48} style={{ marginBottom: 6 }} />
-              <Text style={styles.moduleTitle}>{t('home.blog')}</Text>
-              <Text style={styles.moduleSub}>{t('home.blog_sub')}</Text>
-            </PressableScale>
-
-            <PressableScale index={9}
-              style={[styles.moduleCard, { borderColor: '#eab30840' }]}
-              onPress={() => {
-                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-                router.push('/gyms' as any);
-              }}
-            >
-              <AppIcon name="barbell" color="#a855f7" size={48} style={{ marginBottom: 6 }} />
-              <Text style={styles.moduleTitle}>{t('home.gyms')}</Text>
-              <Text style={styles.moduleSub}>{t('home.gyms_sub')}</Text>
-            </PressableScale>
-          </ScrollView>
-        </Animated.View>
-
-        {/* Son Antrenmanlar */}
+        {/* Recent workouts */}
         {weekWorkouts.length > 0 && (
-          <Animated.View
-            entering={FadeInUp.delay(400).duration(450).springify()}
-            style={styles.recentSection}
-          >
+          <View style={styles.pad}>
             <View style={styles.sectionHeader}>
-              <Text style={styles.sectionTitle}>{t('dashboard.recent_workouts')}</Text>
-              <TouchableOpacity onPress={() => router.push('/history' as any)}>
+              <Text style={[styles.sectionLabel, { marginBottom: 0 }]}>{t('dashboard.recent_workouts')}</Text>
+              <TouchableOpacity onPress={() => go('/history')}>
                 <Text style={styles.seeAllText}>{t('dashboard.see_all')}</Text>
               </TouchableOpacity>
             </View>
-            {weekWorkouts.slice(0, 5).map((w, idx) => (
-              <Animated.View
-                key={w.id}
-                entering={FadeInDown.delay(450 + idx * 60).duration(350).springify()}
-                style={styles.workoutRow}
-              >
-                <View>
-                  <Text style={styles.workoutType}>{displayWorkoutType(w.workout_type, t)}</Text>
-                  <Text style={styles.workoutDate}>
-                    {format(parseISO(w.logged_at), 'd MMM • HH:mm', { locale: dateLocale })}
+            <View style={styles.listCard}>
+              {weekWorkouts.slice(0, 4).map((w, i) => (
+                <View key={w.id} style={[styles.row, i > 0 && styles.rowDivider]}>
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.rowTitle}>{displayWorkoutType(w.workout_type, t)}</Text>
+                    <Text style={styles.rowSub}>{format(parseISO(w.logged_at), 'd MMM, HH:mm', { locale: dateLocale })}</Text>
+                  </View>
+                  <Text style={styles.duration}>
+                    {w.duration_minutes} {t('common.minutes_abbr')}
                   </Text>
                 </View>
-                <Text style={styles.workoutDuration}>
-                  {w.duration_minutes} {t('common.minutes_abbr')}
-                </Text>
-              </Animated.View>
-            ))}
-          </Animated.View>
+              ))}
+            </View>
+          </View>
         )}
 
-        <View style={{ height: 120 }} />
-      </ScrollView>
+        {!isDietitian && (
+          <View style={styles.pad}>
+            <Text style={styles.sectionLabel}>{t('home.explore')}</Text>
+            {renderRows(exploreRows)}
+          </View>
+        )}
 
-      {/* Floating Action Button — animasyonlu */}
-      <AnimatedTouchable style={[styles.fab, fabStyle]} onPress={handleFabPress}>
-        <View style={styles.fabFill}>
-          <Ionicons name="add" size={28} color="#fff" />
+        <View style={styles.pad}>
+          <AdMobBanner />
         </View>
-      </AnimatedTouchable>
+      </ScrollView>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#FAF7F2' },
-  container: { flex: 1, backgroundColor: 'transparent' },
-  header: { padding: 24, gap: 12 },
-  logoRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
-  msgBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: 'rgba(46,125,91,0.1)', justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: 'rgba(46,125,91,0.3)' },
-  msgIcon: { fontSize: 20 },
-  logoBox: { width: 32, height: 32, backgroundColor: '#2E7D5B', borderRadius: 8, justifyContent: 'center', alignItems: 'center' },
-  logoLetter: { color: '#fff', fontWeight: '900', fontSize: 18 },
-  logoText: { color: '#1F2A24', fontSize: 22, fontWeight: '900', letterSpacing: -1.5 },
-  hello: { color: '#6B7468', fontSize: 11, fontWeight: '900', letterSpacing: 2 },
-  streakCard: { margin: 16 },
-  dtHeader: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  dtTitle: { color: '#1F2A24', fontSize: 15, fontWeight: '900' },
-  dtSub: { color: '#6B7468', fontSize: 12, fontWeight: '600', marginTop: 2 },
-  dtRow: { flexDirection: 'row', marginTop: 16, gap: 8 },
-  dtCell: { flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: 14, backgroundColor: '#FFFFFF' },
-  dtValue: { color: '#1F2A24', fontSize: 24, fontWeight: '900' },
-  dtLabel: { color: '#6B7468', fontSize: 9, fontWeight: '800', letterSpacing: 1, textTransform: 'uppercase', marginTop: 2 },
-  greetingBox: {
-    marginTop: 24, paddingVertical: 8, paddingHorizontal: 16,
-    backgroundColor: '#F1ECE3', borderRadius: 12, borderWidth: 1, borderColor: '#E6E0D6',
-  },
-  greeting: { color: '#1F2A24', fontSize: 10, fontWeight: '900', letterSpacing: 1, textAlign: 'center' },
-  weekStrip: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 16, marginBottom: 24 },
-  dayCol: { alignItems: 'center', flex: 1 },
-  dayLabel: { color: '#9AA195', fontSize: 10, fontWeight: '900', marginBottom: 8, textTransform: 'uppercase', letterSpacing: 1 },
-  dayDot: {
-    width: 40, height: 40, borderRadius: 12,
-    backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E6E0D6',
-    justifyContent: 'center', alignItems: 'center',
-  },
-  dayDotActive: {
-    backgroundColor: '#2E7D5B', borderColor: '#2E7D5B',
-    shadowColor: '#2E7D5B', shadowOpacity: 0, shadowRadius: 12, shadowOffset: { width: 0, height: 4 },
-  },
-  checkmark: { color: '#fff', fontWeight: '900', fontSize: 18 },
-  dayNum: { color: '#6B7468', fontSize: 10, fontWeight: '900', marginTop: 6 },
-  performanceRow: { flexDirection: 'row', paddingHorizontal: 16, gap: 12, marginBottom: 28 },
-  badgePill: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: 'rgba(255,122,0,0.12)', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 12 },
-  pulseDot: { width: 5, height: 5, borderRadius: 2.5 },
-  badgePillText: { color: '#C96A12', fontSize: 9, fontWeight: '800', letterSpacing: 1 },
-  targetTitle: { color: '#1F2A24', fontSize: 16, fontWeight: '900', letterSpacing: -0.5, marginBottom: 4 },
-  targetSub: { color: '#78716c', fontSize: 11, fontWeight: '600', marginBottom: 14, lineHeight: 15 },
-  quickStartBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, backgroundColor: '#C96A12', paddingVertical: 9, paddingHorizontal: 12, borderRadius: 12 },
-  quickStartText: { color: '#000000', fontSize: 11, fontWeight: '900', letterSpacing: 0.5 },
-  metricLabel: { color: '#6B7468', fontSize: 9, fontWeight: '800', letterSpacing: 1.5, textTransform: 'uppercase' },
-  metricBigNum: { color: '#2E7D5B', fontSize: 32, fontWeight: '900', letterSpacing: -1.5, marginTop: 4, fontVariant: ['tabular-nums'] },
-  metricUnit: { color: '#6B7468', fontSize: 9, fontWeight: '800', letterSpacing: 1, textTransform: 'uppercase' },
-  metricDivider: { height: 1, backgroundColor: '#FFFFFF', marginVertical: 8 },
-  metricSub: { color: '#6B7468', fontSize: 10, fontWeight: '600', lineHeight: 14 },
-  statsRow: { flexDirection: 'row', paddingHorizontal: 16, gap: 12, marginBottom: 32 },
-  statValue: { color: '#1F2A24', fontSize: 36, fontWeight: '900', letterSpacing: -2, marginTop: 6 },
-  statLabel: { color: '#6B7468', fontSize: 9, fontWeight: '900', marginTop: 4, textTransform: 'uppercase', letterSpacing: 1.5 },
-  
-  gamificationRow: { flexDirection: 'row', paddingHorizontal: 16, gap: 12, marginBottom: 32 },
-  gamificationCard: {
-    flex: 1, backgroundColor: '#FFFFFF', padding: 20,
-    borderRadius: 22, borderWidth: 1, borderColor: '#E6E0D6',
-    alignItems: 'center', justifyContent: 'center',
-  },
-  gamificationIcon: { fontSize: 28, marginBottom: 8 },
-  gamificationLabel: { color: '#2E7D5B', fontSize: 11, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 1, textAlign: 'center' },
+  root: { flex: 1, backgroundColor: theme.bg },
+  container: { flex: 1 },
+  pad: { paddingHorizontal: 20 },
+  header: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  avatar: { width: 44, height: 44, borderRadius: 22, backgroundColor: theme.primary, alignItems: 'center', justifyContent: 'center' },
+  avatarText: { color: theme.onPrimary, fontSize: 18, fontWeight: '700' },
+  hello: { color: theme.text, fontSize: 18, fontWeight: '700' },
+  date: { color: theme.textMuted, fontSize: 13, marginTop: 1, textTransform: 'capitalize' },
+  iconBtn: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.surface, borderWidth: 1, borderColor: theme.border },
 
-  recentSection: { paddingHorizontal: 16, paddingBottom: 40 },
-  quickModulesSection: { paddingHorizontal: 16, marginBottom: 32 },
-  modulesScroll: { gap: 12, paddingRight: 16 },
-  moduleCard: {
-    width: 124,
-    height: 124,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 26,
-    borderWidth: 1,
-    padding: 14,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  moduleIcon: { fontSize: 32, marginBottom: 6 },
-  moduleTitle: { color: '#1F2A24', fontSize: 12, fontWeight: '900', textAlign: 'center' },
-  moduleSub: { color: '#6B7468', fontSize: 9, fontWeight: '700', marginTop: 2, textAlign: 'center' },
-  sectionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 },
-  sectionTitle: { color: '#6B7468', fontSize: 10, fontWeight: '900', letterSpacing: 3, textTransform: 'uppercase' },
-  seeAllText: { color: '#2E7D5B', fontSize: 10, fontWeight: '900', letterSpacing: 1 },
-  workoutRow: {
-    backgroundColor: '#FFFFFF', padding: 20, borderRadius: 22,
-    marginBottom: 12, flexDirection: 'row',
-    justifyContent: 'space-between', alignItems: 'center',
-    borderWidth: 1, borderColor: '#E6E0D6',
-  },
-  workoutType: { color: '#1F2A24', fontSize: 15, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.5 },
-  workoutDate: { color: '#9AA195', fontSize: 11, fontWeight: '700', marginTop: 2 },
-  workoutDuration: { color: '#2E7D5B', fontSize: 18, fontWeight: '900', letterSpacing: -0.5 },
-  fab: {
-    position: 'absolute', bottom: 20, right: 20,
-    width: 56, height: 56, borderRadius: 28,
-  },
-  fabFill: { width: 56, height: 56, borderRadius: 28, justifyContent: 'center', alignItems: 'center', backgroundColor: '#2E7D5B' },
-  fabIcon: { color: '#fff', fontSize: 32, fontWeight: '900', marginTop: -2 },
+  card: { backgroundColor: theme.surface, borderRadius: 18, borderWidth: 1, borderColor: theme.border, padding: 18 },
+  streakTop: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  flameWrap: { width: 42, height: 42, borderRadius: 21, backgroundColor: '#FBEBD7', alignItems: 'center', justifyContent: 'center' },
+  streakTitle: { color: theme.text, fontSize: 20, fontWeight: '700' },
+  streakSub: { color: theme.textMuted, fontSize: 13, marginTop: 2 },
+  weekStrip: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 18 },
+  dayCol: { alignItems: 'center', flex: 1, gap: 6 },
+  dayLabel: { color: theme.textFaint, fontSize: 12, fontWeight: '600', textTransform: 'uppercase' },
+  dayDot: { width: 36, height: 36, borderRadius: 18, backgroundColor: theme.surfaceAlt, alignItems: 'center', justifyContent: 'center' },
+  dayDotActive: { backgroundColor: theme.primary },
+  dayDotToday: { backgroundColor: theme.surface, borderWidth: 1.5, borderColor: theme.primary },
+  dayNum: { color: theme.textMuted, fontSize: 13, fontWeight: '600' },
+
+  sectionLabel: { color: theme.textMuted, fontSize: 13, fontWeight: '700', marginBottom: 10 },
+  sectionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 },
+  seeAllText: { color: theme.primary, fontSize: 13, fontWeight: '600' },
+
+  quickRow: { flexDirection: 'row', gap: 10 },
+  quickTile: { flex: 1, backgroundColor: theme.surface, borderRadius: 16, borderWidth: 1, borderColor: theme.border, paddingVertical: 16, alignItems: 'center', gap: 8 },
+  quickLabel: { color: theme.text, fontSize: 13, fontWeight: '600' },
+
+  listCard: { backgroundColor: theme.surface, borderRadius: 18, borderWidth: 1, borderColor: theme.border, overflow: 'hidden' },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 13, paddingHorizontal: 16 },
+  rowDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: theme.border },
+  rowIcon: { width: 36, height: 36, borderRadius: 10, backgroundColor: theme.primaryTint, alignItems: 'center', justifyContent: 'center' },
+  rowTitle: { color: theme.text, fontSize: 15, fontWeight: '600' },
+  rowSub: { color: theme.textMuted, fontSize: 12.5, marginTop: 1 },
+  duration: { color: theme.textMuted, fontSize: 14, fontWeight: '600' },
+
+  dtHead: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  dtTitle: { color: theme.text, fontSize: 17, fontWeight: '700' },
+  dtSub: { color: theme.textMuted, fontSize: 13, marginTop: 2 },
+  dtRow: { flexDirection: 'row', marginTop: 14, gap: 8 },
+  dtCell: { flex: 1, alignItems: 'center', paddingVertical: 12, borderRadius: 14, backgroundColor: theme.surfaceAlt },
+  dtValue: { color: theme.text, fontSize: 24, fontWeight: '700' },
+  dtLabel: { color: theme.textMuted, fontSize: 12, fontWeight: '600', marginTop: 2 },
 });

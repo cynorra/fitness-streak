@@ -120,7 +120,7 @@ export default function NotificationSettingsScreen() {
             router.back();
           }}
         >
-          <Ionicons name="arrow-back" size={24} color="#fff" />
+          <Ionicons name="arrow-back" size={24} color="#1F2A24" />
         </TouchableOpacity>
         <View>
           <Text style={styles.headerTitle}>{t('notifSettings.title')}</Text>

@@ -91,7 +91,7 @@ export default function AnalyticsScreen() {
             router.back();
           }}
         >
-          <Ionicons name="arrow-back" size={24} color="#fff" />
+          <Ionicons name="arrow-back" size={24} color="#1F2A24" />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>{t('analytics.title')}</Text>
         <View style={{ width: 44 }} />

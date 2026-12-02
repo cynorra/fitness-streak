@@ -71,7 +71,7 @@ export default function FeaturedDietitians({ userId, variant = 'full' }: { userI
   };
 
   return (
-    <View style={{ marginBottom: 20 }}>
+    <View>
       {variant === 'full' && mine && (
         <View style={{ paddingHorizontal: 16 }}>
           <GradientCard accent="#2E7D5B" padding={18}>
@@ -112,7 +112,7 @@ export default function FeaturedDietitians({ userId, variant = 'full' }: { userI
           <GradientCard accent="#2E7D5B" padding={18}>
             <View style={styles.ctaRow}>
               <View style={styles.ctaIcon}>
-                <Ionicons name="nutrition" size={24} color="#2E7D5B" />
+                <Ionicons name="people-outline" size={22} color="#2E7D5B" />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.ctaTitle}>{t('home.dt_find_title')}</Text>
@@ -157,21 +157,21 @@ export default function FeaturedDietitians({ userId, variant = 'full' }: { userI
 }
 
 const styles = StyleSheet.create({
-  myLabel: { color: '#2E7D5B', fontSize: 11, fontWeight: '900', letterSpacing: 1.5, marginBottom: 10 },
+  myLabel: { color: '#6B7468', fontSize: 13, fontWeight: '700', marginBottom: 10 },
   actionRow: { flexDirection: 'row', gap: 8, marginTop: 14 },
-  actionBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 10, borderRadius: 12, backgroundColor: 'rgba(46,125,91,0.12)' },
-  actionText: { color: '#2E7D5B', fontSize: 12, fontWeight: '800' },
+  actionBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 10, borderRadius: 12, backgroundColor: '#E5F1EA' },
+  actionText: { color: '#1F5C42', fontSize: 13, fontWeight: '600' },
   ctaRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  ctaIcon: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#10b98122', alignItems: 'center', justifyContent: 'center' },
-  ctaTitle: { color: '#1F2A24', fontSize: 16, fontWeight: '900' },
-  ctaSub: { color: '#6B7468', fontSize: 12, fontWeight: '600', marginTop: 2 },
-  stripHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, marginTop: 16, marginBottom: 10 },
-  stripTitle: { color: '#1F2A24', fontSize: 13, fontWeight: '900', letterSpacing: 1 },
-  seeAll: { color: '#2E7D5B', fontSize: 12, fontWeight: '800' },
-  card: { width: 132, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E6E0D6', borderRadius: 18, padding: 12, alignItems: 'center' },
-  avatar: { width: 46, height: 46, borderRadius: 23, backgroundColor: '#10b98130', alignItems: 'center', justifyContent: 'center', marginBottom: 8 },
-  avatarText: { color: '#2E7D5B', fontSize: 18, fontWeight: '900' },
-  name: { color: '#1F2A24', fontSize: 13, fontWeight: '800' },
-  specialty: { color: '#6B7468', fontSize: 11, fontWeight: '600', marginTop: 2, marginBottom: 6 },
-  trust: { fontSize: 11, fontWeight: '800', marginTop: 4 },
+  ctaIcon: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#E5F1EA', alignItems: 'center', justifyContent: 'center' },
+  ctaTitle: { color: '#1F2A24', fontSize: 16, fontWeight: '700' },
+  ctaSub: { color: '#6B7468', fontSize: 13, marginTop: 2, lineHeight: 18 },
+  stripHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, marginTop: 20, marginBottom: 10 },
+  stripTitle: { color: '#6B7468', fontSize: 13, fontWeight: '700' },
+  seeAll: { color: '#2E7D5B', fontSize: 13, fontWeight: '600' },
+  card: { width: 140, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E6E0D6', borderRadius: 16, padding: 14, alignItems: 'center' },
+  avatar: { width: 52, height: 52, borderRadius: 26, backgroundColor: '#E5F1EA', alignItems: 'center', justifyContent: 'center', marginBottom: 10 },
+  avatarText: { color: '#1F5C42', fontSize: 20, fontWeight: '700' },
+  name: { color: '#1F2A24', fontSize: 14, fontWeight: '700' },
+  specialty: { color: '#6B7468', fontSize: 12, marginTop: 2, marginBottom: 6 },
+  trust: { fontSize: 12, fontWeight: '600', marginTop: 4 },
 });

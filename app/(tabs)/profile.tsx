@@ -399,11 +399,11 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     borderWidth: 1,
     borderColor: '#E6E0D6',
-    marginBottom: 24,
+    marginBottom: 10,
     gap: 16,
   },
   menuBtnIcon: { fontSize: 24 },
-  menuBtnText: { color: '#1F2A24', fontSize: 16, fontWeight: '800' },
+  menuBtnText: { color: '#1F2A24', fontSize: 15, fontWeight: '600' },
 
   // Language Selector Styles
   languageContainer: {
@@ -468,7 +468,7 @@ const styles = StyleSheet.create({
   version: { color: '#9AA195', fontSize: 10, fontWeight: '900', textAlign: 'center', marginTop: 48, letterSpacing: 2 },
   editBtn: { marginTop: 16, backgroundColor: '#FFFFFF', paddingHorizontal: 16, paddingVertical: 8, borderRadius: 20, borderWidth: 1, borderColor: '#E6E0D6' },
   editBtnText: { color: '#6B7468', fontSize: 9, fontWeight: '900', letterSpacing: 1 },
-  modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.8)', justifyContent: 'flex-end' },
+  modalOverlay: { flex: 1, backgroundColor: 'rgba(20,28,24,0.45)', justifyContent: 'flex-end' },
   modalContent: { backgroundColor: '#FFFFFF', padding: 32, borderTopLeftRadius: 40, borderTopRightRadius: 40, borderTopWidth: 1, borderTopColor: '#E6E0D6' },
   modalTitle: { color: '#1F2A24', fontSize: 18, fontWeight: '900', marginBottom: 24, letterSpacing: 2 },
   inputGroup: { marginBottom: 24 },

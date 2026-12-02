@@ -120,7 +120,7 @@ export default function UserProfileScreen() {
     <View style={styles.container}>
       <View style={[styles.header, { paddingTop: insets.top + 12 }]}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Ionicons name="arrow-back" size={22} color="#fff" />
+          <Ionicons name="arrow-back" size={22} color="#1F2A24" />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>{t('userProfile.title')}</Text>
         <View style={{ width: 40 }} />

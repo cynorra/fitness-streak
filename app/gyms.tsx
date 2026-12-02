@@ -196,7 +196,7 @@ export default function GymsScreen() {
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Ionicons name="arrow-back" size={24} color="#fff" />
+          <Ionicons name="arrow-back" size={24} color="#1F2A24" />
         </TouchableOpacity>
         <View style={styles.headerTitles}>
           <Text style={styles.headerTitle}>{t('gyms.title')}</Text>
@@ -474,7 +474,7 @@ const styles = StyleSheet.create({
     borderColor: '#10b98140',
     marginBottom: 14,
   },
-  discountText: { color: '#cbd5e1', fontSize: 11, fontWeight: '600' },
+  discountText: { color: '#3F4A43', fontSize: 11, fontWeight: '600' },
   codeText: { color: '#2E7D5B', fontWeight: '900' },
   actionsRow: { flexDirection: 'row', gap: 10 },
   callBtn: {

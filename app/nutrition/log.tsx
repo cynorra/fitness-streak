@@ -171,7 +171,7 @@ export default function NutritionLog() {
       <AmbientBackground />
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Ionicons name="arrow-back" size={22} color="#fff" />
+          <Ionicons name="arrow-back" size={22} color="#1F2A24" />
         </TouchableOpacity>
         <Text style={styles.title}>{t('nutritionLog.title')}</Text>
         <View style={{ width: 44 }} />

@@ -259,7 +259,7 @@ export default function ChatScreen() {
       <AmbientBackground />
       <View style={[styles.header, { paddingTop: insets.top + 16 }]}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Ionicons name="arrow-back" size={22} color="#fff" />
+          <Ionicons name="arrow-back" size={22} color="#1F2A24" />
         </TouchableOpacity>
         <View style={styles.headerInfo}>
           <Text style={styles.headerName}>{otherProfile?.display_name || otherProfile?.username || '...'}</Text>
@@ -298,7 +298,7 @@ export default function ChatScreen() {
 
       <View style={[styles.inputArea, { paddingBottom: insets.bottom + 12 }]}>
         <TouchableOpacity style={styles.attachBtn} onPress={() => sendAttachment('photo')} onLongPress={() => sendAttachment('file')} accessibilityLabel={t('platform.attach')}>
-          <Ionicons name="attach" size={22} color="#fff" />
+          <Ionicons name="attach" size={22} color="#1F2A24" />
         </TouchableOpacity>
         <TextInput
           style={styles.input}

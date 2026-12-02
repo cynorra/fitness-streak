@@ -182,7 +182,7 @@ export default function DietitianClients({ hideBack }: { hideBack?: boolean } = 
       <View style={styles.header}>
         {!hideBack && (
           <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-            <Ionicons name="arrow-back" size={24} color="#fff" />
+            <Ionicons name="arrow-back" size={24} color="#1F2A24" />
           </TouchableOpacity>
         )}
         <View style={styles.headerTitles}>
@@ -599,7 +599,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   actionBtnText: { fontSize: 12, fontWeight: '800' },
-  modalOverlay: { flex: 1, backgroundColor: 'rgba(0, 0, 0, 0.8)', justifyContent: 'center', padding: 20 },
+  modalOverlay: { flex: 1, backgroundColor: 'rgba(20,28,24,0.45)', justifyContent: 'center', padding: 20 },
   modalContent: { padding: 24, maxHeight: '80%' },
   modalHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 },
   modalTitle: { color: '#1F2A24', fontSize: 16, fontWeight: '900' },
@@ -637,6 +637,6 @@ const styles = StyleSheet.create({
   calcBtn: { backgroundColor: '#2E7D5B', padding: 14, borderRadius: 12, alignItems: 'center', marginTop: 16 },
   calcBtnText: { color: '#fff', fontWeight: '900', fontSize: 14 },
   resultBox: { marginTop: 16, backgroundColor: 'rgba(46, 125, 91, 0.1)', padding: 14, borderRadius: 12, gap: 6 },
-  resultRow: { color: '#cbd5e1', fontSize: 12 },
+  resultRow: { color: '#3F4A43', fontSize: 12 },
   resHighlight: { fontWeight: '900', color: '#fff' },
 });

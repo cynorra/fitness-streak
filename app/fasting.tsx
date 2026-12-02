@@ -95,7 +95,7 @@ export default function FastingTrackerScreen() {
             router.back();
           }}
         >
-          <Ionicons name="arrow-back" size={24} color="#fff" />
+          <Ionicons name="arrow-back" size={24} color="#1F2A24" />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>{t('fasting.title')}</Text>
         <View style={{ width: 44 }} />

@@ -136,7 +136,7 @@ export default function ClientMeals() {
       <AmbientBackground />
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()} style={styles.iconBtn}>
-          <Ionicons name="arrow-back" size={24} color="#fff" />
+          <Ionicons name="arrow-back" size={24} color="#1F2A24" />
         </TouchableOpacity>
         <View style={{ flex: 1 }}>
           <Text style={styles.title}>{t('dietitianCare.cm_title')}</Text>
@@ -146,7 +146,7 @@ export default function ClientMeals() {
 
       <View style={styles.dateRow}>
         <TouchableOpacity onPress={() => setDay((d) => subDays(d, 1))} style={styles.iconBtn}>
-          <Ionicons name="chevron-back" size={22} color="#fff" />
+          <Ionicons name="chevron-back" size={22} color="#1F2A24" />
         </TouchableOpacity>
         <Text style={styles.dateText}>
           {isToday ? t('dietitianCare.today') + ' · ' : ''}
@@ -157,7 +157,7 @@ export default function ClientMeals() {
           disabled={isToday}
           style={[styles.iconBtn, isToday && { opacity: 0.3 }]}
         >
-          <Ionicons name="chevron-forward" size={22} color="#fff" />
+          <Ionicons name="chevron-forward" size={22} color="#1F2A24" />
         </TouchableOpacity>
       </View>
 
