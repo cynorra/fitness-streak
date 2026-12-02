@@ -294,7 +294,7 @@ const styles = StyleSheet.create({
   composerInput: { flex: 1, backgroundColor: '#FAF7F2', borderWidth: 1, borderColor: '#E6E0D6', borderRadius: 12, padding: 10, color: '#1F2A24', minHeight: 44, maxHeight: 100 },
   sendBtn: { backgroundColor: '#8b5cf6', borderRadius: 12, paddingHorizontal: 14, height: 44, justifyContent: 'center' },
   sendText: { color: '#fff', fontWeight: '900', fontSize: 13 },
-  footer: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 20, paddingTop: 10, backgroundColor: '#0a0a0aee' },
+  footer: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 20, paddingTop: 10, backgroundColor: '#FAF7F2EE', borderTopWidth: 1, borderTopColor: '#E6E0D6' },
   planBtn: { flexDirection: 'row', gap: 8, backgroundColor: '#2E7D5B', borderRadius: 14, paddingVertical: 14, alignItems: 'center', justifyContent: 'center' },
   planBtnText: { color: '#fff', fontSize: 14, fontWeight: '900', letterSpacing: 0.5 },
 });
