@@ -296,7 +296,7 @@ const styles = StyleSheet.create({
   label: { color: '#6B7468', fontSize: 10, fontWeight: '900', letterSpacing: 1, marginTop: 10, marginBottom: 6 },
   input: { backgroundColor: '#FAF7F2', borderWidth: 1, borderColor: '#E6E0D6', borderRadius: 12, padding: 12, color: '#1F2A24' },
   chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { paddingVertical: 8, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1, borderColor: '#334155' },
+  chip: { paddingVertical: 8, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1, borderColor: '#E6E0D6' },
   chipActive: { borderColor: '#2E7D5B', backgroundColor: '#10b98122' },
   chipText: { color: '#6B7468', fontSize: 12, fontWeight: '700' },
   chipTextActive: { color: '#2E7D5B' },

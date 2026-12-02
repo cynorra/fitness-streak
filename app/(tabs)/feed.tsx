@@ -245,17 +245,11 @@ export default function Feed() {
         ListHeaderComponent={
           <Animated.View entering={FadeInDown.duration(400).springify()} style={[styles.header, { paddingTop: insets.top + 20 }]}>
             <View style={styles.logoRow}>
-              <View style={{flexDirection: 'row', alignItems: 'center', gap: 10, flex: 1}}>
-                <View style={styles.logoBox}>
-                  <Text style={styles.logoLetter}>D</Text>
-                </View>
-                <Text style={styles.logoText}>DIETITIAN<Text style={{color: '#2E7D5B'}}>FIT</Text></Text>
-              </View>
-              <TouchableOpacity onPress={() => { Haptics.selectionAsync(); router.push('/messages' as any); }} style={styles.msgBtn}>
+          <Text style={styles.screenTitle}>{t('feed.title')}</Text>
+          <TouchableOpacity onPress={() => { Haptics.selectionAsync(); router.push('/messages' as any); }} style={styles.msgBtn}>
                 <Ionicons name="paper-plane-outline" size={20} color="#2E7D5B" />
               </TouchableOpacity>
-            </View>
-            <Text style={styles.title}>{t('feed.title')}</Text>
+        </View>
             {profile && profile.role !== 'dietitian' && (
               <View style={{ marginHorizontal: -16, marginTop: 8 }}>
                 <FeaturedDietitians userId={profile.id} variant="strip" />
@@ -283,7 +277,7 @@ export default function Feed() {
                   {isPosting ? (
                     <ActivityIndicator color="#fff" size="small" />
                   ) : (
-                    <Text style={styles.postButtonText}>{t('feed.post_button')} ✨</Text>
+                    <Text style={styles.postButtonText}>{t('feed.post_button')}</Text>
                   )}
                 </TouchableOpacity>
               </View>
@@ -406,7 +400,7 @@ const styles = StyleSheet.create({
   msgIcon: { fontSize: 20 },
   logoBox: { width: 32, height: 32, backgroundColor: '#2E7D5B', borderRadius: 8, justifyContent: 'center', alignItems: 'center' },
   logoLetter: { color: '#fff', fontWeight: '900', fontSize: 18 },
-  logoText: { color: '#1F2A24', fontSize: 24, fontWeight: '900', letterSpacing: -1.5 },
+  screenTitle: { color: '#1F2A24', fontSize: 28, fontWeight: '700' },
   title: { color: '#6B7468', fontSize: 11, fontWeight: '900', letterSpacing: 2, textTransform: 'uppercase' },
   
   createPostContainer: {
@@ -442,14 +436,12 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   postButtonDisabled: {
-    backgroundColor: '#444',
+    backgroundColor: '#B9C2BB',
   },
   postButtonText: {
     color: '#fff',
-    fontWeight: '900',
-    fontSize: 13,
-    textTransform: 'uppercase',
-    letterSpacing: 1,
+    fontWeight: '700',
+    fontSize: 14,
   },
 
   empty: { padding: 48, alignItems: 'center' },
@@ -500,7 +492,7 @@ const styles = StyleSheet.create({
   userMeta: { color: '#6B7468', fontSize: 11, marginTop: 4, textTransform: 'uppercase', fontWeight: '700', letterSpacing: 0.5 },
   
   postContent: {
-    color: '#f4f4f5',
+    color: '#1F2A24',
     fontSize: 16,
     lineHeight: 24,
     fontWeight: '500',

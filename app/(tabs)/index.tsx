@@ -145,7 +145,7 @@ export default function StreakHome() {
           </Text>
           {streak > 0 && (
             <Text style={styles.streakSub}>
-              {t('home.streak_best', { n: Math.max(profile?.longest_streak ?? 0, streak) })}
+              {(() => { const n = Math.max(profile?.longest_streak ?? 0, streak); return n === 1 ? t('home.streak_best_one') : t('home.streak_best', { n }); })()}
             </Text>
           )}
         </View>

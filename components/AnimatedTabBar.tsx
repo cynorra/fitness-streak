@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
   outer: {
     paddingHorizontal: 14,
     paddingTop: 8,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FAF7F2',
   },
   bar: {
     borderRadius: 18,

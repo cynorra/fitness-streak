@@ -263,11 +263,11 @@ const styles = StyleSheet.create({
     fontSize: 56,
     fontWeight: '900',
     letterSpacing: -2,
-    textShadowColor: 'rgba(0,0,0,0.5)',
+    textShadowColor: 'transparent',
     textShadowRadius: 10,
   },
   amountText: {
-    color: '#e0f2fe',
+    color: '#1F2A24',
     fontSize: 22,
     fontWeight: '800',
     marginTop: -4,

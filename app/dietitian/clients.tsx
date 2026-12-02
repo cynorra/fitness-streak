@@ -620,7 +620,7 @@ const styles = StyleSheet.create({
   reviewRow: { marginTop: 10, gap: 4 },
   reviewText: { color: '#6B7468', fontSize: 12 },
   chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { paddingVertical: 8, paddingHorizontal: 12, borderRadius: 999, borderWidth: 1, borderColor: '#334155', backgroundColor: '#FFFFFF' },
+  chip: { paddingVertical: 8, paddingHorizontal: 12, borderRadius: 999, borderWidth: 1, borderColor: '#E6E0D6', backgroundColor: '#FFFFFF' },
   chipActive: { borderColor: '#2E7D5B', backgroundColor: '#10b98122' },
   chipText: { color: '#6B7468', fontSize: 12, fontWeight: '700' },
   chipTextActive: { color: '#2E7D5B' },

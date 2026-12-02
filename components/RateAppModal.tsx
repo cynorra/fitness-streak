@@ -161,7 +161,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   secondaryBtnText: {
-    color: '#E2E8F0',
+    color: '#2E7D5B',
     fontSize: 14,
     fontWeight: '600',
   },

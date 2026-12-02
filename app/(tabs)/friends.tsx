@@ -133,17 +133,11 @@ export default function Friends() {
       <AmbientBackground />
       <View style={[styles.header, { paddingTop: insets.top + 24 }]}>
         <View style={styles.logoRow}>
-          <View style={{flexDirection: 'row', alignItems: 'center', gap: 10, flex: 1}}>
-            <View style={styles.logoBox}>
-              <Text style={styles.logoLetter}>S</Text>
-            </View>
-            <Text style={styles.logoText}>DIETITIAN<Text style={{color: '#2E7D5B'}}>FIT</Text></Text>
-          </View>
+          <Text style={styles.screenTitle}>{t('friends.title')}</Text>
           <TouchableOpacity onPress={() => router.push('/messages' as any)} style={styles.msgBtn}>
             <Ionicons name="paper-plane-outline" size={20} color="#2E7D5B" />
           </TouchableOpacity>
         </View>
-        <Text style={styles.title}>{t('friends.title')}</Text>
       </View>
 
       <TextInput
@@ -243,7 +237,7 @@ const styles = StyleSheet.create({
   msgIcon: { fontSize: 20 },
   logoBox: { width: 32, height: 32, backgroundColor: '#2E7D5B', borderRadius: 8, justifyContent: 'center', alignItems: 'center' },
   logoLetter: { color: '#fff', fontWeight: '900', fontSize: 18 },
-  logoText: { color: '#1F2A24', fontSize: 24, fontWeight: '900', letterSpacing: -1.5 },
+  screenTitle: { color: '#1F2A24', fontSize: 28, fontWeight: '700' },
   title: { color: '#6B7468', fontSize: 11, fontWeight: '900', letterSpacing: 2, textTransform: 'uppercase' },
   searchInput: {
     backgroundColor: '#FFFFFF', marginHorizontal: 16, marginBottom: 16,
