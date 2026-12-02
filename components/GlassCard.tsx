@@ -1,6 +1,5 @@
 import React from 'react';
 import { StyleSheet, View, ViewStyle, Pressable } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import Animated, { useSharedValue, useAnimatedStyle, withSpring } from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
 
@@ -16,8 +15,8 @@ interface GlassCardProps {
 export default function GlassCard({
   children,
   style,
-  gradientColors = ['rgba(255, 255, 255, 0.07)', 'rgba(255, 255, 255, 0.02)'],
-  borderColor = 'rgba(255, 255, 255, 0.12)',
+  gradientColors,
+  borderColor = 'rgba(255, 255, 255, 0.07)',
   onPress,
   interactive = false,
 }: GlassCardProps) {
@@ -29,7 +28,7 @@ export default function GlassCard({
 
   const handlePressIn = () => {
     if (interactive || onPress) {
-      scale.value = withSpring(0.97, { damping: 15, stiffness: 300 });
+      scale.value = withSpring(0.98, { damping: 20, stiffness: 300 });
     }
   };
 
@@ -55,23 +54,19 @@ export default function GlassCard({
       onPressOut={handlePressOut}
       onPress={onPress ? handlePress : undefined}
     >
-      <LinearGradient
-        colors={gradientColors}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={[styles.glass, { borderColor }]}
-      >
+      <View style={[styles.glass, { borderColor }]}>
         {children}
-      </LinearGradient>
+      </View>
     </Container>
   );
 }
 
 const styles = StyleSheet.create({
   glass: {
-    borderRadius: 24,
+    borderRadius: 16,
     borderWidth: 1,
-    padding: 20,
+    backgroundColor: '#151920',
+    padding: 16,
     overflow: 'hidden',
   },
 });

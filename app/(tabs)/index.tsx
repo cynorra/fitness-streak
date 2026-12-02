@@ -457,9 +457,9 @@ export default function StreakHome() {
 
       {/* Floating Action Button — animasyonlu */}
       <AnimatedTouchable style={[styles.fab, fabStyle]} onPress={handleFabPress}>
-        <LinearGradient colors={['#34d399', '#059669']} style={styles.fabFill}>
-          <Ionicons name="add" size={34} color="#fff" />
-        </LinearGradient>
+        <View style={styles.fabFill}>
+          <Ionicons name="add" size={28} color="#fff" />
+        </View>
       </AnimatedTouchable>
     </View>
   );
@@ -499,7 +499,7 @@ const styles = StyleSheet.create({
   },
   dayDotActive: {
     backgroundColor: '#10b981', borderColor: '#10b981',
-    shadowColor: '#10b981', shadowOpacity: 0.4, shadowRadius: 12, shadowOffset: { width: 0, height: 4 },
+    shadowColor: '#10b981', shadowOpacity: 0, shadowRadius: 12, shadowOffset: { width: 0, height: 4 },
   },
   checkmark: { color: '#fff', fontWeight: '900', fontSize: 18 },
   dayNum: { color: '#666', fontSize: 10, fontWeight: '900', marginTop: 6 },
@@ -558,11 +558,9 @@ const styles = StyleSheet.create({
   workoutDate: { color: '#444', fontSize: 11, fontWeight: '700', marginTop: 2 },
   workoutDuration: { color: '#10b981', fontSize: 18, fontWeight: '900', letterSpacing: -0.5 },
   fab: {
-    position: 'absolute', bottom: 32, right: 24,
-    width: 64, height: 64, borderRadius: 32,
-    shadowColor: '#10b981', shadowOpacity: 0.6, shadowRadius: 24,
-    shadowOffset: { width: 0, height: 8 }, elevation: 10,
+    position: 'absolute', bottom: 20, right: 20,
+    width: 56, height: 56, borderRadius: 28,
   },
-  fabFill: { width: 64, height: 64, borderRadius: 32, justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: 'rgba(255,255,255,0.25)' },
+  fabFill: { width: 56, height: 56, borderRadius: 28, justifyContent: 'center', alignItems: 'center', backgroundColor: '#10b981' },
   fabIcon: { color: '#fff', fontSize: 32, fontWeight: '900', marginTop: -2 },
 });

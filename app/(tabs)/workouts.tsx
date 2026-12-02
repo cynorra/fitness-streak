@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, Image, TouchableOpacity, SafeAreaView, useWindowDimensions, RefreshControl, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Image, TouchableOpacity, useWindowDimensions, RefreshControl, ActivityIndicator } from 'react-native';
 import { useRouter } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import * as Haptics from 'expo-haptics';
 import { useTranslation } from '../../lib/i18n/i18n';
@@ -18,6 +19,7 @@ export default function WorkoutsScreen() {
   const router = useRouter();
   const { width } = useWindowDimensions();
   const { t, locale } = useTranslation();
+  const insets = useSafeAreaInsets();
   const [categories, setCategories] = useState<DiscoverCategory[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -49,10 +51,10 @@ export default function WorkoutsScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={styles.container}>
       <AmbientBackground />
       <StatusBar style="light" />
-      <View style={styles.header}>
+      <View style={[styles.header, { paddingTop: insets.top + 20 }]}>
         <Text style={styles.headerTitle}>{t('workouts.title')}</Text>
         <Text style={styles.headerSubtitle}>{t('workouts.subtitle')}</Text>
       </View>
@@ -112,7 +114,7 @@ export default function WorkoutsScreen() {
         <AdMobBanner style={{ marginHorizontal: 20, width: 'auto' }} />
         <View style={{ height: 100 }} />
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
 

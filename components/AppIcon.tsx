@@ -1,6 +1,5 @@
 import React from 'react';
 import { View, StyleSheet, StyleProp, ViewStyle } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 
 type IconName = React.ComponentProps<typeof Ionicons>['name'];
@@ -33,49 +32,13 @@ export default function AppIcon({
   }
 
   const glyphSize = Math.round(size * 0.52);
-  const borderRadius = Math.round(size * 0.32);
+  const borderRadius = Math.round(size * 0.28);
 
   return (
     <View style={[styles.wrapper, { width: size, height: size }, style]}>
-      {/* Soft Ambient Neon Glow Behind */}
-      <View
-        style={[
-          styles.ambientGlow,
-          {
-            width: size * 0.8,
-            height: size * 0.8,
-            borderRadius: (size * 0.8) / 2,
-            backgroundColor: color,
-          },
-        ]}
-      />
-
-      {/* Frosted Dark Glass Tile */}
-      <LinearGradient
-        colors={['rgba(255,255,255,0.08)', 'rgba(255,255,255,0.02)']}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={[
-          styles.tile,
-          {
-            width: size,
-            height: size,
-            borderRadius,
-            borderColor: 'rgba(255,255,255,0.12)',
-          },
-        ]}
-      >
-        {/* Subtle Tint Glow inside */}
-        <LinearGradient
-          colors={[color + '33', color + '08']}
-          start={{ x: 0.2, y: 0 }}
-          end={{ x: 0.8, y: 1 }}
-          style={[StyleSheet.absoluteFill, { borderRadius }]}
-        />
-
-        {/* Vector Glyph */}
+      <View style={[styles.tile, { width: size, height: size, borderRadius, backgroundColor: color + '1F' }]}>
         <Ionicons name={name} size={glyphSize} color={color} />
-      </LinearGradient>
+      </View>
     </View>
   );
 }
@@ -86,19 +49,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     position: 'relative',
   },
-  ambientGlow: {
-    position: 'absolute',
-    opacity: 0.28,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.4,
-    shadowRadius: 10,
-    elevation: 6,
-  },
   tile: {
     justifyContent: 'center',
     alignItems: 'center',
-    borderWidth: 1,
+    borderWidth: 0,
     overflow: 'hidden',
   },
 });

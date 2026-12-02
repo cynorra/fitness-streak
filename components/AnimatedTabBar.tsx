@@ -7,7 +7,6 @@ import Animated, {
   withSpring,
   withTiming,
 } from 'react-native-reanimated';
-import { LinearGradient } from 'expo-linear-gradient';
 import * as Haptics from 'expo-haptics';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -39,7 +38,7 @@ function TabButton({ tab, isActive, onPress }: { tab: typeof TABS[0]; isActive: 
   }, [isActive]);
 
   const iconStyle = useAnimatedStyle(() => ({
-    transform: [{ translateY: -3 * lift.value }, { scale: press.value * (1 + 0.12 * lift.value) }],
+    transform: [{ translateY: 0 }, { scale: press.value }],
   }));
   const labelStyle = useAnimatedStyle(() => ({
     opacity: 0.45 + 0.55 * lift.value,
@@ -47,7 +46,7 @@ function TabButton({ tab, isActive, onPress }: { tab: typeof TABS[0]; isActive: 
   }));
 
   const handlePress = useCallback(() => {
-    press.value = withSpring(0.8, { damping: 6, stiffness: 320 }, () => {
+    press.value = withSpring(0.92, { damping: 14, stiffness: 320 }, () => {
       press.value = withSpring(1, { damping: 10, stiffness: 300 });
     });
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
@@ -57,18 +56,11 @@ function TabButton({ tab, isActive, onPress }: { tab: typeof TABS[0]; isActive: 
   return (
     <Pressable style={styles.tabItem} onPress={handlePress}>
       <Animated.View style={iconStyle}>
-        {tab.name === 'index' ? (
-          <Image
-            source={require('../assets/icon.png')}
-            style={[styles.brandIcon, { opacity: isActive ? 1 : 0.6 }]}
-          />
-        ) : (
-          <Ionicons
-            name={isActive ? tab.iconActive : tab.icon}
-            size={22}
-            color={isActive ? '#10b981' : '#64748b'}
-          />
-        )}
+        <Ionicons
+          name={isActive ? tab.iconActive : tab.icon}
+          size={22}
+          color={isActive ? '#10b981' : '#64748b'}
+        />
       </Animated.View>
       <Animated.Text numberOfLines={1} style={[styles.label, labelStyle, isActive && styles.labelActive]}>
         {t(`tabs.${tab.name}`)}
@@ -101,16 +93,9 @@ export default function AnimatedTabBar({ state, navigation }: BottomTabBarProps)
     <View style={[styles.outer, { paddingBottom: Math.max(insets.bottom, 10) }]} pointerEvents="box-none">
       <AdMobBanner style={{ marginTop: 0, marginBottom: 6 }} />
       <View style={styles.bar} onLayout={onLayout}>
-        <LinearGradient
-          colors={['#161b24', '#0c0f14']}
-          style={[StyleSheet.absoluteFill, { borderRadius: 30 }]}
-        />
         {tabWidth > 0 && (
           <Animated.View style={[styles.pill, { width: tabWidth }, pillStyle]}>
-            <LinearGradient
-              colors={['rgba(16,185,129,0.30)', 'rgba(16,185,129,0.08)']}
-              style={styles.pillFill}
-            />
+            <View style={styles.pillFill} />
           </Animated.View>
         )}
         <View style={styles.row}>
@@ -140,18 +125,14 @@ const styles = StyleSheet.create({
   outer: {
     paddingHorizontal: 14,
     paddingTop: 8,
-    backgroundColor: '#050607',
+    backgroundColor: '#0d0f12',
   },
   bar: {
-    borderRadius: 28,
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.08)',
+    borderColor: 'rgba(255,255,255,0.07)',
+    backgroundColor: '#151920',
     padding: BAR_PADDING,
-    shadowColor: '#10b981',
-    shadowOpacity: 0.22,
-    shadowRadius: 18,
-    shadowOffset: { width: 0, height: 6 },
-    elevation: 12,
   },
   row: { flexDirection: 'row', alignItems: 'center' },
   pill: {
@@ -162,12 +143,10 @@ const styles = StyleSheet.create({
   },
   pillFill: {
     flex: 1,
-    borderRadius: 22,
-    borderWidth: 1,
-    borderColor: 'rgba(255,122,0,0.35)',
-    backgroundColor: 'rgba(255,122,0,0.08)',
+    borderRadius: 13,
+    backgroundColor: 'rgba(16,185,129,0.14)',
   },
   tabItem: { flex: 1, alignItems: 'center', gap: 3, paddingVertical: 8 },
   label: { fontSize: 10, fontWeight: '700', color: '#64748b', letterSpacing: 0.3 },
-  labelActive: { color: '#10b981', fontWeight: '900' },
+  labelActive: { color: '#10b981', fontWeight: '700' },
 });

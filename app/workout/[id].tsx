@@ -159,9 +159,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     shadowColor: '#10b981',
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
+    shadowOpacity: 0,
     shadowRadius: 8,
-    elevation: 5,
+    elevation: 0,
     marginBottom: 40,
   },
   finishButtonText: {

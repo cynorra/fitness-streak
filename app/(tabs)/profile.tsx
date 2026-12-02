@@ -442,7 +442,7 @@ const styles = StyleSheet.create({
     borderColor: '#10b981',
     shadowColor: '#10b981',
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
+    shadowOpacity: 0,
     shadowRadius: 10,
   },
   langText: {

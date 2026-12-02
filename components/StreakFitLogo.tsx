@@ -95,8 +95,8 @@ const styles = StyleSheet.create({
     position: 'absolute',
     backgroundColor: 'rgba(16, 185, 129, 0.35)',
     shadowColor: '#10b981',
-    shadowOpacity: 0.8,
+    shadowOpacity: 0,
     shadowRadius: 20,
-    elevation: 12,
+    elevation: 0,
   },
 });
