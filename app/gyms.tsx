@@ -503,7 +503,7 @@ const styles = StyleSheet.create({
   modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.8)', justifyContent: 'center', padding: 20 },
   modalContent: { padding: 24, maxHeight: '85%' },
   modalHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 },
-  modalTitle: { color: '#fff', fontSize: 16, fontWeight: '900' },
+  modalTitle: { color: '#1F2A24', fontSize: 16, fontWeight: '900' },
   label: { color: '#6B7468', fontSize: 10, fontWeight: '900', letterSpacing: 1 },
   input: {
     backgroundColor: '#F1ECE3',

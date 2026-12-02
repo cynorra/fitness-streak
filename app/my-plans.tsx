@@ -211,7 +211,7 @@ const styles = StyleSheet.create({
   shopBtnText: { color: '#2E7D5B', fontSize: 13, fontWeight: '800' },
   modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.75)', justifyContent: 'flex-end' },
   modalCard: { backgroundColor: '#FFFFFF', borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, borderWidth: 1, borderColor: '#E6E0D6' },
-  modalTitle: { color: '#fff', fontSize: 17, fontWeight: '900' },
+  modalTitle: { color: '#1F2A24', fontSize: 17, fontWeight: '900' },
   modalSub: { color: '#2E7D5B', fontSize: 12, fontWeight: '700', marginTop: 2 },
   catTitle: { color: '#f59e0b', fontSize: 13, fontWeight: '900', marginBottom: 6 },
   itemRow: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 4, gap: 10 },

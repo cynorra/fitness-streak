@@ -236,7 +236,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#0a0a0a' },
   header: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingBottom: 8 },
   backBtn: { width: 44, height: 44, justifyContent: 'center', alignItems: 'center' },
-  title: { color: '#fff', fontSize: 18, fontWeight: '900' },
+  title: { color: '#1F2A24', fontSize: 18, fontWeight: '900' },
   sub: { color: '#71717a', fontSize: 12, marginTop: 2 },
   tabs: { flexDirection: 'row', gap: 8, paddingHorizontal: 20, marginTop: 4 },
   tab: { flex: 1, paddingVertical: 10, alignItems: 'center', borderRadius: 12, backgroundColor: '#1a1a1a', borderWidth: 1, borderColor: '#2a2a2a' },

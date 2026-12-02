@@ -99,7 +99,7 @@ const styles = StyleSheet.create({
   shareText: { color: '#fff', fontSize: 14, fontWeight: '900' },
   enterBox: { marginTop: 18, borderTopWidth: 1, borderTopColor: '#E6E0D6', paddingTop: 14 },
   enterRow: { flexDirection: 'row', gap: 8, marginTop: 8 },
-  input: { flex: 1, backgroundColor: '#FAF7F2', borderWidth: 1, borderColor: '#E6E0D6', borderRadius: 10, padding: 10, color: '#fff', letterSpacing: 2, fontWeight: '800' },
+  input: { flex: 1, backgroundColor: '#FAF7F2', borderWidth: 1, borderColor: '#E6E0D6', borderRadius: 10, padding: 10, color: '#1F2A24', letterSpacing: 2, fontWeight: '800' },
   applyBtn: { backgroundColor: '#8b5cf6', borderRadius: 10, paddingHorizontal: 16, justifyContent: 'center' },
   applyText: { color: '#fff', fontWeight: '900', fontSize: 13 },
 });

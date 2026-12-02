@@ -292,9 +292,9 @@ const styles = StyleSheet.create({
 
   modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.75)', justifyContent: 'flex-end' },
   modalCard: { backgroundColor: '#FFFFFF', borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, borderWidth: 1, borderColor: '#E6E0D6' },
-  modalTitle: { color: '#fff', fontSize: 17, fontWeight: '900', marginBottom: 8 },
+  modalTitle: { color: '#1F2A24', fontSize: 17, fontWeight: '900', marginBottom: 8 },
   label: { color: '#6B7468', fontSize: 10, fontWeight: '900', letterSpacing: 1, marginTop: 10, marginBottom: 6 },
-  input: { backgroundColor: '#FAF7F2', borderWidth: 1, borderColor: '#E6E0D6', borderRadius: 12, padding: 12, color: '#fff' },
+  input: { backgroundColor: '#FAF7F2', borderWidth: 1, borderColor: '#E6E0D6', borderRadius: 12, padding: 12, color: '#1F2A24' },
   chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: { paddingVertical: 8, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1, borderColor: '#334155' },
   chipActive: { borderColor: '#2E7D5B', backgroundColor: '#10b98122' },

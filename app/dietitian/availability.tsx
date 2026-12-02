@@ -128,6 +128,6 @@ const styles = StyleSheet.create({
   addBtn: { backgroundColor: '#2E7D5B', borderRadius: 12, paddingVertical: 13, alignItems: 'center', marginBottom: 16 },
   addText: { color: '#fff', fontWeight: '900' },
   card: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: '#FFFFFF', borderRadius: 14, padding: 14, marginBottom: 8, borderWidth: 1, borderColor: '#E6E0D6' },
-  cardText: { color: '#fff', fontWeight: '700' },
+  cardText: { color: '#1F2A24', fontWeight: '700' },
   del: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
 });

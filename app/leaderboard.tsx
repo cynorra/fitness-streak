@@ -149,7 +149,7 @@ const styles = StyleSheet.create({
   avatar: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#2E7D5B', justifyContent: 'center', alignItems: 'center', marginHorizontal: 12 },
   avatarText: { color: '#fff', fontSize: 20, fontWeight: '900' },
   userInfo: { flex: 1 },
-  name: { color: '#fff', fontSize: 16, fontWeight: '800' },
+  name: { color: '#1F2A24', fontSize: 16, fontWeight: '800' },
   handle: { color: '#6B7468', fontSize: 12, fontWeight: '600', marginTop: 2 },
   streakBox: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#FFFFFF', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 20, borderWidth: 1, borderColor: '#E6E0D6' },
   streakIcon: { fontSize: 14, marginRight: 6 },

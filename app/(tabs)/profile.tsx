@@ -365,7 +365,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center', alignItems: 'center', marginBottom: 16,
   },
   avatarText: { color: '#fff', fontSize: 40, fontWeight: '900' },
-  name: { color: '#fff', fontSize: 22, fontWeight: '800' },
+  name: { color: '#1F2A24', fontSize: 22, fontWeight: '800' },
   handle: { color: '#6B7468', fontSize: 14, marginTop: 4 },
   email: { color: '#6B7468', fontSize: 12, marginTop: 4 },
   socialRow: { flexDirection: 'row', gap: 10, marginTop: 12, marginBottom: 8 },
@@ -403,7 +403,7 @@ const styles = StyleSheet.create({
     gap: 16,
   },
   menuBtnIcon: { fontSize: 24 },
-  menuBtnText: { color: '#fff', fontSize: 16, fontWeight: '800' },
+  menuBtnText: { color: '#1F2A24', fontSize: 16, fontWeight: '800' },
 
   // Language Selector Styles
   languageContainer: {
@@ -459,7 +459,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF', padding: 16, borderRadius: 12,
     alignItems: 'center', borderWidth: 1, borderColor: '#E6E0D6',
   },
-  signOutText: { color: '#fff', fontSize: 15, fontWeight: '700' },
+  signOutText: { color: '#1F2A24', fontSize: 15, fontWeight: '700' },
   legalLinks: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 8, marginTop: 48 },
   legalText: { color: '#9AA195', fontSize: 12, fontWeight: '600' },
   legalDot: { color: '#9AA195' },
@@ -470,7 +470,7 @@ const styles = StyleSheet.create({
   editBtnText: { color: '#6B7468', fontSize: 9, fontWeight: '900', letterSpacing: 1 },
   modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.8)', justifyContent: 'flex-end' },
   modalContent: { backgroundColor: '#FFFFFF', padding: 32, borderTopLeftRadius: 40, borderTopRightRadius: 40, borderTopWidth: 1, borderTopColor: '#E6E0D6' },
-  modalTitle: { color: '#fff', fontSize: 18, fontWeight: '900', marginBottom: 24, letterSpacing: 2 },
+  modalTitle: { color: '#1F2A24', fontSize: 18, fontWeight: '900', marginBottom: 24, letterSpacing: 2 },
   inputGroup: { marginBottom: 24 },
   inputLabel: { color: '#9AA195', fontSize: 10, fontWeight: '900', marginBottom: 8, letterSpacing: 1 },
   input: { backgroundColor: '#FAF7F2', padding: 16, borderRadius: 12, color: '#1F2A24', fontSize: 16, fontWeight: '700', borderWidth: 1, borderColor: '#E6E0D6' },

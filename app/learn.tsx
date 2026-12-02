@@ -491,7 +491,7 @@ const styles = StyleSheet.create({
   fabText: { color: '#fff', fontSize: 13, fontWeight: '900' },
 
   askBox: { backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E6E0D6', borderRadius: 16, padding: 12, marginBottom: 16 },
-  askInput: { color: '#fff', minHeight: 60, textAlignVertical: 'top' },
+  askInput: { color: '#1F2A24', minHeight: 60, textAlignVertical: 'top' },
   askBtn: { alignSelf: 'flex-end', backgroundColor: '#2E7D5B', borderRadius: 10, paddingVertical: 10, paddingHorizontal: 20, marginTop: 6 },
   askBtnText: { color: '#fff', fontWeight: '900' },
   qCard: { backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E6E0D6', borderRadius: 16, padding: 16, marginBottom: 14 },
@@ -508,9 +508,9 @@ const styles = StyleSheet.create({
 
   modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.75)', justifyContent: 'flex-end' },
   modalCard: { backgroundColor: '#FFFFFF', borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, borderWidth: 1, borderColor: '#E6E0D6' },
-  modalTitle: { color: '#fff', fontSize: 17, fontWeight: '900', marginBottom: 6 },
+  modalTitle: { color: '#1F2A24', fontSize: 17, fontWeight: '900', marginBottom: 6 },
   label: { color: '#6B7468', fontSize: 10, fontWeight: '900', letterSpacing: 1, marginTop: 10, marginBottom: 6 },
-  input: { backgroundColor: '#FAF7F2', borderWidth: 1, borderColor: '#E6E0D6', borderRadius: 12, padding: 12, color: '#fff' },
+  input: { backgroundColor: '#FAF7F2', borderWidth: 1, borderColor: '#E6E0D6', borderRadius: 12, padding: 12, color: '#1F2A24' },
   charCount: { color: '#52525b', fontSize: 10, textAlign: 'right', marginTop: 4 },
   chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: { paddingVertical: 8, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1, borderColor: '#334155' },

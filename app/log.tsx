@@ -156,8 +156,8 @@ const styles = StyleSheet.create({
   msgIcon: { fontSize: 20 },
   logoBox: { width: 32, height: 32, backgroundColor: '#2E7D5B', borderRadius: 8, justifyContent: 'center', alignItems: 'center' },
   logoLetter: { color: '#fff', fontWeight: '900', fontSize: 18 },
-  logoText: { color: '#fff', fontSize: 24, fontWeight: '900', letterSpacing: -1.5 },
-  title: { color: '#fff', fontSize: 32, fontWeight: '900', letterSpacing: -1.5 },
+  logoText: { color: '#1F2A24', fontSize: 24, fontWeight: '900', letterSpacing: -1.5 },
+  title: { color: '#1F2A24', fontSize: 32, fontWeight: '900', letterSpacing: -1.5 },
   subtitle: { color: '#6B7468', fontSize: 10, fontWeight: '900', letterSpacing: 3, textTransform: 'uppercase' },
   typeGrid: {
     flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 24,

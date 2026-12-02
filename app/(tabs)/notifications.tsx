@@ -179,7 +179,7 @@ const styles = StyleSheet.create({
   msgIcon: { fontSize: 20 },
   logoBox: { width: 32, height: 32, backgroundColor: '#2E7D5B', borderRadius: 8, justifyContent: 'center', alignItems: 'center' },
   logoLetter: { color: '#fff', fontWeight: '900', fontSize: 18 },
-  logoText: { color: '#fff', fontSize: 24, fontWeight: '900', letterSpacing: -1.5 },
+  logoText: { color: '#1F2A24', fontSize: 24, fontWeight: '900', letterSpacing: -1.5 },
   title: { color: '#6B7468', fontSize: 11, fontWeight: '900', letterSpacing: 2, textTransform: 'uppercase' },
   empty: { padding: 48, alignItems: 'center' },
   emptyEmoji: { fontSize: 56, marginBottom: 16, opacity: 0.2 },

@@ -419,7 +419,7 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingBottom: 16, paddingTop: 8 },
   iconBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E6E0D6', justifyContent: 'center', alignItems: 'center' },
   addBtn: { backgroundColor: '#2E7D5B', borderColor: '#34d399' },
-  title: { color: '#fff', fontSize: 18, fontWeight: '900', letterSpacing: 1 },
+  title: { color: '#1F2A24', fontSize: 18, fontWeight: '900', letterSpacing: 1 },
   content: { padding: 20 },
   quickHubCard: {
     flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 20,
@@ -454,7 +454,7 @@ const styles = StyleSheet.create({
   overlay: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.6)' },
   sheet: { backgroundColor: '#FFFFFF', borderTopLeftRadius: 32, borderTopRightRadius: 32, padding: 24, borderTopWidth: 1, borderColor: '#E6E0D6' },
   sheetHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
-  sheetTitle: { color: '#fff', fontSize: 20, fontWeight: '900' },
+  sheetTitle: { color: '#1F2A24', fontSize: 20, fontWeight: '900' },
   sheetLabel: { color: '#6B7468', fontSize: 10, fontWeight: '900', letterSpacing: 2, textTransform: 'uppercase', marginTop: 16, marginBottom: 10 },
   chipRow: { gap: 8 },
   chip: { paddingVertical: 10, paddingHorizontal: 16, borderRadius: 14, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E6E0D6' },
