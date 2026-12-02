@@ -171,7 +171,7 @@ export default function StreakHome() {
           entering={FadeInUp.delay(100).duration(500).springify()}
           style={styles.streakCard}
         >
-          <GradientCard radius={36} padding={36} accent="#10b981" contentStyle={{ alignItems: 'center' }}>
+          <GradientCard radius={20} padding={22} accent="#10b981" contentStyle={{ alignItems: 'center' }}>
             <AnimatedStreakNumber streak={streak} />
             <Animated.View
               entering={FadeInDown.delay(300).duration(400)}

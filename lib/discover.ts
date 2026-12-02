@@ -32,7 +32,7 @@ const CHANNELS: Record<DiscoverCategory['id'], { id: string; name: string }[]> =
   ],
 };
 
-const CACHE_KEY = 'discover_cache_v2';
+const CACHE_KEY = 'discover_cache_v3';
 const CACHE_TTL_MS = 3 * 60 * 60 * 1000; // 3 hours
 const PER_CATEGORY = 8;
 
@@ -52,7 +52,7 @@ function decode(s: string): string {
 
 /** Drops emoji and stray symbols so titles read like normal text. */
 function cleanTitle(s: string): string {
-  return s.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim();
+  return s.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, ' ').replace(/\s+/g, ' ').trim();
 }
 
 function parseFeed(xml: string, channel: string): DiscoverVideo[] {
