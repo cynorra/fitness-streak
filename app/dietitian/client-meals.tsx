@@ -164,11 +164,11 @@ export default function ClientMeals() {
       <ScrollView
         contentContainerStyle={{ padding: 20, paddingBottom: insets.bottom + 100 }}
         keyboardShouldPersistTaps="handled"
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#10b981" />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#2E7D5B" />}
       >
         {!!clientId && <WeeklyProgress clientId={String(clientId)} />}
         {loading ? (
-          <ActivityIndicator color="#10b981" style={{ marginTop: 40 }} />
+          <ActivityIndicator color="#2E7D5B" style={{ marginTop: 40 }} />
         ) : failed ? (
           <Text style={styles.empty}>{t('dietitianCare.loading_failed')}</Text>
         ) : (
@@ -223,7 +223,7 @@ export default function ClientMeals() {
                     <TextInput
                       style={styles.composerInput}
                       placeholder={t('dietitianCare.rec_ph')}
-                      placeholderTextColor="#666"
+                      placeholderTextColor="#9AA195"
                       value={drafts[log.id] || ''}
                       onChangeText={(v) => setDrafts((d) => ({ ...d, [log.id]: v }))}
                       multiline
@@ -265,36 +265,36 @@ export default function ClientMeals() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#050607' },
+  container: { flex: 1, backgroundColor: '#FAF7F2' },
   header: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingBottom: 8 },
   iconBtn: { width: 44, height: 44, justifyContent: 'center', alignItems: 'center' },
-  title: { color: '#fff', fontSize: 17, fontWeight: '900', letterSpacing: 0.5 },
-  subtitle: { color: '#10b981', fontSize: 13, fontWeight: '700', marginTop: 2 },
+  title: { color: '#1F2A24', fontSize: 17, fontWeight: '900', letterSpacing: 0.5 },
+  subtitle: { color: '#2E7D5B', fontSize: 13, fontWeight: '700', marginTop: 2 },
   dateRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 12 },
-  dateText: { color: '#fff', fontSize: 14, fontWeight: '800' },
+  dateText: { color: '#1F2A24', fontSize: 14, fontWeight: '800' },
   summary: { backgroundColor: '#10b98118', borderWidth: 1, borderColor: '#10b98150', borderRadius: 18, padding: 18, alignItems: 'center', marginBottom: 16 },
-  summaryLabel: { color: '#10b981', fontSize: 11, fontWeight: '900', letterSpacing: 1, textTransform: 'uppercase' },
+  summaryLabel: { color: '#2E7D5B', fontSize: 11, fontWeight: '900', letterSpacing: 1, textTransform: 'uppercase' },
   summaryValue: { color: '#fff', fontSize: 32, fontWeight: '900', marginTop: 4 },
-  summaryMacros: { color: '#aaa', fontSize: 12, fontWeight: '700', marginTop: 4 },
-  summaryAvg: { color: '#888', fontSize: 11, marginTop: 6 },
-  empty: { color: '#888', textAlign: 'center', marginTop: 30, fontSize: 14 },
-  card: { backgroundColor: 'rgba(255,255,255,0.05)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)', borderRadius: 16, padding: 16, marginBottom: 14 },
+  summaryMacros: { color: '#6B7468', fontSize: 12, fontWeight: '700', marginTop: 4 },
+  summaryAvg: { color: '#6B7468', fontSize: 11, marginTop: 6 },
+  empty: { color: '#6B7468', textAlign: 'center', marginTop: 30, fontSize: 14 },
+  card: { backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E6E0D6', borderRadius: 16, padding: 16, marginBottom: 14 },
   cardHeader: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 6 },
   mealType: { color: '#f59e0b', fontSize: 12, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 1 },
-  kcal: { color: '#10b981', fontSize: 14, fontWeight: '900' },
-  content: { color: '#fff', fontSize: 14, marginBottom: 6 },
+  kcal: { color: '#2E7D5B', fontSize: 14, fontWeight: '900' },
+  content: { color: '#1F2A24', fontSize: 14, marginBottom: 6 },
   macros: { color: '#777', fontSize: 11, fontWeight: '700', marginBottom: 10 },
   note: { backgroundColor: '#8b5cf61a', borderLeftWidth: 3, borderLeftColor: '#8b5cf6', borderRadius: 8, padding: 10, marginBottom: 8 },
   noteLabel: { color: '#a78bfa', fontSize: 10, fontWeight: '900', letterSpacing: 0.5, textTransform: 'uppercase' },
   noteText: { color: '#fff', fontSize: 13, marginTop: 2 },
   reactRow: { flexDirection: 'row', gap: 8, marginBottom: 8 },
-  reactChip: { backgroundColor: 'rgba(255,255,255,0.05)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)', borderRadius: 999, paddingVertical: 6, paddingHorizontal: 12 },
+  reactChip: { backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E6E0D6', borderRadius: 999, paddingVertical: 6, paddingHorizontal: 12 },
   reactEmoji: { fontSize: 18 },
   composer: { flexDirection: 'row', gap: 8, alignItems: 'flex-end', marginTop: 4 },
-  composerInput: { flex: 1, backgroundColor: '#0a0a0a', borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)', borderRadius: 12, padding: 10, color: '#fff', minHeight: 44, maxHeight: 100 },
+  composerInput: { flex: 1, backgroundColor: '#FAF7F2', borderWidth: 1, borderColor: '#E6E0D6', borderRadius: 12, padding: 10, color: '#1F2A24', minHeight: 44, maxHeight: 100 },
   sendBtn: { backgroundColor: '#8b5cf6', borderRadius: 12, paddingHorizontal: 14, height: 44, justifyContent: 'center' },
   sendText: { color: '#fff', fontWeight: '900', fontSize: 13 },
   footer: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 20, paddingTop: 10, backgroundColor: '#0a0a0aee' },
-  planBtn: { flexDirection: 'row', gap: 8, backgroundColor: '#10b981', borderRadius: 14, paddingVertical: 14, alignItems: 'center', justifyContent: 'center' },
+  planBtn: { flexDirection: 'row', gap: 8, backgroundColor: '#2E7D5B', borderRadius: 14, paddingVertical: 14, alignItems: 'center', justifyContent: 'center' },
   planBtnText: { color: '#fff', fontSize: 14, fontWeight: '900', letterSpacing: 0.5 },
 });

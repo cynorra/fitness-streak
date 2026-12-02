@@ -22,7 +22,7 @@ interface AppIconProps {
  */
 export default function AppIcon({
   name,
-  color = '#ff7a00',
+  color = '#C96A12',
   size = 42,
   bare = false,
   style,

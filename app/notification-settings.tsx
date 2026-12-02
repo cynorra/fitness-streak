@@ -98,7 +98,7 @@ export default function NotificationSettingsScreen() {
     return (
       <View style={[styles.container, styles.loadingCenter]}>
         <AmbientBackground />
-        <ActivityIndicator size="large" color="#10b981" />
+        <ActivityIndicator size="large" color="#2E7D5B" />
       </View>
     );
   }
@@ -107,7 +107,7 @@ export default function NotificationSettingsScreen() {
     <View style={styles.container}>
       <AmbientBackground />
       <LinearGradient
-        colors={['#064e3b20', '#0a0a0a', '#0a0a0a']}
+        colors={['#064e3b20', '#FAF7F2', '#FAF7F2']}
         style={StyleSheet.absoluteFillObject}
       />
 
@@ -148,7 +148,7 @@ export default function NotificationSettingsScreen() {
               disabled={testing}
             >
               <LinearGradient
-                colors={['#10b981', '#059669']}
+                colors={['#2E7D5B', '#059669']}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 0 }}
                 style={styles.testBtnGradient}
@@ -179,7 +179,7 @@ export default function NotificationSettingsScreen() {
               <Switch
                 value={settings.streakEnabled}
                 onValueChange={(val) => updateSetting({ streakEnabled: val })}
-                trackColor={{ false: '#333', true: '#10b981' }}
+                trackColor={{ false: '#333', true: '#2E7D5B' }}
                 thumbColor="#fff"
               />
             </View>
@@ -330,7 +330,7 @@ export default function NotificationSettingsScreen() {
         {/* How it works info card */}
         <Animated.View entering={FadeInUp.delay(500).duration(400)}>
           <View style={styles.infoBox}>
-            <Ionicons name="information-circle-outline" size={20} color="#888" />
+            <Ionicons name="information-circle-outline" size={20} color="#6B7468" />
             <Text style={styles.infoText}>
               {t('notifSettings.info')}
             </Text>
@@ -342,7 +342,7 @@ export default function NotificationSettingsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#050607' },
+  container: { flex: 1, backgroundColor: '#FAF7F2' },
   loadingCenter: { justifyContent: 'center', alignItems: 'center' },
   header: {
     flexDirection: 'row',
@@ -350,19 +350,19 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingBottom: 16,
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(255,255,255,0.08)',
+    borderBottomColor: '#E6E0D6',
     gap: 16,
   },
   backBtn: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: 'rgba(255,255,255,0.05)',
+    backgroundColor: '#FFFFFF',
     justifyContent: 'center',
     alignItems: 'center',
   },
-  headerTitle: { color: '#fff', fontSize: 16, fontWeight: '900', letterSpacing: 1.5 },
-  headerSubtitle: { color: '#888', fontSize: 12, marginTop: 2 },
+  headerTitle: { color: '#1F2A24', fontSize: 16, fontWeight: '900', letterSpacing: 1.5 },
+  headerSubtitle: { color: '#6B7468', fontSize: 12, marginTop: 2 },
   content: { padding: 20 },
 
   testCard: {
@@ -382,8 +382,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 12,
   },
-  testTitle: { color: '#fff', fontSize: 16, fontWeight: '900', marginBottom: 6 },
-  testDesc: { color: '#aaa', fontSize: 12, textAlign: 'center', lineHeight: 18, marginBottom: 16 },
+  testTitle: { color: '#1F2A24', fontSize: 16, fontWeight: '900', marginBottom: 6 },
+  testDesc: { color: '#6B7468', fontSize: 12, textAlign: 'center', lineHeight: 18, marginBottom: 16 },
   testBtn: { width: '100%', borderRadius: 14, overflow: 'hidden' },
   testBtnGradient: {
     flexDirection: 'row',
@@ -401,14 +401,14 @@ const styles = StyleSheet.create({
     marginTop: 8,
     marginBottom: 10,
   },
-  sectionTitle: { color: '#888', fontSize: 11, fontWeight: '900', letterSpacing: 1.5 },
+  sectionTitle: { color: '#6B7468', fontSize: 11, fontWeight: '900', letterSpacing: 1.5 },
 
   settingCard: {
     padding: 16,
     borderRadius: 18,
     marginBottom: 20,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.09)',
+    borderColor: '#E6E0D6',
   },
   row: {
     flexDirection: 'row',
@@ -417,41 +417,41 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   rowTextCol: { flex: 1 },
-  settingLabel: { color: '#fff', fontSize: 15, fontWeight: '800' },
-  settingSub: { color: '#888', fontSize: 12, marginTop: 4, lineHeight: 16 },
+  settingLabel: { color: '#1F2A24', fontSize: 15, fontWeight: '800' },
+  settingSub: { color: '#6B7468', fontSize: 12, marginTop: 4, lineHeight: 16 },
 
   timePickerContainer: {
     marginTop: 16,
     paddingTop: 16,
     borderTopWidth: 1,
-    borderTopColor: '#222',
+    borderTopColor: '#E6E0D6',
   },
-  timePickerLabel: { color: '#666', fontSize: 10, fontWeight: '900', letterSpacing: 1, marginBottom: 10 },
+  timePickerLabel: { color: '#6B7468', fontSize: 10, fontWeight: '900', letterSpacing: 1, marginBottom: 10 },
   timeChipsRow: { flexDirection: 'row', gap: 8, flexWrap: 'wrap' },
   timeChip: {
     paddingVertical: 8,
     paddingHorizontal: 14,
     borderRadius: 12,
-    backgroundColor: 'rgba(255,255,255,0.05)',
+    backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.09)',
+    borderColor: '#E6E0D6',
   },
   timeChipSelected: {
-    backgroundColor: '#10b981',
-    borderColor: '#10b981',
+    backgroundColor: '#2E7D5B',
+    borderColor: '#2E7D5B',
   },
-  timeChipText: { color: '#888', fontSize: 13, fontWeight: '800' },
+  timeChipText: { color: '#6B7468', fontSize: 13, fontWeight: '800' },
   timeChipTextSelected: { color: '#fff' },
 
   infoBox: {
     flexDirection: 'row',
     gap: 10,
-    backgroundColor: 'rgba(255,255,255,0.05)',
+    backgroundColor: '#FFFFFF',
     padding: 16,
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.09)',
+    borderColor: '#E6E0D6',
     marginTop: 8,
   },
-  infoText: { flex: 1, color: '#666', fontSize: 12, lineHeight: 18 },
+  infoText: { flex: 1, color: '#6B7468', fontSize: 12, lineHeight: 18 },
 });

@@ -112,7 +112,7 @@ const styles = StyleSheet.create({
   card: {
     width: '100%',
     maxWidth: 360,
-    backgroundColor: '#111827',
+    backgroundColor: '#FFFFFF',
     borderRadius: 20,
     padding: 24,
     alignItems: 'center',
@@ -129,14 +129,14 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   title: {
-    color: '#FFFFFF',
+    color: '#1F2A24',
     fontSize: 19,
     fontWeight: '700',
     textAlign: 'center',
     marginBottom: 8,
   },
   body: {
-    color: '#94A3B8',
+    color: '#6B7468',
     fontSize: 14,
     lineHeight: 20,
     textAlign: 'center',
@@ -144,7 +144,7 @@ const styles = StyleSheet.create({
   },
   primaryBtn: {
     width: '100%',
-    backgroundColor: '#10B981',
+    backgroundColor: '#2E7D5B',
     paddingVertical: 13,
     borderRadius: 12,
     alignItems: 'center',
@@ -170,7 +170,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   neverBtnText: {
-    color: '#64748B',
+    color: '#6B7468',
     fontSize: 12,
   },
 });

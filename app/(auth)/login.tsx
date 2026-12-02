@@ -191,7 +191,7 @@ export default function Login() {
       {/* Top Language Switcher Bar */}
       <View style={[styles.langBar, { paddingTop: insets.top + 10 }]}>
         <View style={styles.langPill}>
-          <Ionicons name="globe-outline" size={14} color="#10b981" />
+          <Ionicons name="globe-outline" size={14} color="#2E7D5B" />
           {['tr', 'en'].map((code) => (
             <TouchableOpacity
               key={code}
@@ -221,7 +221,7 @@ export default function Login() {
         <View style={styles.brand}>
           <StreakFitLogo size={88} animated />
           <Text style={styles.title}>
-            DIETITIAN<Text style={{ color: '#ff7a00' }}>FIT</Text>
+            DIETITIAN<Text style={{ color: '#C96A12' }}>FIT</Text>
           </Text>
           <Text style={styles.tagline}>{t('login.tagline')}</Text>
         </View>
@@ -257,7 +257,7 @@ export default function Login() {
                       ]}
                       onPress={() => setSelectedRole('user')}
                     >
-                      <AppIcon name="fitness" color="#10b981" size={18} bare />
+                      <AppIcon name="fitness" color="#2E7D5B" size={18} bare />
                       <Text
                         style={[
                           styles.roleChipText,
@@ -275,7 +275,7 @@ export default function Login() {
                       ]}
                       onPress={() => setSelectedRole('dietitian')}
                     >
-                      <AppIcon name="medkit" color="#10b981" size={18} bare />
+                      <AppIcon name="medkit" color="#2E7D5B" size={18} bare />
                       <Text
                         style={[
                           styles.roleChipText,
@@ -293,7 +293,7 @@ export default function Login() {
                   <TextInput
                     style={styles.input}
                     placeholder={t('login.username_placeholder')}
-                    placeholderTextColor="#64748b"
+                    placeholderTextColor="#9AA195"
                     value={username}
                     onChangeText={setUsername}
                     autoCapitalize="none"
@@ -308,7 +308,7 @@ export default function Login() {
               <TextInput
                 style={styles.input}
                 placeholder={t('login.email_placeholder')}
-                placeholderTextColor="#64748b"
+                placeholderTextColor="#9AA195"
                 value={email}
                 onChangeText={setEmail}
                 autoCapitalize="none"
@@ -322,7 +322,7 @@ export default function Login() {
               <TextInput
                 style={styles.input}
                 placeholder="••••••••"
-                placeholderTextColor="#64748b"
+                placeholderTextColor="#9AA195"
                 value={password}
                 onChangeText={setPassword}
                 secureTextEntry
@@ -341,7 +341,7 @@ export default function Login() {
               disabled={loading}
             >
               <LinearGradient
-                colors={['#10b981', '#059669']}
+                colors={['#2E7D5B', '#059669']}
                 style={styles.buttonGrad}
               >
                 <Text style={styles.buttonText}>
@@ -370,7 +370,7 @@ export default function Login() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#020617' },
+  container: { flex: 1, backgroundColor: '#FAF7F2' },
   langBar: {
     paddingHorizontal: 20,
     alignItems: 'flex-end',
@@ -379,12 +379,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: 'rgba(255, 255, 255, 0.06)',
+    backgroundColor: '#FFFFFF',
     paddingVertical: 4,
     paddingHorizontal: 10,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
+    borderColor: '#E6E0D6',
   },
   langBtn: {
     paddingVertical: 4,
@@ -392,10 +392,10 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   langBtnActive: {
-    backgroundColor: '#10b981',
+    backgroundColor: '#2E7D5B',
   },
   langBtnText: {
-    color: '#64748b',
+    color: '#6B7468',
     fontSize: 10,
     fontWeight: '900',
   },
@@ -408,11 +408,11 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 36,
     fontWeight: '900',
-    color: '#fff',
+    color: '#1F2A24',
     letterSpacing: -1,
     marginBottom: 8,
   },
-  tagline: { color: '#94a3b8', fontSize: 13, textAlign: 'center', fontWeight: '600' },
+  tagline: { color: '#6B7468', fontSize: 13, textAlign: 'center', fontWeight: '600' },
   card: { padding: 24 },
   form: { gap: 16 },
   googleBtn: {
@@ -443,15 +443,15 @@ const styles = StyleSheet.create({
   dividerLine: {
     flex: 1,
     height: 1,
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    backgroundColor: '#F1ECE3',
   },
   dividerText: {
-    color: '#64748b',
+    color: '#6B7468',
     fontSize: 9,
     fontWeight: '900',
     letterSpacing: 1.5,
   },
-  label: { color: '#64748b', fontSize: 10, fontWeight: '900', letterSpacing: 1.5, marginBottom: 6 },
+  label: { color: '#6B7468', fontSize: 10, fontWeight: '900', letterSpacing: 1.5, marginBottom: 6 },
   roleRow: { flexDirection: 'row', gap: 10, marginBottom: 8 },
   roleChip: {
     flex: 1,
@@ -460,29 +460,29 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 6,
     paddingVertical: 12,
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    backgroundColor: '#FFFFFF',
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
+    borderColor: '#E6E0D6',
   },
   roleChipActive: {
     backgroundColor: '#10b98120',
-    borderColor: '#10b981',
+    borderColor: '#2E7D5B',
   },
   roleChipIcon: { fontSize: 16 },
-  roleChipText: { color: '#94a3b8', fontSize: 11, fontWeight: '900', letterSpacing: 0.5 },
-  roleChipTextActive: { color: '#10b981' },
+  roleChipText: { color: '#6B7468', fontSize: 11, fontWeight: '900', letterSpacing: 0.5 },
+  roleChipTextActive: { color: '#2E7D5B' },
   input: {
-    backgroundColor: 'rgba(255, 255, 255, 0.06)',
+    backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
+    borderColor: '#E6E0D6',
     borderRadius: 14,
     padding: 16,
-    color: '#fff',
+    color: '#1F2A24',
     fontSize: 15,
   },
   forgotBtn: { alignSelf: 'flex-end', marginTop: -4 },
-  forgotText: { color: '#10b981', fontSize: 12, fontWeight: '700' },
+  forgotText: { color: '#2E7D5B', fontSize: 12, fontWeight: '700' },
   button: { borderRadius: 16, overflow: 'hidden', marginTop: 8 },
   buttonGrad: { padding: 18, alignItems: 'center' },
   buttonDisabled: { opacity: 0.5 },
@@ -493,7 +493,7 @@ const styles = StyleSheet.create({
     letterSpacing: 1.5,
   },
   switchText: {
-    color: '#94a3b8',
+    color: '#6B7468',
     textAlign: 'center',
     marginTop: 12,
     fontSize: 13,

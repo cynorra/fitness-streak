@@ -8,11 +8,11 @@
     "description": "Book real dietitians, follow diet plans, track workouts & streaks with friends.",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "dark",
+    "userInterfaceStyle": "light",
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
-      "backgroundColor": "#010E24"
+      "backgroundColor": "#FAF7F2"
     },
     "ios": {
       "supportsTablet": true,
@@ -26,7 +26,7 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#010E24"
+        "backgroundColor": "#2E7D5B"
       },
       "package": "com.vitatribe.fitness.spor.diyet.diyetisyen",
       "versionCode": 17,

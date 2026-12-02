@@ -81,7 +81,7 @@ export default function FastingTrackerScreen() {
       ? { title: t('fasting.phase2'), color: '#fbbf24', icon: 'pulse-outline' }
       : hoursFasted < 12
       ? { title: t('fasting.phase3'), color: '#f97316', icon: 'flame-outline' }
-      : { title: t('fasting.phase4'), color: '#10b981', icon: 'leaf-outline' };
+      : { title: t('fasting.phase4'), color: '#2E7D5B', icon: 'leaf-outline' };
 
   return (
     <View style={styles.container}>
@@ -226,7 +226,7 @@ export default function FastingTrackerScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#050607' },
+  container: { flex: 1, backgroundColor: '#FAF7F2' },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -238,27 +238,27 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    backgroundColor: '#F1ECE3',
     justifyContent: 'center',
     alignItems: 'center',
   },
-  headerTitle: { color: '#fff', fontSize: 18, fontWeight: '900', letterSpacing: 2 },
+  headerTitle: { color: '#1F2A24', fontSize: 18, fontWeight: '900', letterSpacing: 2 },
   scrollContent: { padding: 20, gap: 24, paddingBottom: 40 },
   modeRow: { flexDirection: 'row', gap: 10 },
   modeChip: {
     flex: 1,
     paddingVertical: 12,
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    backgroundColor: '#FFFFFF',
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
+    borderColor: '#E6E0D6',
     alignItems: 'center',
   },
   modeChipActive: {
     backgroundColor: '#f97316',
     borderColor: '#f97316',
   },
-  modeChipText: { color: '#94a3b8', fontSize: 12, fontWeight: '800' },
+  modeChipText: { color: '#6B7468', fontSize: 12, fontWeight: '800' },
   modeChipTextActive: { color: '#fff' },
   timerCardContainer: { alignItems: 'center' },
   timerCard: { width: '100%', borderRadius: 32, padding: 24, gap: 24 },
@@ -276,16 +276,16 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   timerValue: {
-    color: '#fff',
+    color: '#1F2A24',
     fontSize: 48,
     fontWeight: '900',
     letterSpacing: -2,
   },
-  timerSubText: { color: '#94a3b8', fontSize: 14, fontWeight: '700', marginTop: 4 },
+  timerSubText: { color: '#6B7468', fontSize: 14, fontWeight: '700', marginTop: 4 },
   progressBarBg: {
     width: '100%',
     height: 8,
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    backgroundColor: '#F1ECE3',
     borderRadius: 4,
     marginTop: 20,
     overflow: 'hidden',
@@ -306,7 +306,7 @@ const styles = StyleSheet.create({
   actionBtnText: { color: '#fff', fontSize: 16, fontWeight: '900', letterSpacing: 1 },
   section: { gap: 12 },
   sectionTitle: {
-    color: '#64748b',
+    color: '#6B7468',
     fontSize: 11,
     fontWeight: '900',
     letterSpacing: 2,
@@ -321,5 +321,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   phaseTitle: { fontSize: 16, fontWeight: '900' },
-  phaseDesc: { color: '#94a3b8', fontSize: 12, marginTop: 4, lineHeight: 18 },
+  phaseDesc: { color: '#6B7468', fontSize: 12, marginTop: 4, lineHeight: 18 },
 });

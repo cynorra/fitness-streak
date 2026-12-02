@@ -42,6 +42,6 @@ export default function AnimatedScreen({ children, style }: AnimatedScreenProps)
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0a0a0a',
+    backgroundColor: '#FAF7F2',
   },
 });

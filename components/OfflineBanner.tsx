@@ -21,6 +21,6 @@ export default function OfflineBanner() {
 
 const styles = StyleSheet.create({
   wrap: { position: 'absolute', left: 0, right: 0, bottom: 0, alignItems: 'center', paddingHorizontal: 16 },
-  banner: { backgroundColor: '#7f1d1d', borderRadius: 12, paddingVertical: 10, paddingHorizontal: 14 },
-  text: { color: '#fff', fontSize: 13, fontWeight: '600', textAlign: 'center' },
+  banner: { backgroundColor: '#F1ECE3', borderRadius: 12, paddingVertical: 10, paddingHorizontal: 14 },
+  text: { color: '#1F2A24', fontSize: 13, fontWeight: '600', textAlign: 'center' },
 });

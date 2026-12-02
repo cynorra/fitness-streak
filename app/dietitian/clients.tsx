@@ -196,17 +196,17 @@ export default function DietitianClients({ hideBack }: { hideBack?: boolean } = 
           }}
           style={styles.calcTriggerBtn}
         >
-          <Ionicons name="calculator-outline" size={22} color="#10b981" />
+          <Ionicons name="calculator-outline" size={22} color="#2E7D5B" />
         </TouchableOpacity>
       </View>
 
       {/* Search Input */}
       <View style={styles.searchBar}>
-        <Ionicons name="search" size={18} color="#64748b" />
+        <Ionicons name="search" size={18} color="#6B7468" />
         <TextInput
           style={styles.searchInput}
           placeholder={t('clients.search')}
-          placeholderTextColor="#64748b"
+          placeholderTextColor="#9AA195"
           value={search}
           onChangeText={setSearch}
         />
@@ -221,7 +221,7 @@ export default function DietitianClients({ hideBack }: { hideBack?: boolean } = 
           </View>
           <View style={styles.statDivider} />
           <View style={styles.statBox}>
-            <Text style={[styles.statVal, { color: '#10b981' }]}>{clients.filter((c) => c.status === 'approved').length}</Text>
+            <Text style={[styles.statVal, { color: '#2E7D5B' }]}>{clients.filter((c) => c.status === 'approved').length}</Text>
             <Text style={styles.statLbl}>{t('clients.approved')}</Text>
           </View>
           <View style={styles.statDivider} />
@@ -268,10 +268,10 @@ export default function DietitianClients({ hideBack }: { hideBack?: boolean } = 
         <Text style={styles.sectionTitle}>{t('clients.active')}</Text>
 
         {loading ? (
-          <ActivityIndicator size="large" color="#10b981" style={{ marginTop: 40 }} />
+          <ActivityIndicator size="large" color="#2E7D5B" style={{ marginTop: 40 }} />
         ) : filteredClients.length === 0 ? (
           <GlassCard style={styles.emptyCard}>
-            <AppIcon name="medkit" color="#10b981" size={64} style={{ marginBottom: 12 }} />
+            <AppIcon name="medkit" color="#2E7D5B" size={64} style={{ marginBottom: 12 }} />
             <Text style={styles.emptyTitle}>{t('clients.empty_title')}</Text>
             <Text style={styles.emptyDesc}>
               {t('clients.empty_desc')}
@@ -333,10 +333,10 @@ export default function DietitianClients({ hideBack }: { hideBack?: boolean } = 
               {item.status === 'pending' && (
                 <View style={[styles.actionsRow, { marginBottom: 10 }]}>
                   <TouchableOpacity
-                    style={[styles.actionBtn, { backgroundColor: '#10b98120', borderColor: '#10b981' }]}
+                    style={[styles.actionBtn, { backgroundColor: '#10b98120', borderColor: '#2E7D5B' }]}
                     onPress={() => respondToRequest(item.id, true)}
                   >
-                    <Text style={[styles.actionBtnText, { color: '#10b981' }]}>{t('clients.approve')}</Text>
+                    <Text style={[styles.actionBtnText, { color: '#2E7D5B' }]}>{t('clients.approve')}</Text>
                   </TouchableOpacity>
                   <TouchableOpacity
                     style={[styles.actionBtn, { backgroundColor: '#ef444420', borderColor: '#ef4444' }]}
@@ -382,7 +382,7 @@ export default function DietitianClients({ hideBack }: { hideBack?: boolean } = 
               {/* Action Buttons */}
               <View style={styles.actionsRow}>
                 <TouchableOpacity
-                  style={[styles.actionBtn, { backgroundColor: '#10b98120', borderColor: '#10b981' }]}
+                  style={[styles.actionBtn, { backgroundColor: '#10b98120', borderColor: '#2E7D5B' }]}
                   onPress={() => {
                     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
                     router.push({
@@ -391,8 +391,8 @@ export default function DietitianClients({ hideBack }: { hideBack?: boolean } = 
                     });
                   }}
                 >
-                  <Ionicons name="document-text-outline" size={16} color="#10b981" />
-                  <Text style={[styles.actionBtnText, { color: '#10b981' }]}>{t('clients.write_diet')}</Text>
+                  <Ionicons name="document-text-outline" size={16} color="#2E7D5B" />
+                  <Text style={[styles.actionBtnText, { color: '#2E7D5B' }]}>{t('clients.write_diet')}</Text>
                 </TouchableOpacity>
 
                 <TouchableOpacity
@@ -429,7 +429,7 @@ export default function DietitianClients({ hideBack }: { hideBack?: boolean } = 
             <View style={styles.modalHeader}>
               <Text style={styles.modalTitle}>{t('clients.calc_title')}</Text>
               <TouchableOpacity onPress={() => setCalcModalVisible(false)}>
-                <Ionicons name="close-circle" size={24} color="#64748b" />
+                <Ionicons name="close-circle" size={24} color="#6B7468" />
               </TouchableOpacity>
             </View>
 
@@ -505,7 +505,7 @@ export default function DietitianClients({ hideBack }: { hideBack?: boolean } = 
                 <View style={styles.resultBox}>
                   <Text style={styles.resultRow}>{t('clients.bmr')} <Text style={styles.resHighlight}>{calcResult.bmr} kcal</Text></Text>
                   <Text style={styles.resultRow}>{t('clients.tdee')} <Text style={styles.resHighlight}>{calcResult.tdee} kcal</Text></Text>
-                  <Text style={styles.resultRow}>{t('clients.target')} <Text style={[styles.resHighlight, { color: '#10b981' }]}>{calcResult.targetCalories} kcal</Text></Text>
+                  <Text style={styles.resultRow}>{t('clients.target')} <Text style={[styles.resHighlight, { color: '#2E7D5B' }]}>{calcResult.targetCalories} kcal</Text></Text>
                   <Text style={styles.resultRow}>{t('clients.protein')}: {calcResult.macros.proteinGrams}g ({calcResult.macros.proteinPct}%) | {t('clients.carbs')}: {calcResult.macros.carbsGrams}g ({calcResult.macros.carbsPct}%) | {t('clients.fat')}: {calcResult.macros.fatGrams}g ({calcResult.macros.fatPct}%)</Text>
                   <Text style={styles.calcNote}>{t('clients.calc_note')}</Text>
                 </View>
@@ -519,7 +519,7 @@ export default function DietitianClients({ hideBack }: { hideBack?: boolean } = 
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#050607' },
+  container: { flex: 1, backgroundColor: '#FAF7F2' },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -529,19 +529,19 @@ const styles = StyleSheet.create({
   },
   backBtn: { padding: 4 },
   headerTitles: { flex: 1 },
-  headerTitle: { color: '#fff', fontSize: 16, fontWeight: '900', letterSpacing: 0.5 },
-  headerSub: { color: '#64748b', fontSize: 11, fontWeight: '600' },
+  headerTitle: { color: '#1F2A24', fontSize: 16, fontWeight: '900', letterSpacing: 0.5 },
+  headerSub: { color: '#6B7468', fontSize: 11, fontWeight: '600' },
   calcTriggerBtn: {
     backgroundColor: '#10b98120',
     padding: 10,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#10b981',
+    borderColor: '#2E7D5B',
   },
   searchBar: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    backgroundColor: '#FFFFFF',
     marginHorizontal: 20,
     marginBottom: 12,
     borderRadius: 14,
@@ -549,19 +549,19 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     gap: 10,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
+    borderColor: '#E6E0D6',
   },
-  searchInput: { flex: 1, color: '#fff', fontSize: 14 },
+  searchInput: { flex: 1, color: '#1F2A24', fontSize: 14 },
   scrollContent: { paddingHorizontal: 20, paddingBottom: 40 },
   statsCard: { flexDirection: 'row', padding: 18, marginBottom: 20, justifyContent: 'space-around' },
   statBox: { alignItems: 'center' },
-  statVal: { color: '#fff', fontSize: 20, fontWeight: '900' },
-  statLbl: { color: '#64748b', fontSize: 9, fontWeight: '900', marginTop: 4 },
-  statDivider: { width: 1, backgroundColor: 'rgba(255, 255, 255, 0.1)' },
-  sectionTitle: { color: '#94a3b8', fontSize: 11, fontWeight: '900', letterSpacing: 1.5, marginBottom: 12 },
+  statVal: { color: '#1F2A24', fontSize: 20, fontWeight: '900' },
+  statLbl: { color: '#6B7468', fontSize: 9, fontWeight: '900', marginTop: 4 },
+  statDivider: { width: 1, backgroundColor: '#F1ECE3' },
+  sectionTitle: { color: '#6B7468', fontSize: 11, fontWeight: '900', letterSpacing: 1.5, marginBottom: 12 },
   emptyCard: { padding: 32, alignItems: 'center' },
-  emptyTitle: { color: '#fff', fontSize: 16, fontWeight: '800', marginBottom: 6 },
-  emptyDesc: { color: '#64748b', fontSize: 12, textAlign: 'center' },
+  emptyTitle: { color: '#1F2A24', fontSize: 16, fontWeight: '800', marginBottom: 6 },
+  emptyDesc: { color: '#6B7468', fontSize: 12, textAlign: 'center' },
   clientCard: { padding: 16, marginBottom: 14 },
   clientHeader: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 14 },
   avatarCircle: {
@@ -572,21 +572,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#10b981',
+    borderColor: '#2E7D5B',
   },
-  avatarText: { color: '#10b981', fontSize: 18, fontWeight: '900' },
+  avatarText: { color: '#2E7D5B', fontSize: 18, fontWeight: '900' },
   clientInfo: { flex: 1 },
-  clientName: { color: '#fff', fontSize: 15, fontWeight: '800' },
-  clientStreak: { color: '#64748b', fontSize: 11, marginTop: 2 },
+  clientName: { color: '#1F2A24', fontSize: 15, fontWeight: '800' },
+  clientStreak: { color: '#6B7468', fontSize: 11, marginTop: 2 },
   complianceBadge: {
     backgroundColor: '#10b98120',
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#10b981',
+    borderColor: '#2E7D5B',
   },
-  complianceText: { color: '#10b981', fontSize: 10, fontWeight: '900' },
+  complianceText: { color: '#2E7D5B', fontSize: 10, fontWeight: '900' },
   actionsRow: { flexDirection: 'row', gap: 8 },
   actionBtn: {
     flex: 1,
@@ -603,40 +603,40 @@ const styles = StyleSheet.create({
   modalContent: { padding: 24, maxHeight: '80%' },
   modalHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 },
   modalTitle: { color: '#fff', fontSize: 16, fontWeight: '900' },
-  inputLabel: { color: '#94a3b8', fontSize: 10, fontWeight: '900', marginTop: 8 },
+  inputLabel: { color: '#6B7468', fontSize: 10, fontWeight: '900', marginTop: 8 },
   statusStrip: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 14, paddingHorizontal: 4 },
   statusChip: { fontSize: 12, fontWeight: '800' },
   cockpitRow: { flexDirection: 'row', borderLeftWidth: 4, backgroundColor: '#ffffff08', borderRadius: 10, paddingVertical: 10, paddingHorizontal: 12, marginBottom: 10 },
   cockpitCell: { flex: 1 },
   cockpitValue: { color: '#fff', fontSize: 14, fontWeight: '900' },
-  cockpitLabel: { color: '#71717a', fontSize: 10, fontWeight: '700', marginTop: 2 },
+  cockpitLabel: { color: '#6B7468', fontSize: 10, fontWeight: '700', marginTop: 2 },
   scoreCard: { padding: 16, marginBottom: 16 },
   scoreRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  scoreTitle: { color: '#94a3b8', fontSize: 11, fontWeight: '900', letterSpacing: 1, textTransform: 'uppercase', marginBottom: 4 },
-  scoreSub: { color: '#a1a1aa', fontSize: 12, fontWeight: '600', marginTop: 4 },
+  scoreTitle: { color: '#6B7468', fontSize: 11, fontWeight: '900', letterSpacing: 1, textTransform: 'uppercase', marginBottom: 4 },
+  scoreSub: { color: '#6B7468', fontSize: 12, fontWeight: '600', marginTop: 4 },
   scorePill: { borderWidth: 1, borderRadius: 14, paddingVertical: 8, paddingHorizontal: 14, alignItems: 'center' },
   scoreValue: { fontSize: 26, fontWeight: '900' },
-  scoreLabel: { color: '#71717a', fontSize: 9, fontWeight: '800', textTransform: 'uppercase' },
+  scoreLabel: { color: '#6B7468', fontSize: 9, fontWeight: '800', textTransform: 'uppercase' },
   reviewRow: { marginTop: 10, gap: 4 },
-  reviewText: { color: '#d4d4d8', fontSize: 12 },
+  reviewText: { color: '#6B7468', fontSize: 12 },
   chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { paddingVertical: 8, paddingHorizontal: 12, borderRadius: 999, borderWidth: 1, borderColor: '#334155', backgroundColor: '#0f172a' },
-  chipActive: { borderColor: '#10b981', backgroundColor: '#10b98122' },
-  chipText: { color: '#94a3b8', fontSize: 12, fontWeight: '700' },
-  chipTextActive: { color: '#10b981' },
-  calcNote: { color: '#64748b', fontSize: 11, marginTop: 8 },
+  chip: { paddingVertical: 8, paddingHorizontal: 12, borderRadius: 999, borderWidth: 1, borderColor: '#334155', backgroundColor: '#FFFFFF' },
+  chipActive: { borderColor: '#2E7D5B', backgroundColor: '#10b98122' },
+  chipText: { color: '#6B7468', fontSize: 12, fontWeight: '700' },
+  chipTextActive: { color: '#2E7D5B' },
+  calcNote: { color: '#6B7468', fontSize: 11, marginTop: 8 },
   modalInput: {
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    backgroundColor: '#F1ECE3',
     borderRadius: 12,
     padding: 12,
-    color: '#fff',
+    color: '#1F2A24',
     fontSize: 14,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
+    borderColor: '#E6E0D6',
   },
-  calcBtn: { backgroundColor: '#10b981', padding: 14, borderRadius: 12, alignItems: 'center', marginTop: 16 },
+  calcBtn: { backgroundColor: '#2E7D5B', padding: 14, borderRadius: 12, alignItems: 'center', marginTop: 16 },
   calcBtnText: { color: '#fff', fontWeight: '900', fontSize: 14 },
-  resultBox: { marginTop: 16, backgroundColor: 'rgba(16, 185, 129, 0.1)', padding: 14, borderRadius: 12, gap: 6 },
+  resultBox: { marginTop: 16, backgroundColor: 'rgba(46, 125, 91, 0.1)', padding: 14, borderRadius: 12, gap: 6 },
   resultRow: { color: '#cbd5e1', fontSize: 12 },
   resHighlight: { fontWeight: '900', color: '#fff' },
 });

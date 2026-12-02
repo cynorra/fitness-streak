@@ -128,7 +128,7 @@ export default function StreakHome() {
       <AmbientBackground />
       <ScrollView
         style={styles.container}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#10b981" />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#2E7D5B" />}
         showsVerticalScrollIndicator={false}
       >
         {/* Header */}
@@ -137,7 +137,7 @@ export default function StreakHome() {
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, flex: 1 }}>
               <StreakFitLogo size={36} animated />
               <Text style={styles.logoText} numberOfLines={1} adjustsFontSizeToFit>
-                DIETITIAN<Text style={{ color: '#ff7a00' }}>FIT</Text>
+                DIETITIAN<Text style={{ color: '#C96A12' }}>FIT</Text>
               </Text>
             </View>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
@@ -148,7 +148,7 @@ export default function StreakHome() {
                 }}
                 style={styles.msgBtn}
               >
-                <Ionicons name="notifications-outline" size={20} color="#ff7a00" />
+                <Ionicons name="notifications-outline" size={20} color="#C96A12" />
               </TouchableOpacity>
               <TouchableOpacity
                 onPress={() => {
@@ -157,7 +157,7 @@ export default function StreakHome() {
                 }}
                 style={styles.msgBtn}
               >
-                <Ionicons name="paper-plane-outline" size={20} color="#ff7a00" />
+                <Ionicons name="paper-plane-outline" size={20} color="#C96A12" />
               </TouchableOpacity>
             </View>
           </View>
@@ -171,7 +171,7 @@ export default function StreakHome() {
           entering={FadeInUp.delay(100).duration(500).springify()}
           style={styles.streakCard}
         >
-          <GradientCard radius={20} padding={22} accent="#10b981" contentStyle={{ alignItems: 'center' }}>
+          <GradientCard radius={20} padding={22} accent="#2E7D5B" contentStyle={{ alignItems: 'center' }}>
             <AnimatedStreakNumber streak={streak} />
             <Animated.View
               entering={FadeInDown.delay(300).duration(400)}
@@ -186,16 +186,16 @@ export default function StreakHome() {
         {profile?.role === 'dietitian' && dtStats && (
           <Animated.View entering={FadeInUp.delay(150).duration(450).springify()} style={{ paddingHorizontal: 16, marginBottom: 20 }}>
             <PressableScale onPress={() => router.push('/dietitian/clients' as any)}>
-              <GradientCard accent="#10b981" padding={18}>
+              <GradientCard accent="#2E7D5B" padding={18}>
                 <View style={styles.dtHeader}>
-                  <AppIcon name="medkit" color="#10b981" size={40} />
+                  <AppIcon name="medkit" color="#2E7D5B" size={40} />
                   <View style={{ flex: 1 }}>
                     <Text style={styles.dtTitle}>{t('home.dt_title')}</Text>
                     <Text style={styles.dtSub}>
                       {dtStats.pending > 0 ? t('home.dt_pending', { n: dtStats.pending }) : t('home.dt_none')}
                     </Text>
                   </View>
-                  <Ionicons name="chevron-forward" size={20} color="#10b981" />
+                  <Ionicons name="chevron-forward" size={20} color="#2E7D5B" />
                 </View>
                 <View style={styles.dtRow}>
                   <View style={styles.dtCell}>
@@ -251,13 +251,13 @@ export default function StreakHome() {
           style={styles.performanceRow}
         >
           {/* Quick Workout Launcher */}
-          <GradientCard style={{ flex: 1.1 }} accent="#ff7a00" padding={18}>
+          <GradientCard style={{ flex: 1.1 }} accent="#C96A12" padding={18}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
               <View style={styles.badgePill}>
-                <View style={[styles.pulseDot, { backgroundColor: '#ff7a00' }]} />
+                <View style={[styles.pulseDot, { backgroundColor: '#C96A12' }]} />
                 <Text style={styles.badgePillText}>DAILY TARGET</Text>
               </View>
-              <Ionicons name="flash" size={16} color="#ff7a00" />
+              <Ionicons name="flash" size={16} color="#C96A12" />
             </View>
             <Text style={styles.targetTitle}>
               {weekWorkouts.length > 0 ? `${weekWorkouts.length} Logged This Week` : '30 Min Target'}
@@ -278,10 +278,10 @@ export default function StreakHome() {
           </GradientCard>
 
           {/* Athletic Consistency / Record Dial */}
-          <GradientCard style={{ flex: 0.9 }} accent="#10b981" padding={18}>
+          <GradientCard style={{ flex: 0.9 }} accent="#2E7D5B" padding={18}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
               <Text style={styles.metricLabel}>BEST RECORD</Text>
-              <Ionicons name="trophy-outline" size={16} color="#10b981" />
+              <Ionicons name="trophy-outline" size={16} color="#2E7D5B" />
             </View>
             <Text style={styles.metricBigNum}>{profile?.longest_streak ?? 0}</Text>
             <Text style={styles.metricUnit}>DAYS PEAK</Text>
@@ -389,7 +389,7 @@ export default function StreakHome() {
                 router.push('/tracker' as any);
               }}
             >
-              <AppIcon name="location" color="#10b981" size={48} style={{ marginBottom: 6 }} />
+              <AppIcon name="location" color="#2E7D5B" size={48} style={{ marginBottom: 6 }} />
               <Text style={styles.moduleTitle}>{t('home.gps')}</Text>
               <Text style={styles.moduleSub}>{t('home.gps_sub')}</Text>
             </PressableScale>
@@ -466,68 +466,68 @@ export default function StreakHome() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#050607' },
+  root: { flex: 1, backgroundColor: '#FAF7F2' },
   container: { flex: 1, backgroundColor: 'transparent' },
   header: { padding: 24, gap: 12 },
   logoRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
-  msgBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: 'rgba(16,185,129,0.1)', justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: 'rgba(16,185,129,0.3)' },
+  msgBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: 'rgba(46,125,91,0.1)', justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: 'rgba(46,125,91,0.3)' },
   msgIcon: { fontSize: 20 },
-  logoBox: { width: 32, height: 32, backgroundColor: '#10b981', borderRadius: 8, justifyContent: 'center', alignItems: 'center' },
+  logoBox: { width: 32, height: 32, backgroundColor: '#2E7D5B', borderRadius: 8, justifyContent: 'center', alignItems: 'center' },
   logoLetter: { color: '#fff', fontWeight: '900', fontSize: 18 },
   logoText: { color: '#fff', fontSize: 22, fontWeight: '900', letterSpacing: -1.5 },
-  hello: { color: '#666', fontSize: 11, fontWeight: '900', letterSpacing: 2 },
+  hello: { color: '#6B7468', fontSize: 11, fontWeight: '900', letterSpacing: 2 },
   streakCard: { margin: 16 },
   dtHeader: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  dtTitle: { color: '#fff', fontSize: 15, fontWeight: '900' },
-  dtSub: { color: '#8b93a1', fontSize: 12, fontWeight: '600', marginTop: 2 },
+  dtTitle: { color: '#1F2A24', fontSize: 15, fontWeight: '900' },
+  dtSub: { color: '#6B7468', fontSize: 12, fontWeight: '600', marginTop: 2 },
   dtRow: { flexDirection: 'row', marginTop: 16, gap: 8 },
-  dtCell: { flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: 14, backgroundColor: 'rgba(255,255,255,0.05)' },
-  dtValue: { color: '#fff', fontSize: 24, fontWeight: '900' },
-  dtLabel: { color: '#6b7280', fontSize: 9, fontWeight: '800', letterSpacing: 1, textTransform: 'uppercase', marginTop: 2 },
+  dtCell: { flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: 14, backgroundColor: '#FFFFFF' },
+  dtValue: { color: '#1F2A24', fontSize: 24, fontWeight: '900' },
+  dtLabel: { color: '#6B7468', fontSize: 9, fontWeight: '800', letterSpacing: 1, textTransform: 'uppercase', marginTop: 2 },
   greetingBox: {
     marginTop: 24, paddingVertical: 8, paddingHorizontal: 16,
-    backgroundColor: '#1a1a1a', borderRadius: 12, borderWidth: 1, borderColor: '#2a2a2a',
+    backgroundColor: '#F1ECE3', borderRadius: 12, borderWidth: 1, borderColor: '#E6E0D6',
   },
-  greeting: { color: '#fff', fontSize: 10, fontWeight: '900', letterSpacing: 1, textAlign: 'center' },
+  greeting: { color: '#1F2A24', fontSize: 10, fontWeight: '900', letterSpacing: 1, textAlign: 'center' },
   weekStrip: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 16, marginBottom: 24 },
   dayCol: { alignItems: 'center', flex: 1 },
-  dayLabel: { color: '#444', fontSize: 10, fontWeight: '900', marginBottom: 8, textTransform: 'uppercase', letterSpacing: 1 },
+  dayLabel: { color: '#9AA195', fontSize: 10, fontWeight: '900', marginBottom: 8, textTransform: 'uppercase', letterSpacing: 1 },
   dayDot: {
     width: 40, height: 40, borderRadius: 12,
-    backgroundColor: 'rgba(255,255,255,0.05)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.1)',
+    backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E6E0D6',
     justifyContent: 'center', alignItems: 'center',
   },
   dayDotActive: {
-    backgroundColor: '#10b981', borderColor: '#10b981',
-    shadowColor: '#10b981', shadowOpacity: 0, shadowRadius: 12, shadowOffset: { width: 0, height: 4 },
+    backgroundColor: '#2E7D5B', borderColor: '#2E7D5B',
+    shadowColor: '#2E7D5B', shadowOpacity: 0, shadowRadius: 12, shadowOffset: { width: 0, height: 4 },
   },
   checkmark: { color: '#fff', fontWeight: '900', fontSize: 18 },
-  dayNum: { color: '#666', fontSize: 10, fontWeight: '900', marginTop: 6 },
+  dayNum: { color: '#6B7468', fontSize: 10, fontWeight: '900', marginTop: 6 },
   performanceRow: { flexDirection: 'row', paddingHorizontal: 16, gap: 12, marginBottom: 28 },
   badgePill: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: 'rgba(255,122,0,0.12)', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 12 },
   pulseDot: { width: 5, height: 5, borderRadius: 2.5 },
-  badgePillText: { color: '#ff7a00', fontSize: 9, fontWeight: '800', letterSpacing: 1 },
-  targetTitle: { color: '#ffffff', fontSize: 16, fontWeight: '900', letterSpacing: -0.5, marginBottom: 4 },
+  badgePillText: { color: '#C96A12', fontSize: 9, fontWeight: '800', letterSpacing: 1 },
+  targetTitle: { color: '#1F2A24', fontSize: 16, fontWeight: '900', letterSpacing: -0.5, marginBottom: 4 },
   targetSub: { color: '#78716c', fontSize: 11, fontWeight: '600', marginBottom: 14, lineHeight: 15 },
-  quickStartBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, backgroundColor: '#ff7a00', paddingVertical: 9, paddingHorizontal: 12, borderRadius: 12 },
+  quickStartBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, backgroundColor: '#C96A12', paddingVertical: 9, paddingHorizontal: 12, borderRadius: 12 },
   quickStartText: { color: '#000000', fontSize: 11, fontWeight: '900', letterSpacing: 0.5 },
-  metricLabel: { color: '#64748b', fontSize: 9, fontWeight: '800', letterSpacing: 1.5, textTransform: 'uppercase' },
-  metricBigNum: { color: '#10b981', fontSize: 32, fontWeight: '900', letterSpacing: -1.5, marginTop: 4, fontVariant: ['tabular-nums'] },
-  metricUnit: { color: '#94a3b8', fontSize: 9, fontWeight: '800', letterSpacing: 1, textTransform: 'uppercase' },
-  metricDivider: { height: 1, backgroundColor: 'rgba(255,255,255,0.06)', marginVertical: 8 },
-  metricSub: { color: '#64748b', fontSize: 10, fontWeight: '600', lineHeight: 14 },
+  metricLabel: { color: '#6B7468', fontSize: 9, fontWeight: '800', letterSpacing: 1.5, textTransform: 'uppercase' },
+  metricBigNum: { color: '#2E7D5B', fontSize: 32, fontWeight: '900', letterSpacing: -1.5, marginTop: 4, fontVariant: ['tabular-nums'] },
+  metricUnit: { color: '#6B7468', fontSize: 9, fontWeight: '800', letterSpacing: 1, textTransform: 'uppercase' },
+  metricDivider: { height: 1, backgroundColor: '#FFFFFF', marginVertical: 8 },
+  metricSub: { color: '#6B7468', fontSize: 10, fontWeight: '600', lineHeight: 14 },
   statsRow: { flexDirection: 'row', paddingHorizontal: 16, gap: 12, marginBottom: 32 },
-  statValue: { color: '#fff', fontSize: 36, fontWeight: '900', letterSpacing: -2, marginTop: 6 },
-  statLabel: { color: '#6b7280', fontSize: 9, fontWeight: '900', marginTop: 4, textTransform: 'uppercase', letterSpacing: 1.5 },
+  statValue: { color: '#1F2A24', fontSize: 36, fontWeight: '900', letterSpacing: -2, marginTop: 6 },
+  statLabel: { color: '#6B7468', fontSize: 9, fontWeight: '900', marginTop: 4, textTransform: 'uppercase', letterSpacing: 1.5 },
   
   gamificationRow: { flexDirection: 'row', paddingHorizontal: 16, gap: 12, marginBottom: 32 },
   gamificationCard: {
-    flex: 1, backgroundColor: 'rgba(255,255,255,0.045)', padding: 20,
-    borderRadius: 22, borderWidth: 1, borderColor: 'rgba(255,255,255,0.1)',
+    flex: 1, backgroundColor: '#FFFFFF', padding: 20,
+    borderRadius: 22, borderWidth: 1, borderColor: '#E6E0D6',
     alignItems: 'center', justifyContent: 'center',
   },
   gamificationIcon: { fontSize: 28, marginBottom: 8 },
-  gamificationLabel: { color: '#10b981', fontSize: 11, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 1, textAlign: 'center' },
+  gamificationLabel: { color: '#2E7D5B', fontSize: 11, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 1, textAlign: 'center' },
 
   recentSection: { paddingHorizontal: 16, paddingBottom: 40 },
   quickModulesSection: { paddingHorizontal: 16, marginBottom: 32 },
@@ -535,7 +535,7 @@ const styles = StyleSheet.create({
   moduleCard: {
     width: 124,
     height: 124,
-    backgroundColor: 'rgba(255,255,255,0.045)',
+    backgroundColor: '#FFFFFF',
     borderRadius: 26,
     borderWidth: 1,
     padding: 14,
@@ -543,24 +543,24 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   moduleIcon: { fontSize: 32, marginBottom: 6 },
-  moduleTitle: { color: '#fff', fontSize: 12, fontWeight: '900', textAlign: 'center' },
-  moduleSub: { color: '#666', fontSize: 9, fontWeight: '700', marginTop: 2, textAlign: 'center' },
+  moduleTitle: { color: '#1F2A24', fontSize: 12, fontWeight: '900', textAlign: 'center' },
+  moduleSub: { color: '#6B7468', fontSize: 9, fontWeight: '700', marginTop: 2, textAlign: 'center' },
   sectionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 },
-  sectionTitle: { color: '#666', fontSize: 10, fontWeight: '900', letterSpacing: 3, textTransform: 'uppercase' },
-  seeAllText: { color: '#10b981', fontSize: 10, fontWeight: '900', letterSpacing: 1 },
+  sectionTitle: { color: '#6B7468', fontSize: 10, fontWeight: '900', letterSpacing: 3, textTransform: 'uppercase' },
+  seeAllText: { color: '#2E7D5B', fontSize: 10, fontWeight: '900', letterSpacing: 1 },
   workoutRow: {
-    backgroundColor: 'rgba(255,255,255,0.045)', padding: 20, borderRadius: 22,
+    backgroundColor: '#FFFFFF', padding: 20, borderRadius: 22,
     marginBottom: 12, flexDirection: 'row',
     justifyContent: 'space-between', alignItems: 'center',
-    borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)',
+    borderWidth: 1, borderColor: '#E6E0D6',
   },
-  workoutType: { color: '#fff', fontSize: 15, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.5 },
-  workoutDate: { color: '#444', fontSize: 11, fontWeight: '700', marginTop: 2 },
-  workoutDuration: { color: '#10b981', fontSize: 18, fontWeight: '900', letterSpacing: -0.5 },
+  workoutType: { color: '#1F2A24', fontSize: 15, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.5 },
+  workoutDate: { color: '#9AA195', fontSize: 11, fontWeight: '700', marginTop: 2 },
+  workoutDuration: { color: '#2E7D5B', fontSize: 18, fontWeight: '900', letterSpacing: -0.5 },
   fab: {
     position: 'absolute', bottom: 20, right: 20,
     width: 56, height: 56, borderRadius: 28,
   },
-  fabFill: { width: 56, height: 56, borderRadius: 28, justifyContent: 'center', alignItems: 'center', backgroundColor: '#10b981' },
+  fabFill: { width: 56, height: 56, borderRadius: 28, justifyContent: 'center', alignItems: 'center', backgroundColor: '#2E7D5B' },
   fabIcon: { color: '#fff', fontSize: 32, fontWeight: '900', marginTop: -2 },
 });

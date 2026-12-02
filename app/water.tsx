@@ -84,7 +84,7 @@ export default function WaterTrackerScreen() {
     <View style={styles.container}>
       <AmbientBackground />
       <LinearGradient
-        colors={['#050B14', '#0A1224', '#030712']}
+        colors={['#FAF7F2', '#FAF7F2', '#FAF7F2']}
         style={StyleSheet.absoluteFill}
       />
 
@@ -203,7 +203,7 @@ export default function WaterTrackerScreen() {
                   <Text style={styles.logAmount}>+{log.amount} ml {t('water.water')}</Text>
                   <Text style={styles.logTime}>{log.time}</Text>
                 </View>
-                <Ionicons name="checkmark-circle" size={20} color="#10b981" />
+                <Ionicons name="checkmark-circle" size={20} color="#2E7D5B" />
               </View>
             </GlassCard>
           ))}
@@ -214,7 +214,7 @@ export default function WaterTrackerScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#030712' },
+  container: { flex: 1, backgroundColor: '#FAF7F2' },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -226,12 +226,12 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    backgroundColor: '#F1ECE3',
     justifyContent: 'center',
     alignItems: 'center',
   },
   headerTitle: {
-    color: '#fff',
+    color: '#1F2A24',
     fontSize: 18,
     fontWeight: '900',
     letterSpacing: 2,
@@ -259,7 +259,7 @@ const styles = StyleSheet.create({
   },
   tankStatsOverlay: { alignItems: 'center', zIndex: 10 },
   percentageText: {
-    color: '#fff',
+    color: '#1F2A24',
     fontSize: 56,
     fontWeight: '900',
     letterSpacing: -2,
@@ -272,7 +272,7 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     marginTop: -4,
   },
-  unitText: { color: '#94a3b8', fontSize: 14, fontWeight: '600' },
+  unitText: { color: '#6B7468', fontSize: 14, fontWeight: '600' },
   statusBadge: {
     marginTop: 16,
     backgroundColor: 'rgba(3, 105, 161, 0.6)',
@@ -283,14 +283,14 @@ const styles = StyleSheet.create({
     borderColor: '#38bdf8',
   },
   statusText: {
-    color: '#fff',
+    color: '#1F2A24',
     fontSize: 12,
     fontWeight: '800',
     letterSpacing: 1,
   },
   section: { gap: 12 },
   sectionTitle: {
-    color: '#64748b',
+    color: '#6B7468',
     fontSize: 11,
     fontWeight: '900',
     letterSpacing: 2,
@@ -316,6 +316,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  logAmount: { color: '#fff', fontSize: 15, fontWeight: '800' },
-  logTime: { color: '#64748b', fontSize: 12, marginTop: 2, fontWeight: '600' },
+  logAmount: { color: '#1F2A24', fontSize: 15, fontWeight: '800' },
+  logTime: { color: '#6B7468', fontSize: 12, marginTop: 2, fontWeight: '600' },
 });

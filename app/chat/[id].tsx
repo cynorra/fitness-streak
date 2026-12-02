@@ -44,12 +44,12 @@ function Attachment({ msg }: { msg: Message }) {
         <Image source={{ uri: url }} style={{ width: 200, height: 200, borderRadius: 12 }} />
       </TouchableOpacity>
     ) : (
-      <ActivityIndicator color="#fff" />
+      <ActivityIndicator color="#1F2A24" />
     );
   }
   return (
     <TouchableOpacity disabled={!url} onPress={() => url && Linking.openURL(url)}>
-      <Text style={{ color: '#fff', fontWeight: '800' }}>{msg.attachment_name || 'file'}</Text>
+      <Text style={{ color: '#1F2A24', fontWeight: '800' }}>{msg.attachment_name || 'file'}</Text>
     </TouchableOpacity>
   );
 }
@@ -245,7 +245,7 @@ export default function ChatScreen() {
   if (loading) {
     return (
       <View style={styles.center}>
-        <ActivityIndicator color="#10b981" />
+        <ActivityIndicator color="#2E7D5B" />
       </View>
     );
   }
@@ -303,7 +303,7 @@ export default function ChatScreen() {
         <TextInput
           style={styles.input}
           placeholder={t('chat.placeholder')}
-          placeholderTextColor="#666"
+          placeholderTextColor="#9AA195"
           value={inputText}
           onChangeText={setInputText}
           multiline
@@ -317,40 +317,40 @@ export default function ChatScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#050607' },
+  container: { flex: 1, backgroundColor: '#FAF7F2' },
   center: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: 'transparent' },
   header: {
     padding: 24, flexDirection: 'row', alignItems: 'center', gap: 16,
-    borderBottomWidth: 1, borderBottomColor: '#111',
+    borderBottomWidth: 1, borderBottomColor: '#E6E0D6',
   },
-  backBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.05)', justifyContent: 'center', alignItems: 'center' },
-  backText: { color: '#fff', fontSize: 24, fontWeight: '900' },
+  backBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: '#FFFFFF', justifyContent: 'center', alignItems: 'center' },
+  backText: { color: '#1F2A24', fontSize: 24, fontWeight: '900' },
   headerInfo: { flex: 1 },
-  headerName: { color: '#fff', fontSize: 18, fontWeight: '900' },
-  headerStatus: { color: '#444', fontSize: 10, fontWeight: '900', textTransform: 'uppercase', letterSpacing: 1.5 },
+  headerName: { color: '#1F2A24', fontSize: 18, fontWeight: '900' },
+  headerStatus: { color: '#9AA195', fontSize: 10, fontWeight: '900', textTransform: 'uppercase', letterSpacing: 1.5 },
   messageList: { padding: 16, paddingBottom: 24 },
   messageRow: { marginBottom: 12, flexDirection: 'row' },
   myRow: { justifyContent: 'flex-end' },
   otherRow: { justifyContent: 'flex-start' },
   bubble: { maxWidth: '80%', padding: 12, borderRadius: 20 },
-  myBubble: { backgroundColor: '#10b981', borderBottomRightRadius: 4 },
-  otherBubble: { backgroundColor: 'rgba(255,255,255,0.05)', borderBottomLeftRadius: 4, borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)' },
+  myBubble: { backgroundColor: '#2E7D5B', borderBottomRightRadius: 4 },
+  otherBubble: { backgroundColor: '#FFFFFF', borderBottomLeftRadius: 4, borderWidth: 1, borderColor: '#E6E0D6' },
   content: { fontSize: 15, fontWeight: '600', lineHeight: 22 },
   myContent: { color: '#fff' },
   otherContent: { color: '#eee' },
-  time: { fontSize: 8, color: 'rgba(255,255,255,0.4)', alignSelf: 'flex-end', marginTop: 4, fontWeight: '800' },
+  time: { fontSize: 8, color: 'rgba(31,42,36,0.4)', alignSelf: 'flex-end', marginTop: 4, fontWeight: '800' },
   inputArea: {
     padding: 16,
     flexDirection: 'row', gap: 12, alignItems: 'flex-end',
-    borderTopWidth: 1, borderTopColor: '#111',
+    borderTopWidth: 1, borderTopColor: '#E6E0D6',
   },
   input: {
-    flex: 1, backgroundColor: 'rgba(255,255,255,0.05)', borderRadius: 24, padding: 14, 
-    color: '#fff', fontSize: 15, fontWeight: '600',
-    borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)', maxHeight: 100
+    flex: 1, backgroundColor: '#FFFFFF', borderRadius: 24, padding: 14, 
+    color: '#1F2A24', fontSize: 15, fontWeight: '600',
+    borderWidth: 1, borderColor: '#E6E0D6', maxHeight: 100
   },
   sendBtn: { 
-    width: 48, height: 48, borderRadius: 24, backgroundColor: '#10b981', 
+    width: 48, height: 48, borderRadius: 24, backgroundColor: '#2E7D5B', 
     justifyContent: 'center', alignItems: 'center' 
   },
   attachBtn: { width: 44, height: 48, justifyContent: 'center', alignItems: 'center' },

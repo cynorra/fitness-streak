@@ -59,7 +59,7 @@ export default function StreakFlame({ size = 48, active = true }: StreakFlamePro
               width: size * 1.4,
               height: size * 1.4,
               borderRadius: (size * 1.4) / 2,
-              backgroundColor: '#10b981',
+              backgroundColor: '#2E7D5B',
               top: -size * 0.2,
               left: -size * 0.2,
             },
@@ -73,7 +73,7 @@ export default function StreakFlame({ size = 48, active = true }: StreakFlamePro
         <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
           <Defs>
             <LinearGradient id="flameGrad" x1="0%" y1="100%" x2="0%" y2="0%">
-              <Stop offset="0%" stopColor="#10b981" stopOpacity="1" />
+              <Stop offset="0%" stopColor="#2E7D5B" stopOpacity="1" />
               <Stop offset="50%" stopColor="#34d399" stopOpacity="1" />
               <Stop offset="100%" stopColor="#fbbf24" stopOpacity="1" />
             </LinearGradient>

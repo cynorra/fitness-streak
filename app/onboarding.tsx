@@ -136,7 +136,7 @@ export default function Onboarding() {
               style={[styles.roleCard, selectedRole === 'user' && styles.roleCardActive]}
               onPress={() => setSelectedRole('user')}
             >
-              <AppIcon name="fitness" color="#10b981" size={56} style={{ marginBottom: 12 }} />
+              <AppIcon name="fitness" color="#2E7D5B" size={56} style={{ marginBottom: 12 }} />
               <Text style={styles.roleTitle}>{t('onboarding.role_user')}</Text>
               <Text style={styles.roleDesc}>{t('onboarding.role_user_desc')}</Text>
             </TouchableOpacity>
@@ -145,7 +145,7 @@ export default function Onboarding() {
               style={[styles.roleCard, selectedRole === 'dietitian' && styles.roleCardActive]}
               onPress={() => setSelectedRole('dietitian')}
             >
-              <AppIcon name="medkit" color="#10b981" size={56} style={{ marginBottom: 12 }} />
+              <AppIcon name="medkit" color="#2E7D5B" size={56} style={{ marginBottom: 12 }} />
               <Text style={styles.roleTitle}>{t('onboarding.role_dietitian')}</Text>
               <Text style={styles.roleDesc}>{t('onboarding.role_dietitian_desc')}</Text>
             </TouchableOpacity>
@@ -156,7 +156,7 @@ export default function Onboarding() {
             value={inviteCode}
             onChangeText={(v) => setInviteCode(v.toUpperCase())}
             placeholder={t('referral.enter_ph')}
-            placeholderTextColor="#555"
+            placeholderTextColor="#9AA195"
             autoCapitalize="characters"
             autoCorrect={false}
             maxLength={12}
@@ -180,25 +180,25 @@ export default function Onboarding() {
 
 const styles = StyleSheet.create({
   consentRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 16, width: '100%' },
-  consentBox: { color: '#10b981', fontSize: 24 },
-  consentText: { color: '#fff', fontSize: 13, fontWeight: '700', flex: 1 },
-  consentBody: { color: '#71717a', fontSize: 11, marginTop: 6, width: '100%' },
+  consentBox: { color: '#2E7D5B', fontSize: 24 },
+  consentText: { color: '#1F2A24', fontSize: 13, fontWeight: '700', flex: 1 },
+  consentBody: { color: '#6B7468', fontSize: 11, marginTop: 6, width: '100%' },
   inviteInput: {
     marginTop: 20,
     width: '100%',
-    backgroundColor: '#111',
+    backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#222',
+    borderColor: '#E6E0D6',
     borderRadius: 12,
     padding: 14,
-    color: '#fff',
+    color: '#1F2A24',
     textAlign: 'center',
     letterSpacing: 2,
     fontWeight: '800',
   },
   container: {
     flex: 1,
-    backgroundColor: '#0a0a0a',
+    backgroundColor: '#FAF7F2',
     justifyContent: 'center',
   },
   slide: {
@@ -214,20 +214,20 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 32,
     fontWeight: '900',
-    color: '#fff',
+    color: '#1F2A24',
     textAlign: 'center',
     marginBottom: 16,
     letterSpacing: -1,
   },
   description: {
     fontSize: 16,
-    color: '#888',
+    color: '#6B7468',
     textAlign: 'center',
     lineHeight: 24,
     marginBottom: 48,
   },
   button: {
-    backgroundColor: '#10b981',
+    backgroundColor: '#2E7D5B',
     paddingVertical: 18,
     paddingHorizontal: 48,
     borderRadius: 30,
@@ -250,15 +250,15 @@ const styles = StyleSheet.create({
     marginBottom: 48,
   },
   roleCard: {
-    backgroundColor: '#1a1a1a',
+    backgroundColor: '#F1ECE3',
     borderWidth: 2,
-    borderColor: '#2a2a2a',
+    borderColor: '#E6E0D6',
     padding: 24,
     borderRadius: 20,
     alignItems: 'center',
   },
   roleCardActive: {
-    borderColor: '#10b981',
+    borderColor: '#2E7D5B',
     backgroundColor: '#10b98120',
   },
   roleIcon: {
@@ -266,13 +266,13 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   roleTitle: {
-    color: '#fff',
+    color: '#1F2A24',
     fontSize: 20,
     fontWeight: '800',
     marginBottom: 8,
   },
   roleDesc: {
-    color: '#888',
+    color: '#6B7468',
     fontSize: 14,
     textAlign: 'center',
   },

@@ -1,102 +1,22 @@
 import React from 'react';
-import { StyleSheet, View, Image, ImageStyle } from 'react-native';
-import Animated, {
-  useSharedValue,
-  useAnimatedStyle,
-  withRepeat,
-  withSequence,
-  withTiming,
-  Easing,
-} from 'react-native-reanimated';
+import { View, Image, ImageStyle } from 'react-native';
 
 interface DietitianFitLogoProps {
   size?: number;
+  /** Kept for backwards compatibility; the logo no longer pulses or glows. */
   animated?: boolean;
   style?: ImageStyle;
 }
 
-/**
- * DietitianFit'in asıl kurumsal logosu (assets/icon.png):
- * Zümrüt D harfi, alev-yaprak amblemi ve filiz.
- */
-export default function DietitianFitLogo({ size = 48, animated = false, style }: DietitianFitLogoProps) {
-  const pulse = useSharedValue(1);
-  const glow = useSharedValue(0.4);
-
-  React.useEffect(() => {
-    if (animated) {
-      pulse.value = withRepeat(
-        withSequence(
-          withTiming(1.06, { duration: 1100, easing: Easing.inOut(Easing.ease) }),
-          withTiming(1.0, { duration: 1100, easing: Easing.inOut(Easing.ease) })
-        ),
-        -1,
-        true
-      );
-      glow.value = withRepeat(
-        withSequence(
-          withTiming(0.75, { duration: 1100, easing: Easing.inOut(Easing.ease) }),
-          withTiming(0.3, { duration: 1100, easing: Easing.inOut(Easing.ease) })
-        ),
-        -1,
-        true
-      );
-    }
-  }, [animated]);
-
-  const animStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: pulse.value }],
-  }));
-
-  const glowStyle = useAnimatedStyle(() => ({
-    opacity: glow.value,
-  }));
-
+/** DietitianFit logo (assets/icon.png): a rounded D with a leaf, on green. */
+export default function DietitianFitLogo({ size = 48, style }: DietitianFitLogoProps) {
   return (
-    <View style={[styles.wrap, { width: size, height: size }]}>
-      {animated && (
-        <Animated.View
-          style={[
-            styles.glowRing,
-            {
-              width: size * 1.3,
-              height: size * 1.3,
-              borderRadius: (size * 1.3) / 2,
-            },
-            glowStyle,
-          ]}
-        />
-      )}
-      <Animated.View style={animated ? animStyle : undefined}>
-        <Image
-          source={require('../assets/icon.png')}
-          style={[
-            {
-              width: size,
-              height: size,
-              borderRadius: Math.round(size * 0.22),
-            },
-            style,
-          ]}
-          resizeMode="cover"
-        />
-      </Animated.View>
+    <View style={{ width: size, height: size }}>
+      <Image
+        source={require('../assets/icon.png')}
+        style={[{ width: size, height: size, borderRadius: Math.round(size * 0.24) }, style]}
+        resizeMode="cover"
+      />
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  wrap: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    position: 'relative',
-  },
-  glowRing: {
-    position: 'absolute',
-    backgroundColor: 'rgba(16, 185, 129, 0.35)',
-    shadowColor: '#10b981',
-    shadowOpacity: 0,
-    shadowRadius: 20,
-    elevation: 0,
-  },
-});

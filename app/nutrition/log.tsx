@@ -209,7 +209,7 @@ export default function NutritionLog() {
           <TextInput
             style={[styles.input, { marginBottom: 8 }]}
             placeholder={t('nutritionLog.search_ph')}
-            placeholderTextColor="#666"
+            placeholderTextColor="#9AA195"
             value={query}
             onChangeText={setQuery}
             autoCorrect={false}
@@ -254,19 +254,19 @@ export default function NutritionLog() {
           <TextInput
             style={styles.inputMulti}
             placeholder={t('nutritionLog.what')}
-            placeholderTextColor="#666"
+            placeholderTextColor="#9AA195"
             value={content}
             onChangeText={setContent}
             multiline
           />
 
           <View style={styles.row}>
-            <TextInput style={[styles.input, styles.flex1]} placeholder={t('nutritionLog.cal')} placeholderTextColor="#666" keyboardType="numeric" value={calories} onChangeText={setCalories} />
-            <TextInput style={[styles.input, styles.flex1]} placeholder={t('nutritionLog.protein')} placeholderTextColor="#666" keyboardType="numeric" value={protein} onChangeText={setProtein} />
+            <TextInput style={[styles.input, styles.flex1]} placeholder={t('nutritionLog.cal')} placeholderTextColor="#9AA195" keyboardType="numeric" value={calories} onChangeText={setCalories} />
+            <TextInput style={[styles.input, styles.flex1]} placeholder={t('nutritionLog.protein')} placeholderTextColor="#9AA195" keyboardType="numeric" value={protein} onChangeText={setProtein} />
           </View>
           <View style={styles.row}>
-            <TextInput style={[styles.input, styles.flex1]} placeholder={t('nutritionLog.carbs')} placeholderTextColor="#666" keyboardType="numeric" value={carbs} onChangeText={setCarbs} />
-            <TextInput style={[styles.input, styles.flex1]} placeholder={t('nutritionLog.fat')} placeholderTextColor="#666" keyboardType="numeric" value={fat} onChangeText={setFat} />
+            <TextInput style={[styles.input, styles.flex1]} placeholder={t('nutritionLog.carbs')} placeholderTextColor="#9AA195" keyboardType="numeric" value={carbs} onChangeText={setCarbs} />
+            <TextInput style={[styles.input, styles.flex1]} placeholder={t('nutritionLog.fat')} placeholderTextColor="#9AA195" keyboardType="numeric" value={fat} onChangeText={setFat} />
           </View>
 
           <TouchableOpacity style={styles.saveBtn} onPress={handleSave} disabled={loading}>
@@ -303,49 +303,49 @@ export default function NutritionLog() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#050607' },
+  container: { flex: 1, backgroundColor: '#FAF7F2' },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingBottom: 20 },
   backBtn: { width: 44, height: 44, justifyContent: 'center', alignItems: 'flex-start' },
-  backText: { color: '#fff', fontSize: 28 },
-  title: { color: '#fff', fontSize: 18, fontWeight: '900', letterSpacing: 1 },
+  backText: { color: '#1F2A24', fontSize: 28 },
+  title: { color: '#1F2A24', fontSize: 18, fontWeight: '900', letterSpacing: 1 },
   content: { padding: 20, paddingBottom: 100 },
   summaryCard: { backgroundColor: '#10b98120', padding: 24, borderRadius: 20, alignItems: 'center', marginBottom: 24, borderWidth: 1, borderColor: '#10b98150' },
-  summaryTitle: { color: '#10b981', fontSize: 12, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 1 },
+  summaryTitle: { color: '#2E7D5B', fontSize: 12, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 1 },
   summaryValue: { color: '#fff', fontSize: 36, fontWeight: '900', marginTop: 8 },
-  formCard: { backgroundColor: 'rgba(255,255,255,0.05)', padding: 20, borderRadius: 20, borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)' },
+  formCard: { backgroundColor: '#FFFFFF', padding: 20, borderRadius: 20, borderWidth: 1, borderColor: '#E6E0D6' },
   sectionTitle: { color: '#fff', fontSize: 16, fontWeight: '800', marginBottom: 16 },
   tabsRow: { flexDirection: 'row', gap: 8, marginBottom: 16 },
-  tab: { flex: 1, paddingVertical: 10, alignItems: 'center', borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.05)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)' },
-  tabActive: { backgroundColor: '#10b98120', borderColor: '#10b981' },
-  tabText: { color: '#666', fontSize: 11, fontWeight: '800' },
-  tabTextActive: { color: '#10b981' },
-  inputMulti: { backgroundColor: '#0a0a0a', borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)', borderRadius: 12, padding: 16, color: '#fff', minHeight: 80, textAlignVertical: 'top', marginBottom: 12 },
+  tab: { flex: 1, paddingVertical: 10, alignItems: 'center', borderRadius: 12, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E6E0D6' },
+  tabActive: { backgroundColor: '#10b98120', borderColor: '#2E7D5B' },
+  tabText: { color: '#6B7468', fontSize: 11, fontWeight: '800' },
+  tabTextActive: { color: '#2E7D5B' },
+  inputMulti: { backgroundColor: '#FAF7F2', borderWidth: 1, borderColor: '#E6E0D6', borderRadius: 12, padding: 16, color: '#fff', minHeight: 80, textAlignVertical: 'top', marginBottom: 12 },
   row: { flexDirection: 'row', gap: 12, marginBottom: 12 },
-  input: { backgroundColor: '#0a0a0a', borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)', borderRadius: 12, padding: 16, color: '#fff' },
+  input: { backgroundColor: '#FAF7F2', borderWidth: 1, borderColor: '#E6E0D6', borderRadius: 12, padding: 16, color: '#1F2A24' },
   flex1: { flex: 1 },
-  searchLabel: { color: '#94a3b8', fontSize: 11, fontWeight: '800', letterSpacing: 1, marginBottom: 8, textTransform: 'uppercase' },
-  searchInfo: { color: '#888', fontSize: 12, marginBottom: 8 },
+  searchLabel: { color: '#6B7468', fontSize: 11, fontWeight: '800', letterSpacing: 1, marginBottom: 8, textTransform: 'uppercase' },
+  searchInfo: { color: '#6B7468', fontSize: 12, marginBottom: 8 },
   searchError: { color: '#f87171', fontSize: 12, marginBottom: 8 },
-  resultRow: { backgroundColor: 'transparent', borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)', borderRadius: 12, padding: 12, marginBottom: 6 },
-  resultName: { color: '#fff', fontSize: 13, fontWeight: '700' },
-  resultMacros: { color: '#10b981', fontSize: 11, fontWeight: '700', marginTop: 4 },
+  resultRow: { backgroundColor: 'transparent', borderWidth: 1, borderColor: '#E6E0D6', borderRadius: 12, padding: 12, marginBottom: 6 },
+  resultName: { color: '#1F2A24', fontSize: 13, fontWeight: '700' },
+  resultMacros: { color: '#2E7D5B', fontSize: 11, fontWeight: '700', marginTop: 4 },
   selectedBox: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#10b98115', borderWidth: 1, borderColor: '#10b98150', borderRadius: 12, padding: 12, marginBottom: 8 },
-  selectedTitle: { color: '#10b981', fontSize: 10, fontWeight: '900', letterSpacing: 1, textTransform: 'uppercase' },
+  selectedTitle: { color: '#2E7D5B', fontSize: 10, fontWeight: '900', letterSpacing: 1, textTransform: 'uppercase' },
   selectedName: { color: '#fff', fontSize: 13, fontWeight: '700', marginTop: 2 },
-  gramsLabel: { color: '#94a3b8', fontSize: 11, fontWeight: '700' },
-  gramsInput: { backgroundColor: '#0a0a0a', borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)', borderRadius: 10, paddingVertical: 8, paddingHorizontal: 10, color: '#fff', minWidth: 64, textAlign: 'center' },
+  gramsLabel: { color: '#6B7468', fontSize: 11, fontWeight: '700' },
+  gramsInput: { backgroundColor: '#FAF7F2', borderWidth: 1, borderColor: '#E6E0D6', borderRadius: 10, paddingVertical: 8, paddingHorizontal: 10, color: '#fff', minWidth: 64, textAlign: 'center' },
   clearBtn: { padding: 6 },
-  clearText: { color: '#94a3b8', fontSize: 16, fontWeight: '900' },
-  sourceNote: { color: '#555', fontSize: 10, marginBottom: 12 },
-  saveBtn: { backgroundColor: '#10b981', padding: 16, borderRadius: 12, alignItems: 'center', marginTop: 8 },
+  clearText: { color: '#6B7468', fontSize: 16, fontWeight: '900' },
+  sourceNote: { color: '#9AA195', fontSize: 10, marginBottom: 12 },
+  saveBtn: { backgroundColor: '#2E7D5B', padding: 16, borderRadius: 12, alignItems: 'center', marginTop: 8 },
   saveBtnText: { color: '#fff', fontSize: 14, fontWeight: '900', letterSpacing: 1 },
-  logCard: { backgroundColor: 'rgba(255,255,255,0.05)', padding: 16, borderRadius: 16, marginBottom: 12, borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)' },
+  logCard: { backgroundColor: '#FFFFFF', padding: 16, borderRadius: 16, marginBottom: 12, borderWidth: 1, borderColor: '#E6E0D6' },
   logHeader: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 8 },
   logMealType: { color: '#f59e0b', fontSize: 12, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 1 },
-  logCals: { color: '#10b981', fontSize: 14, fontWeight: '900' },
-  logContent: { color: '#fff', fontSize: 14, marginBottom: 12 },
+  logCals: { color: '#2E7D5B', fontSize: 14, fontWeight: '900' },
+  logContent: { color: '#1F2A24', fontSize: 14, marginBottom: 12 },
   macrosRow: { flexDirection: 'row', gap: 16 },
-  macroText: { color: '#666', fontSize: 11, fontWeight: '700' },
+  macroText: { color: '#6B7468', fontSize: 11, fontWeight: '700' },
   feedbackBox: { backgroundColor: '#8b5cf61a', borderLeftWidth: 3, borderLeftColor: '#8b5cf6', borderRadius: 8, padding: 10, marginTop: 10 },
   feedbackLabel: { color: '#a78bfa', fontSize: 10, fontWeight: '900', letterSpacing: 0.5, textTransform: 'uppercase' },
   feedbackText: { color: '#fff', fontSize: 13, marginTop: 2 },

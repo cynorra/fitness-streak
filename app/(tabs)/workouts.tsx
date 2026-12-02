@@ -53,7 +53,7 @@ export default function WorkoutsScreen() {
   return (
     <View style={styles.container}>
       <AmbientBackground />
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
       <View style={[styles.header, { paddingTop: insets.top + 20 }]}>
         <Text style={styles.headerTitle}>{t('workouts.title')}</Text>
         <Text style={styles.headerSubtitle}>{t('workouts.subtitle')}</Text>
@@ -62,16 +62,16 @@ export default function WorkoutsScreen() {
       <ScrollView
         style={styles.scrollContent}
         showsVerticalScrollIndicator={false}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#10b981" />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#2E7D5B" />}
       >
         {profile && profile.role !== 'dietitian' && (
           <View style={{ marginTop: 16 }}>
             <FeaturedDietitians userId={profile.id} />
           </View>
         )}
-        {loading && <ActivityIndicator color="#10b981" style={{ marginTop: 40 }} />}
+        {loading && <ActivityIndicator color="#2E7D5B" style={{ marginTop: 40 }} />}
         {!loading && categories.every((c) => c.videos.length === 0) && (
-          <Text style={{ color: '#888', textAlign: 'center', marginTop: 40, paddingHorizontal: 32 }}>{t('workouts.empty')}</Text>
+          <Text style={{ color: '#6B7468', textAlign: 'center', marginTop: 40, paddingHorizontal: 32 }}>{t('workouts.empty')}</Text>
         )}
         {categories.filter((c) => c.videos.length > 0).map((category, idx) => (
           <View key={category.id} style={styles.categoryContainer}>
@@ -121,7 +121,7 @@ export default function WorkoutsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#050607',
+    backgroundColor: '#FAF7F2',
   },
   header: {
     paddingHorizontal: 20,
@@ -131,12 +131,12 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 32,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#1F2A24',
     marginBottom: 4,
   },
   headerSubtitle: {
     fontSize: 16,
-    color: '#888',
+    color: '#6B7468',
   },
   scrollContent: {
     flex: 1,
@@ -147,7 +147,7 @@ const styles = StyleSheet.create({
   categoryTitle: {
     fontSize: 20,
     fontWeight: '700',
-    color: '#fff',
+    color: '#1F2A24',
     marginLeft: 20,
     marginBottom: 16,
   },
@@ -157,9 +157,9 @@ const styles = StyleSheet.create({
   },
   videoCard: {
     marginRight: 16,
-    backgroundColor: 'rgba(255,255,255,0.05)',
+    backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.09)',
+    borderColor: '#E6E0D6',
     borderRadius: 16,
     overflow: 'hidden',
     shadowColor: '#000',
@@ -171,14 +171,14 @@ const styles = StyleSheet.create({
   thumbnail: {
     width: '100%',
     height: 160,
-    backgroundColor: '#2a2a2a',
+    backgroundColor: '#F1ECE3',
   },
   thumbShade: { position: 'absolute', top: 70, left: 0, right: 0, height: 90 },
   playBtn: {
     position: 'absolute', top: 58, alignSelf: 'center', left: '50%', marginLeft: -26,
     width: 52, height: 52, borderRadius: 26,
-    backgroundColor: 'rgba(16,185,129,0.85)', alignItems: 'center', justifyContent: 'center',
-    borderWidth: 1, borderColor: 'rgba(255,255,255,0.4)',
+    backgroundColor: 'rgba(46,125,91,0.85)', alignItems: 'center', justifyContent: 'center',
+    borderWidth: 1, borderColor: '#E6E0D6',
   },
   durationBadge: {
     position: 'absolute',
@@ -190,7 +190,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
   },
   durationText: {
-    color: '#fff',
+    color: '#1F2A24',
     fontSize: 12,
     fontWeight: '600',
   },
@@ -200,7 +200,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   videoTitle: {
-    color: '#fff',
+    color: '#1F2A24',
     fontSize: 15,
     fontWeight: '600',
     lineHeight: 20,

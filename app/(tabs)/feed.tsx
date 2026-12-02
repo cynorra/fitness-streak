@@ -226,7 +226,7 @@ export default function Feed() {
   if (loading) {
     return (
       <View style={styles.center}>
-        <ActivityIndicator color="#10b981" />
+        <ActivityIndicator color="#2E7D5B" />
       </View>
     );
   }
@@ -249,10 +249,10 @@ export default function Feed() {
                 <View style={styles.logoBox}>
                   <Text style={styles.logoLetter}>D</Text>
                 </View>
-                <Text style={styles.logoText}>DIETITIAN<Text style={{color: '#10b981'}}>FIT</Text></Text>
+                <Text style={styles.logoText}>DIETITIAN<Text style={{color: '#2E7D5B'}}>FIT</Text></Text>
               </View>
               <TouchableOpacity onPress={() => { Haptics.selectionAsync(); router.push('/messages' as any); }} style={styles.msgBtn}>
-                <Ionicons name="paper-plane-outline" size={20} color="#10b981" />
+                <Ionicons name="paper-plane-outline" size={20} color="#2E7D5B" />
               </TouchableOpacity>
             </View>
             <Text style={styles.title}>{t('feed.title')}</Text>
@@ -267,7 +267,7 @@ export default function Feed() {
               <TextInput
                 style={styles.postInput}
                 placeholder={t('feed.post_placeholder')}
-                placeholderTextColor="#555"
+                placeholderTextColor="#9AA195"
                 multiline
                 maxLength={500}
                 value={newPostContent}
@@ -295,7 +295,7 @@ export default function Feed() {
             </View>
           </Animated.View>
         }
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#10b981" />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#2E7D5B" />}
         ListEmptyComponent={
           <View style={styles.empty}>
             <Text style={styles.emptyEmoji}>{loadError ? '📡' : '💬'}</Text>
@@ -366,12 +366,12 @@ export default function Feed() {
                 </Text>
               </TouchableOpacity>
               <View style={styles.actionBtn}>
-                <Ionicons name="chatbubble-outline" size={19} color="#888" />
+                <Ionicons name="chatbubble-outline" size={19} color="#6B7468" />
                 <Text style={styles.actionCount}>{item.comment_count}</Text>
               </View>
               {item.user_id !== profile?.id && (
                 <TouchableOpacity style={styles.actionBtn} onPress={() => openProfile(item.user_id)}>
-                  <Ionicons name="paper-plane-outline" size={19} color="#888" />
+                  <Ionicons name="paper-plane-outline" size={19} color="#6B7468" />
                   <Text style={styles.actionCount}>{t('userProfile.message')}</Text>
                 </TouchableOpacity>
               )}
@@ -384,7 +384,7 @@ export default function Feed() {
                   });
                 }}
               >
-                <Ionicons name="share-social-outline" size={19} color="#888" />
+                <Ionicons name="share-social-outline" size={19} color="#6B7468" />
                 <Text style={styles.actionCount}>{t('feed2.share_story')}</Text>
               </TouchableOpacity>
             </View>
@@ -398,27 +398,27 @@ export default function Feed() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#050607' },
-  center: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#0a0a0a' },
+  container: { flex: 1, backgroundColor: '#FAF7F2' },
+  center: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#FAF7F2' },
   header: { padding: 24, gap: 12, paddingBottom: 16 },
   logoRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
-  msgBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: 'rgba(255,255,255,0.045)', justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)' },
+  msgBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#FFFFFF', justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: '#E6E0D6' },
   msgIcon: { fontSize: 20 },
-  logoBox: { width: 32, height: 32, backgroundColor: '#10b981', borderRadius: 8, justifyContent: 'center', alignItems: 'center' },
+  logoBox: { width: 32, height: 32, backgroundColor: '#2E7D5B', borderRadius: 8, justifyContent: 'center', alignItems: 'center' },
   logoLetter: { color: '#fff', fontWeight: '900', fontSize: 18 },
   logoText: { color: '#fff', fontSize: 24, fontWeight: '900', letterSpacing: -1.5 },
-  title: { color: '#666', fontSize: 11, fontWeight: '900', letterSpacing: 2, textTransform: 'uppercase' },
+  title: { color: '#6B7468', fontSize: 11, fontWeight: '900', letterSpacing: 2, textTransform: 'uppercase' },
   
   createPostContainer: {
-    backgroundColor: 'rgba(255,255,255,0.06)',
+    backgroundColor: '#FFFFFF',
     borderRadius: 20,
     padding: 16,
     marginTop: 16,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.1)',
+    borderColor: '#E6E0D6',
   },
   postInput: {
-    color: '#fff',
+    color: '#1F2A24',
     fontSize: 16,
     minHeight: 60,
     textAlignVertical: 'top',
@@ -431,12 +431,12 @@ const styles = StyleSheet.create({
     marginTop: 12,
   },
   charCount: {
-    color: '#555',
+    color: '#9AA195',
     fontSize: 12,
     fontWeight: '600'
   },
   postButton: {
-    backgroundColor: '#10b981',
+    backgroundColor: '#2E7D5B',
     paddingVertical: 10,
     paddingHorizontal: 20,
     borderRadius: 12,
@@ -454,28 +454,28 @@ const styles = StyleSheet.create({
 
   empty: { padding: 48, alignItems: 'center' },
   emptyEmoji: { fontSize: 56, marginBottom: 16 },
-  emptyText: { color: '#888', fontSize: 14, textAlign: 'center', lineHeight: 22 },
+  emptyText: { color: '#6B7468', fontSize: 14, textAlign: 'center', lineHeight: 22 },
   
   card: {
-    backgroundColor: 'rgba(255,255,255,0.045)', marginHorizontal: 16, marginBottom: 16,
-    padding: 20, borderRadius: 24, borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)',
+    backgroundColor: '#FFFFFF', marginHorizontal: 16, marginBottom: 16,
+    padding: 20, borderRadius: 24, borderWidth: 1, borderColor: '#E6E0D6',
   },
   cardHeader: { flexDirection: 'row', alignItems: 'center', marginBottom: 16 },
   avatar: {
-    width: 44, height: 44, borderRadius: 22, backgroundColor: '#222',
+    width: 44, height: 44, borderRadius: 22, backgroundColor: '#F1ECE3',
     justifyContent: 'center', alignItems: 'center', marginRight: 12,
   },
-  avatarText: { color: '#10b981', fontWeight: '900', fontSize: 18 },
-  userName: { color: '#fff', fontSize: 15, fontWeight: '800' },
+  avatarText: { color: '#2E7D5B', fontWeight: '900', fontSize: 18 },
+  userName: { color: '#1F2A24', fontSize: 15, fontWeight: '800' },
   dietitianBadge: {
     backgroundColor: '#10b98120',
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#10b981',
+    borderColor: '#2E7D5B',
   },
-  dietitianBadgeText: { color: '#10b981', fontSize: 10, fontWeight: '900' },
+  dietitianBadgeText: { color: '#2E7D5B', fontSize: 10, fontWeight: '900' },
   proBadge: {
     backgroundColor: '#f59e0b20',
     paddingHorizontal: 8,
@@ -486,18 +486,18 @@ const styles = StyleSheet.create({
   },
   proBadgeText: { color: '#f59e0b', fontSize: 10, fontWeight: '900' },
   userBadge: {
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    backgroundColor: '#FFFFFF',
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
+    borderColor: '#E6E0D6',
   },
-  userBadgeText: { color: '#94a3b8', fontSize: 10, fontWeight: '800' },
-  userHandle: { color: '#666', fontSize: 12, fontWeight: '600' },
+  userBadgeText: { color: '#6B7468', fontSize: 10, fontWeight: '800' },
+  userHandle: { color: '#6B7468', fontSize: 12, fontWeight: '600' },
   reportBtn: { width: 32, height: 32, borderRadius: 16, justifyContent: 'center', alignItems: 'center' },
-  reportBtnText: { color: '#666', fontSize: 18, fontWeight: '900' },
-  userMeta: { color: '#888', fontSize: 11, marginTop: 4, textTransform: 'uppercase', fontWeight: '700', letterSpacing: 0.5 },
+  reportBtnText: { color: '#6B7468', fontSize: 18, fontWeight: '900' },
+  userMeta: { color: '#6B7468', fontSize: 11, marginTop: 4, textTransform: 'uppercase', fontWeight: '700', letterSpacing: 0.5 },
   
   postContent: {
     color: '#f4f4f5',
@@ -511,9 +511,9 @@ const styles = StyleSheet.create({
   actionBtn: {
     flexDirection: 'row', alignItems: 'center', gap: 6,
     paddingVertical: 6, paddingHorizontal: 12,
-    backgroundColor: 'rgba(255,255,255,0.06)', borderRadius: 12,
+    backgroundColor: '#FFFFFF', borderRadius: 12,
   },
   actionEmoji: { fontSize: 14 },
-  actionCount: { color: '#888', fontSize: 13, fontWeight: '700' },
-  likeCountActive: { color: '#10b981' },
+  actionCount: { color: '#6B7468', fontSize: 13, fontWeight: '700' },
+  likeCountActive: { color: '#2E7D5B' },
 });

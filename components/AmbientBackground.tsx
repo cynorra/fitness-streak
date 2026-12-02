@@ -9,5 +9,5 @@ type Props = {
 
 /** Plain dark screen background. Place as the first child of a screen. */
 export default function AmbientBackground(_props: Props) {
-  return <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: '#0d0f12' }]} />;
+  return <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: '#FFFFFF' }]} />;
 }

@@ -96,7 +96,7 @@ export default function MessagesList() {
   if (loading) {
     return (
       <View style={styles.center}>
-        <ActivityIndicator color="#10b981" />
+        <ActivityIndicator color="#2E7D5B" />
       </View>
     );
   }
@@ -115,7 +115,7 @@ export default function MessagesList() {
         data={items}
         keyExtractor={i => i.id}
         contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#10b981" />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#2E7D5B" />}
         ListEmptyComponent={
           <View style={styles.empty}>
             <Text style={styles.emptyEmoji}>💬</Text>
@@ -151,24 +151,24 @@ export default function MessagesList() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#050607' },
+  container: { flex: 1, backgroundColor: '#FAF7F2' },
   center: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: 'transparent' },
   header: { padding: 24, flexDirection: 'row', alignItems: 'center', gap: 16 },
-  backBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.05)', justifyContent: 'center', alignItems: 'center' },
-  backText: { color: '#fff', fontSize: 24, fontWeight: '900' },
-  title: { color: '#fff', fontSize: 28, fontWeight: '900', letterSpacing: -1 },
+  backBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: '#FFFFFF', justifyContent: 'center', alignItems: 'center' },
+  backText: { color: '#1F2A24', fontSize: 24, fontWeight: '900' },
+  title: { color: '#1F2A24', fontSize: 28, fontWeight: '900', letterSpacing: -1 },
   empty: { padding: 48, alignItems: 'center' },
   emptyEmoji: { fontSize: 56, marginBottom: 16, opacity: 0.2 },
-  emptyText: { color: '#666', fontSize: 14, fontWeight: '900', textTransform: 'uppercase', letterSpacing: 2 },
+  emptyText: { color: '#6B7468', fontSize: 14, fontWeight: '900', textTransform: 'uppercase', letterSpacing: 2 },
   card: {
     flexDirection: 'row', alignItems: 'center', gap: 16,
     marginHorizontal: 16, marginBottom: 8, padding: 16,
-    backgroundColor: 'rgba(255,255,255,0.05)', borderRadius: 24, borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)',
+    backgroundColor: '#FFFFFF', borderRadius: 24, borderWidth: 1, borderColor: '#E6E0D6',
   },
-  avatar: { width: 56, height: 56, borderRadius: 24, backgroundColor: '#222', justifyContent: 'center', alignItems: 'center' },
+  avatar: { width: 56, height: 56, borderRadius: 24, backgroundColor: '#F1ECE3', justifyContent: 'center', alignItems: 'center' },
   avatarText: { color: '#fff', fontSize: 20, fontWeight: '900' },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  name: { color: '#fff', fontSize: 16, fontWeight: '800' },
-  date: { color: '#444', fontSize: 10, fontWeight: '900' },
-  lastMsg: { color: '#888', fontSize: 13, marginTop: 4, fontWeight: '500' },
+  name: { color: '#1F2A24', fontSize: 16, fontWeight: '800' },
+  date: { color: '#9AA195', fontSize: 10, fontWeight: '900' },
+  lastMsg: { color: '#6B7468', fontSize: 13, marginTop: 4, fontWeight: '500' },
 });

@@ -116,7 +116,7 @@ export default function Appointments() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'confirmed': return '#10b981';
+      case 'confirmed': return '#2E7D5B';
       case 'pending': return '#f59e0b';
       case 'cancelled': return '#ef4444';
       case 'completed': return '#6366f1';
@@ -229,9 +229,9 @@ export default function Appointments() {
         )}
         {apt.status === 'confirmed' && !!jitsiUrl(apt.video_room) && canJoinNow(apt.appointment_time) && (
           <>
-            <TouchableOpacity style={[styles.actionBtn, { borderColor: '#10b981', backgroundColor: '#10b98122', marginTop: 10 }]} onPress={() => WebBrowser.openBrowserAsync(jitsiUrl(apt.video_room)!)}>
-              <Ionicons name="videocam" size={16} color="#10b981" />
-              <Text style={[styles.actionText, { color: '#10b981' }]}>{t('platform.join_video')}</Text>
+            <TouchableOpacity style={[styles.actionBtn, { borderColor: '#2E7D5B', backgroundColor: '#10b98122', marginTop: 10 }]} onPress={() => WebBrowser.openBrowserAsync(jitsiUrl(apt.video_room)!)}>
+              <Ionicons name="videocam" size={16} color="#2E7D5B" />
+              <Text style={[styles.actionText, { color: '#2E7D5B' }]}>{t('platform.join_video')}</Text>
             </TouchableOpacity>
             <Text style={styles.tzNote}>{t('platform.video_privacy')}</Text>
           </>
@@ -239,9 +239,9 @@ export default function Appointments() {
 
         <View style={styles.actionsRow}>
           {apt.status === 'pending' && isDietitian && (
-            <TouchableOpacity style={[styles.actionBtn, { borderColor: '#10b981', backgroundColor: '#10b98118' }]} onPress={() => setStatus(apt.id, 'confirmed')}>
-              <Ionicons name="checkmark" size={16} color="#10b981" />
-              <Text style={[styles.actionText, { color: '#10b981' }]}>{t('appointments.confirm')}</Text>
+            <TouchableOpacity style={[styles.actionBtn, { borderColor: '#2E7D5B', backgroundColor: '#10b98118' }]} onPress={() => setStatus(apt.id, 'confirmed')}>
+              <Ionicons name="checkmark" size={16} color="#2E7D5B" />
+              <Text style={[styles.actionText, { color: '#2E7D5B' }]}>{t('appointments.confirm')}</Text>
             </TouchableOpacity>
           )}
           {isActive(apt) && (
@@ -272,7 +272,7 @@ export default function Appointments() {
               setNotesVisible(true);
             }}
           >
-            <Ionicons name="document-text-outline" size={14} color="#10b981" />
+            <Ionicons name="document-text-outline" size={14} color="#2E7D5B" />
             <Text style={styles.noteBtnText}>{t('appointments.notes_btn')}</Text>
           </TouchableOpacity>
         )}
@@ -304,21 +304,21 @@ export default function Appointments() {
 
       <ScrollView
         contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 100 }]}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#10b981" />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#2E7D5B" />}
       >
         {isDietitian && (
           <PressableScale index={0} style={styles.quickHubCard} onPress={() => router.push('/dietitian/clients' as any)}>
-            <AppIcon name="medkit" color="#10b981" size={40} />
+            <AppIcon name="medkit" color="#2E7D5B" size={40} />
             <View style={{ flex: 1 }}>
               <Text style={styles.quickHubTitle}>{t('appointments.client_control')}</Text>
               <Text style={styles.quickHubSub}>{t('appointments.client_control_sub')}</Text>
             </View>
-            <Ionicons name="chevron-forward" size={18} color="#10b981" />
+            <Ionicons name="chevron-forward" size={18} color="#2E7D5B" />
           </PressableScale>
         )}
 
         {loading ? (
-          <ActivityIndicator color="#10b981" style={{ marginTop: 60 }} />
+          <ActivityIndicator color="#2E7D5B" style={{ marginTop: 60 }} />
         ) : appointments.length === 0 ? (
           <View style={styles.empty}>
             <AppIcon name="calendar" color="#3b82f6" size={80} style={{ marginBottom: 16 }} />
@@ -344,7 +344,7 @@ export default function Appointments() {
             <View style={styles.sheetHeader}>
               <Text style={styles.sheetTitle}>{t('appointments.book')}</Text>
               <TouchableOpacity onPress={() => setBookVisible(false)}>
-                <Ionicons name="close-circle" size={26} color="#64748b" />
+                <Ionicons name="close-circle" size={26} color="#6B7468" />
               </TouchableOpacity>
             </View>
 
@@ -415,57 +415,57 @@ export default function Appointments() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#050607' },
+  container: { flex: 1, backgroundColor: '#FAF7F2' },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingBottom: 16, paddingTop: 8 },
-  iconBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: 'rgba(255,255,255,0.07)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.1)', justifyContent: 'center', alignItems: 'center' },
-  addBtn: { backgroundColor: '#10b981', borderColor: '#34d399' },
+  iconBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E6E0D6', justifyContent: 'center', alignItems: 'center' },
+  addBtn: { backgroundColor: '#2E7D5B', borderColor: '#34d399' },
   title: { color: '#fff', fontSize: 18, fontWeight: '900', letterSpacing: 1 },
   content: { padding: 20 },
   quickHubCard: {
     flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 20,
-    backgroundColor: 'rgba(16,185,129,0.08)', padding: 14, borderRadius: 20,
-    borderWidth: 1, borderColor: 'rgba(16,185,129,0.3)',
+    backgroundColor: 'rgba(46,125,91,0.08)', padding: 14, borderRadius: 20,
+    borderWidth: 1, borderColor: 'rgba(46,125,91,0.3)',
   },
-  quickHubTitle: { color: '#fff', fontSize: 12, fontWeight: '900', letterSpacing: 0.5 },
-  quickHubSub: { color: '#10b981', fontSize: 11, fontWeight: '700', marginTop: 2 },
-  sectionLabel: { color: '#6b7280', fontSize: 10, fontWeight: '900', letterSpacing: 2, textTransform: 'uppercase', marginBottom: 12, marginTop: 4 },
+  quickHubTitle: { color: '#1F2A24', fontSize: 12, fontWeight: '900', letterSpacing: 0.5 },
+  quickHubSub: { color: '#2E7D5B', fontSize: 11, fontWeight: '700', marginTop: 2 },
+  sectionLabel: { color: '#6B7468', fontSize: 10, fontWeight: '900', letterSpacing: 2, textTransform: 'uppercase', marginBottom: 12, marginTop: 4 },
   empty: { alignItems: 'center', marginTop: 70 },
-  emptyText: { color: '#8b93a1', fontSize: 14, fontWeight: '700', textAlign: 'center' },
-  connectBtn: { marginTop: 20, flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#10b981', paddingVertical: 14, paddingHorizontal: 24, borderRadius: 16 },
+  emptyText: { color: '#6B7468', fontSize: 14, fontWeight: '700', textAlign: 'center' },
+  connectBtn: { marginTop: 20, flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#2E7D5B', paddingVertical: 14, paddingHorizontal: 24, borderRadius: 16 },
   connectBtnText: { color: '#fff', fontSize: 12, fontWeight: '900', letterSpacing: 1 },
 
-  card: { backgroundColor: 'rgba(255,255,255,0.045)', borderRadius: 22, padding: 18, marginBottom: 14, borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)' },
+  card: { backgroundColor: '#FFFFFF', borderRadius: 22, padding: 18, marginBottom: 14, borderWidth: 1, borderColor: '#E6E0D6' },
   cardHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 },
-  dateText: { color: '#fff', fontSize: 15, fontWeight: '800' },
+  dateText: { color: '#1F2A24', fontSize: 15, fontWeight: '800' },
   statusBadge: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 12 },
   statusText: { fontSize: 10, fontWeight: '900', letterSpacing: 1 },
-  tzNote: { color: '#71717a', fontSize: 11, marginTop: 8 },
+  tzNote: { color: '#6B7468', fontSize: 11, marginTop: 8 },
   personInfo: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  avatar: { width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(16,185,129,0.15)', justifyContent: 'center', alignItems: 'center' },
-  avatarText: { color: '#10b981', fontSize: 16, fontWeight: '900' },
-  personRole: { color: '#6b7280', fontSize: 10, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 2 },
-  personName: { color: '#fff', fontSize: 14, fontWeight: '700' },
+  avatar: { width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(46,125,91,0.15)', justifyContent: 'center', alignItems: 'center' },
+  avatarText: { color: '#2E7D5B', fontSize: 16, fontWeight: '900' },
+  personRole: { color: '#6B7468', fontSize: 10, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 2 },
+  personName: { color: '#1F2A24', fontSize: 14, fontWeight: '700' },
   actionsRow: { flexDirection: 'row', gap: 8, marginTop: 14, flexWrap: 'wrap' },
   actionBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 9, paddingHorizontal: 14, borderRadius: 12, borderWidth: 1 },
   actionText: { fontSize: 12, fontWeight: '800' },
-  noteBtn: { marginTop: 12, flexDirection: 'row', gap: 6, justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.05)', padding: 12, borderRadius: 12, alignItems: 'center', borderWidth: 1, borderColor: 'rgba(255,255,255,0.08)' },
-  noteBtnText: { color: '#10b981', fontSize: 12, fontWeight: '800', letterSpacing: 0.5 },
+  noteBtn: { marginTop: 12, flexDirection: 'row', gap: 6, justifyContent: 'center', backgroundColor: '#FFFFFF', padding: 12, borderRadius: 12, alignItems: 'center', borderWidth: 1, borderColor: '#E6E0D6' },
+  noteBtnText: { color: '#2E7D5B', fontSize: 12, fontWeight: '800', letterSpacing: 0.5 },
 
   overlay: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.6)' },
-  sheet: { backgroundColor: '#0f131a', borderTopLeftRadius: 32, borderTopRightRadius: 32, padding: 24, borderTopWidth: 1, borderColor: 'rgba(255,255,255,0.1)' },
+  sheet: { backgroundColor: '#FFFFFF', borderTopLeftRadius: 32, borderTopRightRadius: 32, padding: 24, borderTopWidth: 1, borderColor: '#E6E0D6' },
   sheetHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
   sheetTitle: { color: '#fff', fontSize: 20, fontWeight: '900' },
-  sheetLabel: { color: '#6b7280', fontSize: 10, fontWeight: '900', letterSpacing: 2, textTransform: 'uppercase', marginTop: 16, marginBottom: 10 },
+  sheetLabel: { color: '#6B7468', fontSize: 10, fontWeight: '900', letterSpacing: 2, textTransform: 'uppercase', marginTop: 16, marginBottom: 10 },
   chipRow: { gap: 8 },
-  chip: { paddingVertical: 10, paddingHorizontal: 16, borderRadius: 14, backgroundColor: 'rgba(255,255,255,0.06)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.1)' },
-  chipActive: { backgroundColor: 'rgba(16,185,129,0.2)', borderColor: '#10b981' },
+  chip: { paddingVertical: 10, paddingHorizontal: 16, borderRadius: 14, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E6E0D6' },
+  chipActive: { backgroundColor: 'rgba(46,125,91,0.2)', borderColor: '#2E7D5B' },
   chipText: { color: '#aab2c0', fontSize: 13, fontWeight: '800' },
   chipTextActive: { color: '#34d399' },
-  dayChip: { width: 58, paddingVertical: 10, borderRadius: 16, alignItems: 'center', backgroundColor: 'rgba(255,255,255,0.06)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.1)' },
-  dayChipTop: { color: '#6b7280', fontSize: 10, fontWeight: '800', textTransform: 'uppercase' },
-  dayChipNum: { color: '#fff', fontSize: 20, fontWeight: '900', marginVertical: 2 },
+  dayChip: { width: 58, paddingVertical: 10, borderRadius: 16, alignItems: 'center', backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E6E0D6' },
+  dayChipTop: { color: '#6B7468', fontSize: 10, fontWeight: '800', textTransform: 'uppercase' },
+  dayChipNum: { color: '#1F2A24', fontSize: 20, fontWeight: '900', marginVertical: 2 },
   slotGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  slot: { paddingVertical: 10, width: '22.5%', alignItems: 'center', borderRadius: 14, backgroundColor: 'rgba(255,255,255,0.06)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.1)' },
-  submitBtn: { marginTop: 24, backgroundColor: '#10b981', borderRadius: 16, paddingVertical: 16, alignItems: 'center' },
+  slot: { paddingVertical: 10, width: '22.5%', alignItems: 'center', borderRadius: 14, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E6E0D6' },
+  submitBtn: { marginTop: 24, backgroundColor: '#2E7D5B', borderRadius: 16, paddingVertical: 16, alignItems: 'center' },
   submitText: { color: '#fff', fontSize: 14, fontWeight: '900', letterSpacing: 1 },
 });

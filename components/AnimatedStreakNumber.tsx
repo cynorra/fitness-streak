@@ -31,7 +31,7 @@ export default function AnimatedStreakNumber({ streak }: AnimatedStreakNumberPro
   const glowPulse = useSharedValue(0.3);
 
   const isActive = streak > 0;
-  const accentColor = streak >= 30 ? '#eab308' : streak >= 7 ? '#ff6b00' : '#10b981';
+  const accentColor = streak >= 30 ? '#eab308' : streak >= 7 ? '#ff6b00' : '#2E7D5B';
 
   useEffect(() => {
     scale.value = withSpring(1, { damping: 11, stiffness: 120 });
@@ -176,7 +176,7 @@ const styles = StyleSheet.create({
     borderRadius: 3,
   },
   label: {
-    color: '#94a3b8',
+    color: '#6B7468',
     fontSize: 11,
     fontWeight: '800',
     letterSpacing: 3,

@@ -175,7 +175,7 @@ export default function CreateNutritionPlan() {
 
         <Text style={styles.label}>{t('plan.pick_client')}</Text>
         {loading ? (
-          <ActivityIndicator color="#10b981" />
+          <ActivityIndicator color="#2E7D5B" />
         ) : clients.length === 0 ? (
           <Text style={{ color: '#ef4444', marginBottom: 12 }}>{t('plan.no_clients')}</Text>
         ) : (
@@ -201,7 +201,7 @@ export default function CreateNutritionPlan() {
         <TextInput
           style={styles.input}
           placeholder={t('plan.plan_title_ph')}
-          placeholderTextColor="#64748b"
+          placeholderTextColor="#9AA195"
           value={planTitle}
           onChangeText={setPlanTitle}
         />
@@ -215,7 +215,7 @@ export default function CreateNutritionPlan() {
                 style={styles.inputSmall}
                 keyboardType="numeric"
                 placeholder="0"
-                placeholderTextColor="#64748b"
+                placeholderTextColor="#9AA195"
                 value={targets[k]}
                 onChangeText={(v) => setTargets({ ...targets, [k]: v })}
               />
@@ -269,7 +269,7 @@ export default function CreateNutritionPlan() {
                   style={styles.inputSmall}
                   keyboardType="numeric"
                   placeholder="500"
-                  placeholderTextColor="#64748b"
+                  placeholderTextColor="#9AA195"
                   value={meal.calories}
                   onChangeText={(v) => updateMeal(index, 'calories', v)}
                 />
@@ -284,7 +284,7 @@ export default function CreateNutritionPlan() {
                     style={styles.inputSmall}
                     keyboardType="numeric"
                     placeholder="0"
-                    placeholderTextColor="#64748b"
+                    placeholderTextColor="#9AA195"
                     value={meal[k] || ''}
                     onChangeText={(v) => updateMeal(index, k, v)}
                   />
@@ -297,7 +297,7 @@ export default function CreateNutritionPlan() {
               style={[styles.input, { height: 70 }]}
               multiline
               placeholder={t('plan.content_ph')}
-              placeholderTextColor="#64748b"
+              placeholderTextColor="#9AA195"
               value={meal.content}
               onChangeText={(v) => updateMeal(index, 'content', v)}
             />
@@ -305,7 +305,7 @@ export default function CreateNutritionPlan() {
         ))}
 
         <TouchableOpacity style={styles.addMealBtn} onPress={addMealRow}>
-          <Ionicons name="add-circle-outline" size={20} color="#10b981" />
+          <Ionicons name="add-circle-outline" size={20} color="#2E7D5B" />
           <Text style={styles.addMealText}>{t('plan.add_meal')}</Text>
         </TouchableOpacity>
 
@@ -324,66 +324,66 @@ export default function CreateNutritionPlan() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#050607' },
+  container: { flex: 1, backgroundColor: '#FAF7F2' },
   header: { flexDirection: 'row', alignItems: 'center', padding: 20, gap: 12 },
   backBtn: { padding: 4 },
-  headerTitle: { color: '#fff', fontSize: 16, fontWeight: '900' },
+  headerTitle: { color: '#1F2A24', fontSize: 16, fontWeight: '900' },
   scroll: { padding: 20, gap: 14 },
-  sectionTitle: { color: '#10b981', fontSize: 11, fontWeight: '900', letterSpacing: 1.5, marginTop: 10 },
+  sectionTitle: { color: '#2E7D5B', fontSize: 11, fontWeight: '900', letterSpacing: 1.5, marginTop: 10 },
   templateScroll: { flexDirection: 'row', marginBottom: 10 },
   templateCard: {
-    backgroundColor: 'rgba(16, 185, 129, 0.1)',
+    backgroundColor: 'rgba(46, 125, 91, 0.1)',
     borderWidth: 1,
-    borderColor: '#10b981',
+    borderColor: '#2E7D5B',
     padding: 14,
     borderRadius: 14,
     width: 220,
     marginRight: 10,
   },
-  templateName: { color: '#fff', fontSize: 13, fontWeight: '800', marginBottom: 4 },
-  templateDesc: { color: '#94a3b8', fontSize: 11, lineHeight: 14 },
-  label: { color: '#64748b', fontSize: 10, fontWeight: '900', letterSpacing: 1 },
-  subLabel: { color: '#64748b', fontSize: 9, fontWeight: '900', marginBottom: 4 },
+  templateName: { color: '#1F2A24', fontSize: 13, fontWeight: '800', marginBottom: 4 },
+  templateDesc: { color: '#6B7468', fontSize: 11, lineHeight: 14 },
+  label: { color: '#6B7468', fontSize: 10, fontWeight: '900', letterSpacing: 1 },
+  subLabel: { color: '#6B7468', fontSize: 9, fontWeight: '900', marginBottom: 4 },
   clientScroll: { flexDirection: 'row', marginBottom: 10 },
   clientChip: {
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    backgroundColor: '#FFFFFF',
     paddingHorizontal: 16,
     paddingVertical: 10,
     borderRadius: 14,
     marginRight: 8,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
+    borderColor: '#E6E0D6',
   },
-  clientChipActive: { backgroundColor: '#10b98120', borderColor: '#10b981' },
+  clientChipActive: { backgroundColor: '#10b98120', borderColor: '#2E7D5B' },
   clientChipText: { color: '#fff', fontSize: 13, fontWeight: '700' },
   input: {
-    backgroundColor: 'rgba(255, 255, 255, 0.06)',
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     padding: 12,
-    color: '#fff',
+    color: '#1F2A24',
     fontSize: 14,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
+    borderColor: '#E6E0D6',
   },
   mealCard: {
-    backgroundColor: 'rgba(255, 255, 255, 0.04)',
+    backgroundColor: '#FFFFFF',
     padding: 14,
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.08)',
+    borderColor: '#E6E0D6',
     gap: 8,
   },
   mealHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  mealNumber: { color: '#10b981', fontSize: 11, fontWeight: '900' },
+  mealNumber: { color: '#2E7D5B', fontSize: 11, fontWeight: '900' },
   row: { flexDirection: 'row', gap: 10 },
   inputSmall: {
-    backgroundColor: 'rgba(255, 255, 255, 0.06)',
+    backgroundColor: '#FFFFFF',
     borderRadius: 10,
     padding: 10,
-    color: '#fff',
+    color: '#1F2A24',
     fontSize: 13,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
+    borderColor: '#E6E0D6',
   },
   addMealBtn: {
     flexDirection: 'row',
@@ -393,11 +393,11 @@ const styles = StyleSheet.create({
     padding: 14,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#10b981',
+    borderColor: '#2E7D5B',
     backgroundColor: '#10b98110',
   },
-  addMealText: { color: '#10b981', fontWeight: '900', fontSize: 13 },
-  saveBtn: { backgroundColor: '#10b981', padding: 16, borderRadius: 14, alignItems: 'center', marginTop: 10 },
+  addMealText: { color: '#2E7D5B', fontWeight: '900', fontSize: 13 },
+  saveBtn: { backgroundColor: '#2E7D5B', padding: 16, borderRadius: 14, alignItems: 'center', marginTop: 10 },
   saveBtnText: { color: '#fff', fontSize: 14, fontWeight: '900' },
   btnDisabled: { opacity: 0.5 },
 });

@@ -74,7 +74,7 @@ export default function Availability() {
         <Text style={styles.title}>{t('platform.avail_title')}</Text>
       </View>
       {loading ? (
-        <ActivityIndicator color="#10b981" style={{ marginTop: 40 }} />
+        <ActivityIndicator color="#2E7D5B" style={{ marginTop: 40 }} />
       ) : (
         <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: insets.bottom + 40 }} keyboardShouldPersistTaps="handled">
           <Text style={styles.note}>{t('platform.avail_tz', { tz: tz || '-' })}</Text>
@@ -87,9 +87,9 @@ export default function Availability() {
             ))}
           </View>
           <View style={styles.formRow}>
-            <TextInput style={styles.input} value={start} onChangeText={setStart} placeholder="09:00" placeholderTextColor="#666" maxLength={5} />
-            <TextInput style={styles.input} value={end} onChangeText={setEnd} placeholder="17:00" placeholderTextColor="#666" maxLength={5} />
-            <TextInput style={styles.input} value={mins} onChangeText={setMins} placeholder="45" placeholderTextColor="#666" keyboardType="number-pad" maxLength={3} />
+            <TextInput style={styles.input} value={start} onChangeText={setStart} placeholder="09:00" placeholderTextColor="#9AA195" maxLength={5} />
+            <TextInput style={styles.input} value={end} onChangeText={setEnd} placeholder="17:00" placeholderTextColor="#9AA195" maxLength={5} />
+            <TextInput style={styles.input} value={mins} onChangeText={setMins} placeholder="45" placeholderTextColor="#9AA195" keyboardType="number-pad" maxLength={3} />
           </View>
           <Text style={styles.note}>{t('platform.avail_hint')}</Text>
           <TouchableOpacity style={styles.addBtn} onPress={add}>
@@ -114,20 +114,20 @@ export default function Availability() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#050607' },
+  container: { flex: 1, backgroundColor: '#FAF7F2' },
   header: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingBottom: 8 },
   backBtn: { width: 44, height: 44, justifyContent: 'center', alignItems: 'center' },
-  title: { color: '#fff', fontSize: 18, fontWeight: '900' },
-  note: { color: '#71717a', fontSize: 12, marginVertical: 8 },
+  title: { color: '#1F2A24', fontSize: 18, fontWeight: '900' },
+  note: { color: '#6B7468', fontSize: 12, marginVertical: 8 },
   dayRow: { flexDirection: 'row', gap: 6, marginTop: 8 },
-  day: { flex: 1, paddingVertical: 10, borderRadius: 10, alignItems: 'center', backgroundColor: 'rgba(255,255,255,0.06)' },
-  dayActive: { backgroundColor: '#10b981' },
-  dayText: { color: '#a1a1aa', fontWeight: '800', fontSize: 12 },
+  day: { flex: 1, paddingVertical: 10, borderRadius: 10, alignItems: 'center', backgroundColor: '#FFFFFF' },
+  dayActive: { backgroundColor: '#2E7D5B' },
+  dayText: { color: '#6B7468', fontWeight: '800', fontSize: 12 },
   formRow: { flexDirection: 'row', gap: 8, marginTop: 12 },
-  input: { flex: 1, backgroundColor: 'rgba(255,255,255,0.05)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)', borderRadius: 12, padding: 12, color: '#fff', textAlign: 'center' },
-  addBtn: { backgroundColor: '#10b981', borderRadius: 12, paddingVertical: 13, alignItems: 'center', marginBottom: 16 },
+  input: { flex: 1, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E6E0D6', borderRadius: 12, padding: 12, color: '#fff', textAlign: 'center' },
+  addBtn: { backgroundColor: '#2E7D5B', borderRadius: 12, paddingVertical: 13, alignItems: 'center', marginBottom: 16 },
   addText: { color: '#fff', fontWeight: '900' },
-  card: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: 'rgba(255,255,255,0.05)', borderRadius: 14, padding: 14, marginBottom: 8, borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)' },
+  card: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: '#FFFFFF', borderRadius: 14, padding: 14, marginBottom: 8, borderWidth: 1, borderColor: '#E6E0D6' },
   cardText: { color: '#fff', fontWeight: '700' },
   del: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
 });

@@ -73,7 +73,7 @@ export default function Profile() {
   };
 
   return (
-    <View style={{ flex: 1, backgroundColor: '#050607' }}>
+    <View style={{ flex: 1, backgroundColor: '#FAF7F2' }}>
     <AmbientBackground />
     <ScrollView style={styles.container} contentContainerStyle={[styles.content, { paddingTop: insets.top + 20, paddingBottom: insets.bottom + 40 }]}>
       <View style={styles.profileCard}>
@@ -96,7 +96,7 @@ export default function Profile() {
           )}
           {!!tiktok && (
             <TouchableOpacity style={styles.socialChip} onPress={() => Linking.openURL(`https://tiktok.com/@${tiktok}`)}>
-              <Ionicons name="logo-tiktok" size={16} color="#fff" />
+              <Ionicons name="logo-tiktok" size={16} color="#1F2A24" />
               <Text style={styles.socialText}>@{tiktok}</Text>
             </TouchableOpacity>
           )}
@@ -121,7 +121,7 @@ export default function Profile() {
                 value={newName}
                 onChangeText={setNewName}
                 placeholder={t('profile.your_name')}
-                placeholderTextColor="#444"
+                placeholderTextColor="#9AA195"
               />
             </View>
 
@@ -132,7 +132,7 @@ export default function Profile() {
                 value={instagram}
                 onChangeText={setInstagram}
                 placeholder={t('profile2.handle_placeholder')}
-                placeholderTextColor="#444"
+                placeholderTextColor="#9AA195"
               />
             </View>
 
@@ -143,7 +143,7 @@ export default function Profile() {
                 value={tiktok}
                 onChangeText={setTiktok}
                 placeholder={t('profile2.handle_placeholder')}
-                placeholderTextColor="#444"
+                placeholderTextColor="#9AA195"
               />
             </View>
             {profile?.role === 'dietitian' && (
@@ -155,7 +155,7 @@ export default function Profile() {
                     value={specialty}
                     onChangeText={setSpecialty}
                     placeholder={t('dietitianCare.specialty_ph')}
-                    placeholderTextColor="#444"
+                    placeholderTextColor="#9AA195"
                     maxLength={80}
                   />
                 </View>
@@ -166,7 +166,7 @@ export default function Profile() {
                     value={bio}
                     onChangeText={setBio}
                     placeholder={t('dietitianCare.bio_ph')}
-                    placeholderTextColor="#444"
+                    placeholderTextColor="#9AA195"
                     multiline
                     maxLength={300}
                   />
@@ -266,14 +266,14 @@ export default function Profile() {
             style={styles.menuBtn}
             onPress={() => router.push('/dietitian/clients' as any)}
           >
-            <AppIcon name="medkit" color="#10b981" size={40} style={{ marginRight: 14 }} />
+            <AppIcon name="medkit" color="#2E7D5B" size={40} style={{ marginRight: 14 }} />
             <Text style={styles.menuBtnText}>{t('dietitianCare.my_clients')}</Text>
           </PressableScale>
           <PressableScale index={8}
             style={styles.menuBtn}
             onPress={() => router.push('/dietitian/create-plan' as any)}
           >
-            <AppIcon name="clipboard" color="#94a3b8" size={40} style={{ marginRight: 14 }} />
+            <AppIcon name="clipboard" color="#6B7468" size={40} style={{ marginRight: 14 }} />
             <Text style={styles.menuBtnText}>{t('profile2.create_plan')}</Text>
           </PressableScale>
         </>
@@ -293,7 +293,7 @@ export default function Profile() {
             style={styles.menuBtn}
             onPress={() => router.push('/my-plans' as any)}
           >
-            <AppIcon name="clipboard" color="#94a3b8" size={40} style={{ marginRight: 14 }} />
+            <AppIcon name="clipboard" color="#6B7468" size={40} style={{ marginRight: 14 }} />
             <Text style={styles.menuBtnText}>{t('dietitianCare.my_plans')}</Text>
           </PressableScale>
         </>
@@ -361,44 +361,44 @@ const styles = StyleSheet.create({
   content: { padding: 24 },
   profileCard: { alignItems: 'center', marginBottom: 32 },
   avatar: {
-    width: 96, height: 96, borderRadius: 48, backgroundColor: '#10b981',
+    width: 96, height: 96, borderRadius: 48, backgroundColor: '#2E7D5B',
     justifyContent: 'center', alignItems: 'center', marginBottom: 16,
   },
   avatarText: { color: '#fff', fontSize: 40, fontWeight: '900' },
   name: { color: '#fff', fontSize: 22, fontWeight: '800' },
-  handle: { color: '#888', fontSize: 14, marginTop: 4 },
-  email: { color: '#666', fontSize: 12, marginTop: 4 },
+  handle: { color: '#6B7468', fontSize: 14, marginTop: 4 },
+  email: { color: '#6B7468', fontSize: 12, marginTop: 4 },
   socialRow: { flexDirection: 'row', gap: 10, marginTop: 12, marginBottom: 8 },
   socialChip: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: 'rgba(255,255,255,0.06)',
+    backgroundColor: '#FFFFFF',
     paddingVertical: 6,
     paddingHorizontal: 12,
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.1)',
+    borderColor: '#E6E0D6',
   },
   socialIcon: { fontSize: 14 },
-  socialText: { color: '#10b981', fontSize: 12, fontWeight: '700' },
+  socialText: { color: '#2E7D5B', fontSize: 12, fontWeight: '700' },
   stats: { flexDirection: 'row', gap: 12, marginBottom: 24 },
   statBox: {
-    flex: 1, backgroundColor: 'rgba(255,255,255,0.06)', padding: 20,
-    borderRadius: 16, borderWidth: 1, borderColor: 'rgba(255,255,255,0.1)',
+    flex: 1, backgroundColor: '#FFFFFF', padding: 20,
+    borderRadius: 16, borderWidth: 1, borderColor: '#E6E0D6',
     alignItems: 'center',
   },
-  statValue: { color: '#10b981', fontSize: 40, fontWeight: '900' },
-  statLabel: { color: '#888', fontSize: 10, fontWeight: '700', letterSpacing: 1.5, marginTop: 4 },
+  statValue: { color: '#2E7D5B', fontSize: 40, fontWeight: '900' },
+  statLabel: { color: '#6B7468', fontSize: 10, fontWeight: '700', letterSpacing: 1.5, marginTop: 4 },
   
   menuBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255,255,255,0.045)',
+    backgroundColor: '#FFFFFF',
     padding: 16,
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.09)',
+    borderColor: '#E6E0D6',
     marginBottom: 24,
     gap: 16,
   },
@@ -408,14 +408,14 @@ const styles = StyleSheet.create({
   // Language Selector Styles
   languageContainer: {
     marginBottom: 24,
-    backgroundColor: 'rgba(255,255,255,0.045)',
+    backgroundColor: '#FFFFFF',
     padding: 20,
     borderRadius: 24,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.09)',
+    borderColor: '#E6E0D6',
   },
   languageHeader: {
-    color: '#888',
+    color: '#6B7468',
     fontSize: 10,
     fontWeight: '900',
     letterSpacing: 1.5,
@@ -432,21 +432,21 @@ const styles = StyleSheet.create({
   langCard: {
     paddingVertical: 10,
     paddingHorizontal: 16,
-    backgroundColor: 'rgba(255,255,255,0.06)',
+    backgroundColor: '#FFFFFF',
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.1)',
+    borderColor: '#E6E0D6',
   },
   langCardActive: {
-    backgroundColor: '#10b981',
-    borderColor: '#10b981',
-    shadowColor: '#10b981',
+    backgroundColor: '#2E7D5B',
+    borderColor: '#2E7D5B',
+    shadowColor: '#2E7D5B',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0,
     shadowRadius: 10,
   },
   langText: {
-    color: '#888',
+    color: '#6B7468',
     fontSize: 13,
     fontWeight: '800',
   },
@@ -456,28 +456,28 @@ const styles = StyleSheet.create({
   },
 
   signOutBtn: {
-    backgroundColor: 'rgba(255,255,255,0.06)', padding: 16, borderRadius: 12,
-    alignItems: 'center', borderWidth: 1, borderColor: 'rgba(255,255,255,0.1)',
+    backgroundColor: '#FFFFFF', padding: 16, borderRadius: 12,
+    alignItems: 'center', borderWidth: 1, borderColor: '#E6E0D6',
   },
   signOutText: { color: '#fff', fontSize: 15, fontWeight: '700' },
   legalLinks: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 8, marginTop: 48 },
-  legalText: { color: '#444', fontSize: 12, fontWeight: '600' },
-  legalDot: { color: '#222' },
+  legalText: { color: '#9AA195', fontSize: 12, fontWeight: '600' },
+  legalDot: { color: '#9AA195' },
   deleteBtn: { marginTop: 24, alignSelf: 'center' },
   deleteText: { color: '#b91c1c', fontSize: 12, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 1 },
-  version: { color: '#222', fontSize: 10, fontWeight: '900', textAlign: 'center', marginTop: 48, letterSpacing: 2 },
-  editBtn: { marginTop: 16, backgroundColor: 'rgba(255,255,255,0.045)', paddingHorizontal: 16, paddingVertical: 8, borderRadius: 20, borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)' },
-  editBtnText: { color: '#666', fontSize: 9, fontWeight: '900', letterSpacing: 1 },
+  version: { color: '#9AA195', fontSize: 10, fontWeight: '900', textAlign: 'center', marginTop: 48, letterSpacing: 2 },
+  editBtn: { marginTop: 16, backgroundColor: '#FFFFFF', paddingHorizontal: 16, paddingVertical: 8, borderRadius: 20, borderWidth: 1, borderColor: '#E6E0D6' },
+  editBtnText: { color: '#6B7468', fontSize: 9, fontWeight: '900', letterSpacing: 1 },
   modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.8)', justifyContent: 'flex-end' },
-  modalContent: { backgroundColor: '#12161d', padding: 32, borderTopLeftRadius: 40, borderTopRightRadius: 40, borderTopWidth: 1, borderTopColor: '#222' },
+  modalContent: { backgroundColor: '#FFFFFF', padding: 32, borderTopLeftRadius: 40, borderTopRightRadius: 40, borderTopWidth: 1, borderTopColor: '#E6E0D6' },
   modalTitle: { color: '#fff', fontSize: 18, fontWeight: '900', marginBottom: 24, letterSpacing: 2 },
   inputGroup: { marginBottom: 24 },
-  inputLabel: { color: '#444', fontSize: 10, fontWeight: '900', marginBottom: 8, letterSpacing: 1 },
-  input: { backgroundColor: '#0a0a0a', padding: 16, borderRadius: 12, color: '#fff', fontSize: 16, fontWeight: '700', borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)' },
+  inputLabel: { color: '#9AA195', fontSize: 10, fontWeight: '900', marginBottom: 8, letterSpacing: 1 },
+  input: { backgroundColor: '#FAF7F2', padding: 16, borderRadius: 12, color: '#1F2A24', fontSize: 16, fontWeight: '700', borderWidth: 1, borderColor: '#E6E0D6' },
   modalActions: { flexDirection: 'row', gap: 12 },
   cancelBtn: { flex: 1, padding: 16, alignItems: 'center' },
-  cancelBtnText: { color: '#666', fontSize: 13, fontWeight: '800' },
-  saveBtn: { flex: 2, backgroundColor: '#10b981', padding: 16, borderRadius: 16, alignItems: 'center' },
+  cancelBtnText: { color: '#6B7468', fontSize: 13, fontWeight: '800' },
+  saveBtn: { flex: 2, backgroundColor: '#2E7D5B', padding: 16, borderRadius: 16, alignItems: 'center' },
   saveBtnText: { color: '#fff', fontSize: 13, fontWeight: '900', letterSpacing: 1 },
 });
 

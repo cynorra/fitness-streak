@@ -89,7 +89,7 @@ export default function BlogScreen() {
             item.category === 'BESLENME'
               ? (['#f97316', '#ea580c'] as const)
               : item.category === 'SAĞLIK'
-              ? (['#10b981', '#059669'] as const)
+              ? (['#2E7D5B', '#059669'] as const)
               : (['#3b82f6', '#1d4ed8'] as const),
         }))
       );
@@ -188,7 +188,7 @@ export default function BlogScreen() {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={onRefresh}
-            tintColor="#10b981"
+            tintColor="#2E7D5B"
           />
         }
       >
@@ -226,7 +226,7 @@ export default function BlogScreen() {
         <AdMobBanner />
 
         {loading ? (
-          <ActivityIndicator size="large" color="#10b981" style={{ marginTop: 40 }} />
+          <ActivityIndicator size="large" color="#2E7D5B" style={{ marginTop: 40 }} />
         ) : filtered.length === 0 ? (
           <GlassCard style={styles.emptyCard}>
             <Text style={{ fontSize: 40, marginBottom: 12 }}>📖</Text>
@@ -270,7 +270,7 @@ export default function BlogScreen() {
             <View style={styles.modalHeader}>
               <Text style={styles.detailCat}>{selectedArticle ? catLabel(selectedArticle.category) : ''}</Text>
               <TouchableOpacity onPress={() => setSelectedArticle(null)}>
-                <Ionicons name="close-circle" size={26} color="#64748b" />
+                <Ionicons name="close-circle" size={26} color="#6B7468" />
               </TouchableOpacity>
             </View>
 
@@ -291,7 +291,7 @@ export default function BlogScreen() {
             <View style={styles.modalHeader}>
               <Text style={styles.modalTitle}>{t('blog.new_post')}</Text>
               <TouchableOpacity onPress={() => setCreateModalVisible(false)}>
-                <Ionicons name="close-circle" size={26} color="#64748b" />
+                <Ionicons name="close-circle" size={26} color="#6B7468" />
               </TouchableOpacity>
             </View>
 
@@ -313,7 +313,7 @@ export default function BlogScreen() {
               <TextInput
                 style={styles.input}
                 placeholder={t('blog.title_ph')}
-                placeholderTextColor="#64748b"
+                placeholderTextColor="#9AA195"
                 value={newTitle}
                 onChangeText={setNewTitle}
               />
@@ -323,7 +323,7 @@ export default function BlogScreen() {
                 style={[styles.input, { height: 140 }]}
                 multiline
                 placeholder={t('blog.content_ph')}
-                placeholderTextColor="#64748b"
+                placeholderTextColor="#9AA195"
                 value={newContent}
                 onChangeText={setNewContent}
               />
@@ -344,7 +344,7 @@ export default function BlogScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#050607' },
+  container: { flex: 1, backgroundColor: '#FAF7F2' },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -353,12 +353,12 @@ const styles = StyleSheet.create({
     paddingBottom: 14,
   },
   backBtn: { padding: 4 },
-  headerTitle: { color: '#fff', fontSize: 16, fontWeight: '900', letterSpacing: 1 },
+  headerTitle: { color: '#1F2A24', fontSize: 16, fontWeight: '900', letterSpacing: 1 },
   publishBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: '#10b981',
+    backgroundColor: '#2E7D5B',
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: 12,
@@ -367,45 +367,45 @@ const styles = StyleSheet.create({
   scrollContent: { paddingHorizontal: 20, paddingBottom: 40 },
   catScrollContainer: { marginBottom: 14 },
   catChip: {
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    backgroundColor: '#FFFFFF',
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
+    borderColor: '#E6E0D6',
   },
-  catChipActive: { backgroundColor: '#10b98120', borderColor: '#10b981' },
-  catChipText: { color: '#64748b', fontSize: 11, fontWeight: '800' },
-  catChipTextActive: { color: '#10b981' },
+  catChipActive: { backgroundColor: '#10b98120', borderColor: '#2E7D5B' },
+  catChipText: { color: '#6B7468', fontSize: 11, fontWeight: '800' },
+  catChipTextActive: { color: '#2E7D5B' },
   emptyCard: { padding: 32, alignItems: 'center', marginTop: 20 },
   emptyTitle: { color: '#fff', fontSize: 16, fontWeight: '800', marginBottom: 6 },
-  emptyDesc: { color: '#64748b', fontSize: 12, textAlign: 'center' },
+  emptyDesc: { color: '#6B7468', fontSize: 12, textAlign: 'center' },
   articleCard: { padding: 18, marginBottom: 14 },
   badgeGrad: { alignSelf: 'flex-start', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 8, marginBottom: 10 },
   badgeText: { color: '#fff', fontSize: 10, fontWeight: '900' },
-  articleTitle: { color: '#fff', fontSize: 16, fontWeight: '800', marginBottom: 6 },
-  articleExcerpt: { color: '#94a3b8', fontSize: 13, lineHeight: 18, marginBottom: 12 },
-  metaRow: { flexDirection: 'row', justifyContent: 'space-between', borderTopWidth: 1, borderTopColor: 'rgba(255, 255, 255, 0.05)', paddingTop: 10 },
-  metaText: { color: '#64748b', fontSize: 11, fontWeight: '600' },
+  articleTitle: { color: '#1F2A24', fontSize: 16, fontWeight: '800', marginBottom: 6 },
+  articleExcerpt: { color: '#6B7468', fontSize: 13, lineHeight: 18, marginBottom: 12 },
+  metaRow: { flexDirection: 'row', justifyContent: 'space-between', borderTopWidth: 1, borderTopColor: '#E6E0D6', paddingTop: 10 },
+  metaText: { color: '#6B7468', fontSize: 11, fontWeight: '600' },
   detailOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.8)', justifyContent: 'center', padding: 20 },
   detailContent: { padding: 24, maxHeight: '85%' },
   modalHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 },
   modalTitle: { color: '#fff', fontSize: 16, fontWeight: '900' },
-  detailCat: { color: '#10b981', fontSize: 12, fontWeight: '900' },
-  detailTitle: { color: '#fff', fontSize: 20, fontWeight: '900', lineHeight: 26 },
-  detailMeta: { color: '#64748b', fontSize: 12 },
-  detailDivider: { height: 1, backgroundColor: 'rgba(255, 255, 255, 0.1)', marginVertical: 8 },
+  detailCat: { color: '#2E7D5B', fontSize: 12, fontWeight: '900' },
+  detailTitle: { color: '#1F2A24', fontSize: 20, fontWeight: '900', lineHeight: 26 },
+  detailMeta: { color: '#6B7468', fontSize: 12 },
+  detailDivider: { height: 1, backgroundColor: '#F1ECE3', marginVertical: 8 },
   detailBody: { color: '#cbd5e1', fontSize: 14, lineHeight: 22 },
-  label: { color: '#94a3b8', fontSize: 10, fontWeight: '900', letterSpacing: 1, marginTop: 4 },
+  label: { color: '#6B7468', fontSize: 10, fontWeight: '900', letterSpacing: 1, marginTop: 4 },
   input: {
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    backgroundColor: '#F1ECE3',
     borderRadius: 12,
     padding: 12,
-    color: '#fff',
+    color: '#1F2A24',
     fontSize: 14,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
+    borderColor: '#E6E0D6',
   },
-  saveBtn: { backgroundColor: '#10b981', padding: 14, borderRadius: 12, alignItems: 'center', marginTop: 12 },
+  saveBtn: { backgroundColor: '#2E7D5B', padding: 14, borderRadius: 12, alignItems: 'center', marginTop: 12 },
   saveBtnText: { color: '#fff', fontSize: 14, fontWeight: '900' },
 });
