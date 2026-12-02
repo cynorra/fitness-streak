@@ -11,6 +11,7 @@ import FeaturedDietitians from '../../components/FeaturedDietitians';
 import { format, parseISO } from 'date-fns';
 import { useRouter } from 'expo-router';
 import { useTranslation } from '../../lib/i18n/i18n';
+import { softCase } from '../../lib/text';
 import { getDateLocale } from '../../lib/i18n/dateUtils';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { checkContentModeration } from '../../lib/profanityFilter';
@@ -245,7 +246,7 @@ export default function Feed() {
         ListHeaderComponent={
           <Animated.View entering={FadeInDown.duration(400).springify()} style={[styles.header, { paddingTop: insets.top + 20 }]}>
             <View style={styles.logoRow}>
-          <Text style={styles.screenTitle}>{t('feed.title')}</Text>
+          <Text style={styles.screenTitle}>{softCase(t('feed.title'), locale)}</Text>
           <TouchableOpacity onPress={() => { Haptics.selectionAsync(); router.push('/messages' as any); }} style={styles.msgBtn}>
                 <Ionicons name="paper-plane-outline" size={20} color="#2E7D5B" />
               </TouchableOpacity>
@@ -499,7 +500,7 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   
-  actions: { flexDirection: 'row', gap: 20 },
+  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   actionBtn: {
     flexDirection: 'row', alignItems: 'center', gap: 6,
     paddingVertical: 6, paddingHorizontal: 12,

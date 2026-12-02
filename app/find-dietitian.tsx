@@ -161,7 +161,7 @@ export default function FindDietitian({ hideBack }: { hideBack?: boolean } = {})
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
-      <View style={styles.header}>
+      <View style={[styles.header, hideBack && { paddingHorizontal: 20, paddingTop: 12 }]}>
         {!hideBack && (
           <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
             <Ionicons name="arrow-back" size={24} color="#1F2A24" />

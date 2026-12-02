@@ -9,6 +9,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../../lib/auth';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from '../../lib/i18n/i18n';
+import { softCase } from '../../lib/text';
 import { friendlyError } from '../../lib/useOnline';
 import AmbientBackground from '../../components/AmbientBackground';
 
@@ -133,7 +134,7 @@ export default function Friends() {
       <AmbientBackground />
       <View style={[styles.header, { paddingTop: insets.top + 24 }]}>
         <View style={styles.logoRow}>
-          <Text style={styles.screenTitle}>{t('friends.title')}</Text>
+          <Text style={styles.screenTitle}>{softCase(t('friends.title'), locale)}</Text>
           <TouchableOpacity onPress={() => router.push('/messages' as any)} style={styles.msgBtn}>
             <Ionicons name="paper-plane-outline" size={20} color="#2E7D5B" />
           </TouchableOpacity>

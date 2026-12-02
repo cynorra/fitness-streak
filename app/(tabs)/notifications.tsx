@@ -10,6 +10,7 @@ import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../lib/auth';
 import { format } from 'date-fns';
 import { useTranslation } from '../../lib/i18n/i18n';
+import { softCase } from '../../lib/text';
 import { getDateLocale } from '../../lib/i18n/dateUtils';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AmbientBackground from '../../components/AmbientBackground';
@@ -127,7 +128,7 @@ export default function Notifications() {
       <AmbientBackground />
       <View style={[styles.header, { paddingTop: insets.top + 24 }]}>
         <View style={styles.logoRow}>
-          <Text style={styles.screenTitle}>{t('notifications.title')}</Text>
+          <Text style={styles.screenTitle}>{softCase(t('notifications.title'), locale)}</Text>
           <TouchableOpacity onPress={() => router.push('/messages' as any)} style={styles.msgBtn}>
             <Ionicons name="paper-plane-outline" size={20} color="#2E7D5B" />
           </TouchableOpacity>
