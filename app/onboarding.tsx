@@ -10,14 +10,15 @@ import { useRouter } from 'expo-router';
 import * as Haptics from 'expo-haptics';
 import { useTranslation } from '../lib/i18n/i18n';
 import AppIcon from '../components/AppIcon';
+import { Ionicons } from '@expo/vector-icons';
 import { recordHealthConsent } from '../lib/consent';
 import { deviceTimezone, defaultUnitsForRegion } from '../lib/units';
 import * as Localization from 'expo-localization';
 
 const SLIDE_KEYS = [
-  { key: 's1', icon: '🔥' },
-  { key: 's2', icon: '🏆' },
-  { key: 's3', icon: '📊' },
+  { key: 's1', icon: 'flame-outline' },
+  { key: 's2', icon: 'trophy-outline' },
+  { key: 's3', icon: 'stats-chart-outline' },
 ];
 
 export default function Onboarding() {
@@ -111,7 +112,7 @@ export default function Onboarding() {
     <View style={[styles.container, { paddingTop: insets.top }]}>
       {step < SLIDES.length ? (
         <Animated.View key={step} entering={SlideInRight.duration(400)} style={styles.slide}>
-          <Text style={styles.icon}>{SLIDES[step].icon}</Text>
+          <AppIcon name={SLIDES[step].icon as any} size={96} style={{ marginBottom: 28 }} />
           <Animated.Text entering={FadeInDown.delay(200)} style={styles.title}>
             {SLIDES[step].title}
           </Animated.Text>
@@ -124,8 +125,7 @@ export default function Onboarding() {
           </TouchableOpacity>
         </Animated.View>
       ) : (
-        <Animated.View entering={SlideInRight.duration(400)} style={styles.slide}>
-          <AppIcon name="locate" color="#ef4444" size={88} style={{ marginBottom: 24 }} />
+        <ScrollView contentContainerStyle={[styles.slide, { paddingBottom: insets.bottom + 120, justifyContent: 'flex-start', paddingTop: 48 }]} showsVerticalScrollIndicator={false}>
           <Text style={styles.title}>{t('onboarding.who_title')}</Text>
           <Text style={styles.description}>
             {t('onboarding.who_desc')}
@@ -136,18 +136,22 @@ export default function Onboarding() {
               style={[styles.roleCard, selectedRole === 'user' && styles.roleCardActive]}
               onPress={() => setSelectedRole('user')}
             >
-              <AppIcon name="fitness" color="#2E7D5B" size={56} style={{ marginBottom: 12 }} />
-              <Text style={styles.roleTitle}>{t('onboarding.role_user')}</Text>
-              <Text style={styles.roleDesc}>{t('onboarding.role_user_desc')}</Text>
+              <AppIcon name="fitness-outline" size={52} />
+              <View style={{ flex: 1 }}>
+                <Text style={styles.roleTitle}>{t('onboarding.role_user')}</Text>
+                <Text style={styles.roleDesc}>{t('onboarding.role_user_desc')}</Text>
+              </View>
             </TouchableOpacity>
 
             <TouchableOpacity
               style={[styles.roleCard, selectedRole === 'dietitian' && styles.roleCardActive]}
               onPress={() => setSelectedRole('dietitian')}
             >
-              <AppIcon name="medkit" color="#2E7D5B" size={56} style={{ marginBottom: 12 }} />
-              <Text style={styles.roleTitle}>{t('onboarding.role_dietitian')}</Text>
-              <Text style={styles.roleDesc}>{t('onboarding.role_dietitian_desc')}</Text>
+              <AppIcon name="medkit-outline" size={52} />
+              <View style={{ flex: 1 }}>
+                <Text style={styles.roleTitle}>{t('onboarding.role_dietitian')}</Text>
+                <Text style={styles.roleDesc}>{t('onboarding.role_dietitian_desc')}</Text>
+              </View>
             </TouchableOpacity>
           </View>
 
@@ -163,7 +167,7 @@ export default function Onboarding() {
           />
 
           <TouchableOpacity style={styles.consentRow} onPress={() => setConsent(!consent)} activeOpacity={0.7}>
-            <Text style={styles.consentBox}>{consent ? '☑' : '☐'}</Text>
+            <Ionicons name={consent ? 'checkbox' : 'square-outline'} size={24} color={consent ? '#2E7D5B' : '#6B7468'} />
             <Text style={styles.consentText}>{t('platform.consent_check')}</Text>
           </TouchableOpacity>
           <Text style={styles.consentBody}>{t('platform.consent_body')}</Text>
@@ -172,7 +176,7 @@ export default function Onboarding() {
           <TouchableOpacity style={[styles.button, { bottom: insets.bottom + 48 }, loading && styles.buttonDisabled]} onPress={handleFinish} disabled={loading}>
             <Text style={styles.buttonText}>{loading ? t('onboarding.waiting') : t('onboarding.start')}</Text>
           </TouchableOpacity>
-        </Animated.View>
+        </ScrollView>
       )}
     </View>
   );
@@ -212,8 +216,8 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   title: {
-    fontSize: 32,
-    fontWeight: '900',
+    fontSize: 28,
+    fontWeight: '700',
     color: '#1F2A24',
     textAlign: 'center',
     marginBottom: 16,
@@ -224,13 +228,13 @@ const styles = StyleSheet.create({
     color: '#6B7468',
     textAlign: 'center',
     lineHeight: 24,
-    marginBottom: 48,
+    marginBottom: 28,
   },
   button: {
     backgroundColor: '#2E7D5B',
     paddingVertical: 18,
     paddingHorizontal: 48,
-    borderRadius: 30,
+    borderRadius: 16,
     width: '100%',
     alignItems: 'center',
     position: 'absolute',
@@ -240,9 +244,8 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: '#fff',
-    fontSize: 18,
-    fontWeight: '800',
-    letterSpacing: 1,
+    fontSize: 17,
+    fontWeight: '700',
   },
   roleContainer: {
     width: '100%',
@@ -250,16 +253,18 @@ const styles = StyleSheet.create({
     marginBottom: 48,
   },
   roleCard: {
-    backgroundColor: '#F1ECE3',
-    borderWidth: 2,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1.5,
     borderColor: '#E6E0D6',
-    padding: 24,
-    borderRadius: 20,
+    padding: 16,
+    borderRadius: 16,
+    flexDirection: 'row',
     alignItems: 'center',
+    gap: 14,
   },
   roleCardActive: {
     borderColor: '#2E7D5B',
-    backgroundColor: '#10b98120',
+    backgroundColor: '#E5F1EA',
   },
   roleIcon: {
     fontSize: 40,
@@ -267,13 +272,13 @@ const styles = StyleSheet.create({
   },
   roleTitle: {
     color: '#1F2A24',
-    fontSize: 20,
-    fontWeight: '800',
-    marginBottom: 8,
+    fontSize: 17,
+    fontWeight: '700',
+    marginBottom: 2,
   },
   roleDesc: {
     color: '#6B7468',
-    fontSize: 14,
-    textAlign: 'center',
+    fontSize: 13.5,
+    lineHeight: 19,
   },
 });

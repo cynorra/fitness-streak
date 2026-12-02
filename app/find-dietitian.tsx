@@ -11,7 +11,6 @@ import { supabase } from '../lib/supabase';
 import { useTranslation } from '../lib/i18n/i18n';
 import { friendlyError } from '../lib/useOnline';
 import { track } from '../lib/analytics';
-import AmbientBackground from '../components/AmbientBackground';
 import { dietitianLink } from '../lib/dietitianSlug';
 
 type Dietitian = { id: string; username: string; display_name: string | null; bio: string | null; specialty: string | null; title?: string | null; specialties?: string[]; languages?: string[]; country?: string | null; session_price?: number | null; price_currency?: string | null; slug?: string | null; verified?: boolean };
@@ -162,7 +161,6 @@ export default function FindDietitian({ hideBack }: { hideBack?: boolean } = {})
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
-      <AmbientBackground />
       <View style={styles.header}>
         {!hideBack && (
           <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
@@ -185,8 +183,8 @@ export default function FindDietitian({ hideBack }: { hideBack?: boolean } = {})
         <TextInput style={styles.chipInput} value={country} onChangeText={setCountry} placeholder={t('platform.filter_country')} placeholderTextColor="#9AA195" maxLength={2} autoCapitalize="characters" />
         <TextInput style={styles.chipInput} value={language} onChangeText={setLanguage} placeholder={t('platform.filter_language')} placeholderTextColor="#9AA195" autoCapitalize="none" maxLength={5} />
         <TextInput style={[styles.chipInput, { flex: 1.5 }]} value={specialty} onChangeText={setSpecialty} placeholder={t('platform.filter_specialty')} placeholderTextColor="#9AA195" autoCapitalize="none" />
-        <TouchableOpacity style={[styles.favFilter, favOnly && { backgroundColor: '#ec489933' }]} onPress={() => setFavOnly(!favOnly)} accessibilityLabel={t('platform.fav_only')}>
-          <Ionicons name={favOnly ? 'heart' : 'heart-outline'} size={18} color="#ec4899" />
+        <TouchableOpacity style={[styles.favFilter, favOnly && { backgroundColor: '#FBE4E4' }]} onPress={() => setFavOnly(!favOnly)} accessibilityLabel={t('platform.fav_only')}>
+          <Ionicons name={favOnly ? 'heart' : 'heart-outline'} size={18} color="#D64545" />
         </TouchableOpacity>
       </View>
 
@@ -209,7 +207,7 @@ export default function FindDietitian({ hideBack }: { hideBack?: boolean } = {})
                     <Text style={styles.avatarText}>{(item.display_name || item.username)[0].toUpperCase()}</Text>
                   </TouchableOpacity>
                   <TouchableOpacity activeOpacity={0.7} style={{ flex: 1 }} onPress={() => router.push(`/user/${item.id}` as any)}>
-                    <Text style={styles.name}>{item.display_name || item.username}{item.verified ? '  ✓' : ''}</Text>
+                    <Text style={styles.name}>{item.display_name || item.username}</Text>
                     {!!item.verified && <Text style={styles.verified}>{t('platform.verified')}</Text>}
                     {!!item.specialty && <Text style={styles.specialty}>{item.specialty}</Text>}
                     <View style={styles.ratingRow}>
@@ -237,7 +235,7 @@ export default function FindDietitian({ hideBack }: { hideBack?: boolean } = {})
                   )}
                   <View style={{ flex: 1 }} />
                   <TouchableOpacity onPress={() => toggleFav(item)} style={styles.iconBtn} accessibilityLabel="favorite">
-                    <Ionicons name={favs.has(item.id) ? 'heart' : 'heart-outline'} size={20} color="#ec4899" />
+                    <Ionicons name={favs.has(item.id) ? 'heart' : 'heart-outline'} size={20} color="#D64545" />
                   </TouchableOpacity>
                   <TouchableOpacity onPress={() => shareProfile(item)} style={styles.iconBtn} accessibilityLabel={t('platform.share_profile')}>
                     <Ionicons name="share-social-outline" size={20} color="#6B7468" />
@@ -261,7 +259,7 @@ export default function FindDietitian({ hideBack }: { hideBack?: boolean } = {})
 
                 {status === 'approved' && (
                   <TouchableOpacity style={styles.rateBtn} onPress={() => openRate(item)}>
-                    <Ionicons name="star" size={14} color="#fbbf24" />
+                    <Ionicons name="star" size={14} color="#D9822B" />
                     <Text style={styles.rateText}>
                       {myReviews[item.id] ? t('dietitianCare.rate_edit') : t('dietitianCare.rate')}
                     </Text>
@@ -269,11 +267,11 @@ export default function FindDietitian({ hideBack }: { hideBack?: boolean } = {})
                 )}
                 {status === 'approved' && (
                   <TouchableOpacity
-                    style={[styles.rateBtn, { borderColor: '#ec4899' }]}
+                    style={[styles.rateBtn, { borderColor: '#E6E0D6' }]}
                     onPress={() => router.push({ pathname: '/share-card' as any, params: { variant: 'together', partnerId: item.id } })}
                   >
-                    <Ionicons name="people" size={14} color="#ec4899" />
-                    <Text style={[styles.rateText, { color: '#ec4899' }]}>{t('share.v_together')}</Text>
+                    <Ionicons name="people" size={14} color="#D64545" />
+                    <Text style={[styles.rateText, { color: '#1F2A24' }]}>{t('share.v_together')}</Text>
                   </TouchableOpacity>
                 )}
               </View>
@@ -320,42 +318,42 @@ export default function FindDietitian({ hideBack }: { hideBack?: boolean } = {})
 }
 
 const styles = StyleSheet.create({
-  disclaimer: { color: '#6B7468', fontSize: 10, marginHorizontal: 20, marginTop: 6 },
+  disclaimer: { color: '#6B7468', fontSize: 11.5, marginHorizontal: 20, marginTop: 6 },
   filters: { flexDirection: 'row', gap: 8, marginHorizontal: 20, marginTop: 8, alignItems: 'center' },
   chipInput: { flex: 1, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E6E0D6', borderRadius: 10, paddingVertical: 8, paddingHorizontal: 10, color: '#1F2A24', fontSize: 12 },
-  favFilter: { width: 38, height: 38, borderRadius: 10, borderWidth: 1, borderColor: '#ec489966', alignItems: 'center', justifyContent: 'center' },
-  verified: { color: '#2E7D5B', fontSize: 11, fontWeight: '800' },
+  favFilter: { width: 38, height: 38, borderRadius: 10, borderWidth: 1, borderColor: '#E6E0D6', alignItems: 'center', justifyContent: 'center' },
+  verified: { color: '#2E7D5B', fontSize: 12, fontWeight: '600' },
   actionsLine: { flexDirection: 'row', alignItems: 'center', marginTop: 8 },
   price: { color: '#6B7468', fontSize: 12, fontWeight: '700' },
   iconBtn: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
   container: { flex: 1, backgroundColor: '#FAF7F2' },
   header: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingBottom: 8 },
   backBtn: { width: 44, height: 44, justifyContent: 'center', alignItems: 'center' },
-  title: { color: '#1F2A24', fontSize: 18, fontWeight: '900', letterSpacing: 0.5 },
+  title: { color: '#1F2A24', fontSize: 22, fontWeight: '700' },
   search: { marginHorizontal: 20, marginTop: 4, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E6E0D6', borderRadius: 12, padding: 14, color: '#1F2A24' },
   empty: { color: '#6B7468', textAlign: 'center', marginTop: 40, fontSize: 14 },
   card: { backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E6E0D6', borderRadius: 18, padding: 16, marginBottom: 14 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  avatar: { width: 46, height: 46, borderRadius: 23, backgroundColor: '#10b98130', alignItems: 'center', justifyContent: 'center' },
+  avatar: { width: 52, height: 52, borderRadius: 26, backgroundColor: '#E5F1EA', alignItems: 'center', justifyContent: 'center' },
   avatarText: { color: '#2E7D5B', fontSize: 18, fontWeight: '900' },
-  name: { color: '#1F2A24', fontSize: 16, fontWeight: '800' },
-  specialty: { color: '#8b5cf6', fontSize: 12, fontWeight: '700', marginTop: 2 },
+  name: { color: '#1F2A24', fontSize: 16, fontWeight: '700' },
+  specialty: { color: '#2E7D5B', fontSize: 13, fontWeight: '600', marginTop: 2 },
   bio: { color: '#6B7468', fontSize: 13, marginTop: 10 },
   requestBtn: { backgroundColor: '#2E7D5B', borderRadius: 12, paddingVertical: 12, alignItems: 'center', marginTop: 12 },
-  requestText: { color: '#fff', fontSize: 13, fontWeight: '900', letterSpacing: 0.5 },
+  requestText: { color: '#fff', fontSize: 14, fontWeight: '700' },
   badge: { backgroundColor: '#f59e0b22', borderRadius: 12, paddingVertical: 10, alignItems: 'center', marginTop: 12 },
   badgeOk: { backgroundColor: '#10b98122' },
   badgeNo: { backgroundColor: '#ef444422' },
-  badgeText: { color: '#fff', fontSize: 12, fontWeight: '800' },
-  referralBadge: { color: '#a78bfa', fontSize: 11, fontWeight: '700', marginTop: 4 },
+  badgeText: { color: '#1F2A24', fontSize: 13, fontWeight: '600' },
+  referralBadge: { color: '#6B7468', fontSize: 12, fontWeight: '600', marginTop: 4 },
   ratingRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 4 },
   ratingText: { color: '#6B7468', fontSize: 11, fontWeight: '600' },
   trustPill: { borderWidth: 1, borderRadius: 12, paddingVertical: 6, paddingHorizontal: 10, alignItems: 'center', minWidth: 58 },
   trustValue: { fontSize: 18, fontWeight: '900' },
   trustLabel: { color: '#6B7468', fontSize: 9, fontWeight: '800', textTransform: 'uppercase' },
-  rateBtn: { flexDirection: 'row', justifyContent: 'center', gap: 6, borderWidth: 1, borderColor: '#fbbf24', borderRadius: 12, paddingVertical: 10, alignItems: 'center', marginTop: 8 },
-  rateText: { color: '#fbbf24', fontSize: 13, fontWeight: '800' },
-  modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.75)', justifyContent: 'center', padding: 20 },
+  rateBtn: { flexDirection: 'row', justifyContent: 'center', gap: 6, borderWidth: 1, borderColor: '#E3C27A', borderRadius: 12, paddingVertical: 10, alignItems: 'center', marginTop: 8 },
+  rateText: { color: '#8A5A00', fontSize: 13, fontWeight: '600' },
+  modalOverlay: { flex: 1, backgroundColor: 'rgba(20,28,24,0.45)', justifyContent: 'center', padding: 20 },
   modalCard: { backgroundColor: '#FFFFFF', borderRadius: 20, padding: 20, borderWidth: 1, borderColor: '#E6E0D6' },
   modalTitle: { color: '#1F2A24', fontSize: 16, fontWeight: '900', textAlign: 'center' },
   modalName: { color: '#2E7D5B', fontSize: 14, fontWeight: '700', textAlign: 'center', marginTop: 4 },
