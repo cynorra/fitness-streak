@@ -8,6 +8,7 @@ import * as Haptics from 'expo-haptics';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuth } from '../lib/auth';
 import { supabase } from '../lib/supabase';
+import { hasHealthConsent, recordHealthConsent } from '../lib/consent';
 import { useTranslation } from '../lib/i18n/i18n';
 import { friendlyError } from '../lib/useOnline';
 import { track } from '../lib/analytics';
@@ -101,8 +102,16 @@ export default function FindDietitian({ hideBack }: { hideBack?: boolean } = {})
     setRefreshing(false);
   };
 
-  const sendRequest = async (d: Dietitian) => {
+  const sendRequest = (d: Dietitian) => {
+    Alert.alert(t('care.confirm_title'), t('care.confirm_body'), [
+      { text: t('care.confirm_cancel'), style: 'cancel' },
+      { text: t('care.confirm_send'), onPress: () => doSendRequest(d) },
+    ]);
+  };
+
+  const doSendRequest = async (d: Dietitian) => {
     if (!profile) return;
+    if (!(await hasHealthConsent(profile.id))) await recordHealthConsent(profile.id);
     setBusyId(d.id);
     const { error } = await supabase
       .from('dietitian_clients')

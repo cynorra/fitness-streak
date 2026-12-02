@@ -36,8 +36,9 @@ import { referral } from './referral';
 import { learn } from './learn';
 import { userProfile } from './userProfile';
 import { platform } from './platform';
+import { care } from './care';
 
-const modules: Record<string, { tr: Record<string, string>; en: Record<string, string> }> = { platform, userProfile, learn, referral, share, dietitianCare, net, streakNumber, plan, clients, gyms, blog, fasting, water, ad, tabs, tracker, notifSettings, nutritionLog, workoutPlayer, chat, messages, sessionNotes, appointments, analytics, measurements, leaderboard, challenges, history, log, workoutTypes, profile2, home, feed2, workouts, friends, login, onboarding };
+const modules: Record<string, { tr: Record<string, string>; en: Record<string, string> }> = { care, platform, userProfile, learn, referral, share, dietitianCare, net, streakNumber, plan, clients, gyms, blog, fasting, water, ad, tabs, tracker, notifSettings, nutritionLog, workoutPlayer, chat, messages, sessionNotes, appointments, analytics, measurements, leaderboard, challenges, history, log, workoutTypes, profile2, home, feed2, workouts, friends, login, onboarding };
 
 type Locale = 'tr' | 'en';
 const build = (l: Locale) =>

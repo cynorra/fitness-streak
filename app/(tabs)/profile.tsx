@@ -250,6 +250,17 @@ export default function Profile() {
         <Text style={styles.menuBtnText}>{t('profile2.nutrition')}</Text>
       </PressableScale>
 
+      {/* Health profile (height / goal) shared with the client's dietitian */}
+      {profile?.role !== 'dietitian' && (
+        <PressableScale index={6}
+          style={styles.menuBtn}
+          onPress={() => router.push('/health-profile' as any)}
+        >
+          <AppIcon name="heart-outline" size={40} style={{ marginRight: 14 }} />
+          <Text style={styles.menuBtnText}>{t('care.hp_title')}</Text>
+        </PressableScale>
+      )}
+
       {/* Measurements Link */}
       <PressableScale index={6} 
         style={styles.menuBtn} 

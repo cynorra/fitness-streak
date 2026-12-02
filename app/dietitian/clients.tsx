@@ -349,6 +349,22 @@ export default function DietitianClients({ hideBack }: { hideBack?: boolean } = 
 
               {item.status === 'approved' && (
                 <TouchableOpacity
+                  style={[styles.actionBtn, { backgroundColor: '#E5F1EA', borderColor: '#2E7D5B', marginBottom: 10 }]}
+                  onPress={() => {
+                    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                    router.push({
+                      pathname: '/dietitian/client-detail' as any,
+                      params: { clientId: item.client?.id, name: item.client?.display_name || item.client?.username || '' },
+                    });
+                  }}
+                >
+                  <Ionicons name="pulse-outline" size={16} color="#2E7D5B" />
+                  <Text style={[styles.actionBtnText, { color: '#2E7D5B' }]}>{t('care.cd_progress')}</Text>
+                </TouchableOpacity>
+              )}
+
+              {item.status === 'approved' && (
+                <TouchableOpacity
                   style={[styles.actionBtn, { backgroundColor: '#8b5cf620', borderColor: '#8b5cf6', marginBottom: 10 }]}
                   onPress={() => {
                     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);

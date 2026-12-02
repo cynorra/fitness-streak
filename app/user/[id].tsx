@@ -8,6 +8,7 @@ import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../lib/auth';
 import { useTranslation } from '../../lib/i18n/i18n';
 import { friendlyError } from '../../lib/useOnline';
+import { hasHealthConsent, recordHealthConsent } from '../../lib/consent';
 import StarRating from '../../components/StarRating';
 import { fetchDietitianScores, trustColor, DietitianScore } from '../../lib/dietitianScores';
 
@@ -67,9 +68,18 @@ export default function UserProfileScreen() {
     })();
   }, [id]);
 
-  const requestDietitian = async () => {
+  const requestDietitian = () => {
+    if (!me || !user || requesting) return;
+    Alert.alert(t('care.confirm_title'), t('care.confirm_body'), [
+      { text: t('care.confirm_cancel'), style: 'cancel' },
+      { text: t('care.confirm_send'), onPress: doRequestDietitian },
+    ]);
+  };
+
+  const doRequestDietitian = async () => {
     if (!me || !user || requesting) return;
     setRequesting(true);
+    if (!(await hasHealthConsent(me.id))) await recordHealthConsent(me.id);
     const { error } = await supabase.from('dietitian_clients').insert({ dietitian_id: user.id, client_id: me.id, status: 'pending' });
     setRequesting(false);
     // 23505 = a request already exists: just reflect it.
