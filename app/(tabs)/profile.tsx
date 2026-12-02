@@ -6,6 +6,7 @@ import { useTranslation, supportedLanguages } from '../../lib/i18n/i18n';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import Constants from 'expo-constants';
 import InviteCard from '../../components/InviteCard';
 import { friendlyError } from '../../lib/useOnline';
 import AppIcon from '../../components/AppIcon';
@@ -361,7 +362,7 @@ export default function Profile() {
         <Text style={styles.deleteText}>{t('profile.delete_account')}</Text>
       </TouchableOpacity>
 
-      <Text style={styles.version}>DIETITIANFIT v1.0.13</Text>
+      <Text style={styles.version}>DietitianFit v{Constants.expoConfig?.version ?? ''}</Text>
     </ScrollView>
     </View>
   );
@@ -476,7 +477,7 @@ const styles = StyleSheet.create({
   legalDot: { color: '#9AA195' },
   deleteBtn: { marginTop: 24, alignSelf: 'center' },
   deleteText: { color: '#b91c1c', fontSize: 12, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 1 },
-  version: { color: '#9AA195', fontSize: 10, fontWeight: '900', textAlign: 'center', marginTop: 48, letterSpacing: 2 },
+  version: { color: '#9AA195', fontSize: 12, fontWeight: '600', textAlign: 'center', marginTop: 48 },
   editBtn: { marginTop: 16, backgroundColor: '#FFFFFF', paddingHorizontal: 16, paddingVertical: 8, borderRadius: 20, borderWidth: 1, borderColor: '#E6E0D6' },
   editBtnText: { color: '#6B7468', fontSize: 9, fontWeight: '900', letterSpacing: 1 },
   modalOverlay: { flex: 1, backgroundColor: 'rgba(20,28,24,0.45)', justifyContent: 'flex-end' },
