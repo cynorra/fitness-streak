@@ -33,6 +33,6 @@ export const referral = {
     invalid: 'This invite code is not valid.',
     self: 'You cannot use your own invite code.',
     already: 'You already used an invite code.',
-    error: 'Could not apply the code. Please try again later.',
+    error: "That code didn't work. Try again in a bit.",
   },
 };

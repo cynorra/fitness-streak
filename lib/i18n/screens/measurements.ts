@@ -1,8 +1,8 @@
 export const measurements = {
   tr: {
     title: 'Vücut Ölçüleri',
-    fill_weight: 'Lütfen en azından kilo bilgisini doldurun.',
-    save_failed: 'Kaydedilemedi. Lütfen tekrar dene.',
+    fill_weight: 'En azından kilonu gir.',
+    save_failed: 'Kaydedilemedi, tekrar dener misin?',
     new: 'Yeni Ölçüm Ekle',
     weight: 'Kilo (kg)*',
     waist: 'Bel (cm)',
@@ -19,8 +19,8 @@ export const measurements = {
   },
   en: {
     title: 'Body Measurements',
-    fill_weight: 'Please fill in at least your weight.',
-    save_failed: 'Could not save. Please try again.',
+    fill_weight: 'Enter at least your weight.',
+    save_failed: "Couldn't save. Try again?",
     new: 'Add New Measurement',
     weight: 'Weight (kg)*',
     waist: 'Waist (cm)',

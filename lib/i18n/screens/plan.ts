@@ -1,9 +1,9 @@
 export const plan = {
   tr: {
     tmpl_loaded: 'Şablon Yüklendi',
-    tmpl_loaded_msg: '"{{name}}" başarıyla forma aktarıldı.',
+    tmpl_loaded_msg: '"{{name}}" forma eklendi.',
     missing: 'Eksik Bilgi',
-    missing_msg: 'Lütfen danışan seçin ve plan adı girin.',
+    missing_msg: 'Bir danışan seç ve plana bir ad ver.',
     success: '🎉 Başarılı',
     created: 'Beslenme planı oluşturuldu ve danışana iletildi!',
     share_pdf: '📄 PDF Olarak Paylaş',
@@ -35,7 +35,7 @@ export const plan = {
     tmpl_loaded: 'Template Loaded',
     tmpl_loaded_msg: '"{{name}}" was loaded into the form.',
     missing: 'Missing Info',
-    missing_msg: 'Please select a client and enter a plan title.',
+    missing_msg: 'Pick a client and name the plan.',
     success: '🎉 Success',
     created: 'The nutrition plan was created and sent to the client!',
     share_pdf: '📄 Share as PDF',

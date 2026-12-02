@@ -1,7 +1,7 @@
 export const nutritionLog = {
   tr: {
-    fill: 'Lütfen en azından içerik ve kalori bilgisini doldurun.',
-    save_failed: 'Kaydedilemedi. Lütfen tekrar dene.',
+    fill: 'En azından yemeği ve kaloriyi gir.',
+    save_failed: 'Kaydedilemedi, tekrar dener misin?',
     title: 'Beslenme Günlüğü',
     today_cals: 'Bugün Alınan Kalori',
     new: 'Yeni Öğün Ekle',
@@ -32,8 +32,8 @@ export const nutritionLog = {
     source_note: 'Besin verileri: Open Food Facts ve USDA FoodData Central. Değerler yaklaşıktır, kaydetmeden önce düzenleyebilirsin.',
   },
   en: {
-    fill: 'Please fill in at least the food and calories.',
-    save_failed: 'Could not save. Please try again.',
+    fill: 'Add at least the food and calories.',
+    save_failed: "Couldn't save. Try again?",
     title: 'Nutrition Diary',
     today_cals: 'Calories Today',
     new: 'Add New Meal',

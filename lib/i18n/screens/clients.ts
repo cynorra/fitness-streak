@@ -44,7 +44,7 @@ export const clients = {
     goal_maintain: 'Koru',
     goal_gain: 'Kilo al',
     goal_muscle: 'Kas yap',
-    calc_invalid: 'Lütfen geçerli değerler girin (kilo 20–300 kg, boy 100–250 cm, yaş 10–100).',
+    calc_invalid: 'Değerleri bir kontrol et (kilo 20–300 kg, boy 100–250 cm, yaş 10–100).',
     calc_note: 'Mifflin-St Jeor formülüne göre tahmini değerlerdir; klinik değerlendirmenin yerini tutmaz.',
   },
   en: {
@@ -56,7 +56,7 @@ export const clients = {
     pending: 'PENDING REQUESTS',
     active: 'ACTIVE CLIENTS',
     empty_title: 'No Clients Yet',
-    empty_desc: 'When users send you an appointment request from your profile, they will be listed here.',
+    empty_desc: 'Appointment requests from your profile will show up here.',
     streak_line: '🔥 {{n}} Day Streak',
     st_pending: 'PENDING',
     st_approved: 'APPROVED',
@@ -92,7 +92,7 @@ export const clients = {
     goal_maintain: 'Maintain',
     goal_gain: 'Gain weight',
     goal_muscle: 'Build muscle',
-    calc_invalid: 'Please enter valid values (weight 20–300 kg, height 100–250 cm, age 10–100).',
+    calc_invalid: 'Check your numbers (weight 20–300 kg, height 100–250 cm, age 10–100).',
     calc_note: 'Estimates based on the Mifflin-St Jeor formula; not a substitute for clinical assessment.',
   },
 };

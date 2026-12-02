@@ -5,7 +5,7 @@ export const notifSettings = {
     title: 'BİLDİRİM & HATIRLATICI',
     subtitle: 'Uygulama kapalıyken bile serini koru',
     test_title: 'Zamanlanmış Bildirim Testi',
-    test_desc: 'Uygulama kapalıyken bildirimlerin çalışıp çalışmadığını hemen test edin.',
+    test_desc: 'Uygulama kapalıyken bildirimlerin çalışıp çalışmadığını hemen bir test et.',
     preparing: 'Hazırlanıyor...',
     send_test: '⚡ Test Bildirimi Gönder (2 sn)',
     streak_sec: 'GÜNLÜK STREAK & ANTRENMAN',

@@ -12,7 +12,7 @@ export const tabs = {
     index: 'Streak',
     workouts: 'Discover',
     feed: 'Feed',
-    notifications: 'Alerts',
+    notifications: 'Inbox',
     dietitians: 'Dietitians',
     friends: 'Friends',
     profile: 'Profile',

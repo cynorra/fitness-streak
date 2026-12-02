@@ -31,7 +31,7 @@ export const feed2 = {
     r_harass: 'Harassment / Offensive',
     r_harass_val: 'Harassment / offensive',
     report_received: 'Report Received',
-    report_sent: 'Your report has been sent to our team and will be reviewed shortly.',
+    report_sent: 'Thanks, we got your report and will look into it soon.',
     badge_dietitian: '🩺 Dietitian',
     badge_pro: '🏆 Pro Athlete',
     badge_member: '💪 Member',

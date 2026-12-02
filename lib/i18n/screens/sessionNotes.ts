@@ -11,7 +11,7 @@ export const sessionNotes = {
     add: 'Ekle',
   },
   en: {
-    add_failed: 'An error occurred while adding the note.',
+    add_failed: "Couldn't add the note. Try again.",
     title_suffix: 'Session Notes',
     close: 'Close',
     empty: 'No notes added yet.',

@@ -26,7 +26,7 @@ export const chat = {
     rules: 'Community Guidelines 🛑',
     send_failed: 'Message could not be sent',
     block_title: 'Block User',
-    block_msg: 'Are you sure you want to block {{name}}? You will no longer be able to message each other.',
+    block_msg: "Block {{name}}? You won't be able to message each other.",
     cancel: 'Cancel',
     block: 'Block',
     blocked_title: 'Blocked',

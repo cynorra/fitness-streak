@@ -52,7 +52,7 @@ export const share = {
     footer: 'Tracking with DietitianFit 💪',
     share_btn: 'Share',
     preparing: 'Preparing...',
-    failed: 'Could not share the card. Please try again.',
+    failed: "Couldn't share the card. Try again.",
     unavailable: 'Sharing is not supported on this device.',
     no_dietitian: 'You need an approved dietitian to create a “We Did It” card.',
     pick_dietitian: 'DIETITIAN:',
