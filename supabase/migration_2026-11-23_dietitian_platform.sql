@@ -36,6 +36,8 @@ language plpgsql stable security definer set search_path = public as $$
 begin
   return exists (select 1 from public.user_consents where user_id = p_user and kind = p_kind and revoked_at is null);
 end $$;
+revoke all on function public.has_consent(uuid, text) from public, anon;
+grant execute on function public.has_consent(uuid, text) to authenticated;
 
 -- ============================================================
 -- 1. Dietitian professional profile + manual verification
@@ -320,6 +322,7 @@ begin
     and not exists (select 1 from public.dietitian_time_off o where o.dietitian_id = p_dietitian and s.st >= o.starts_at and s.st < o.ends_at)
   order by s.st;
 end $$;
+revoke all on function public.get_available_slots(uuid,date,date) from public, anon;
 grant execute on function public.get_available_slots(uuid,date,date) to authenticated;
 
 -- ============================================================
