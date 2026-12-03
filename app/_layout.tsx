@@ -61,12 +61,16 @@ function RootLayoutNav() {
 
   // Notification that cold-started the app.
   const handledLaunch = useRef(false);
+  const lastHandledNotif = useRef<string | null>(null);
   useEffect(() => {
     if (loading || !session || handledLaunch.current) return;
     handledLaunch.current = true;
     Notifications.getLastNotificationResponseAsync()
       .then((response) => {
         const screen = response?.notification.request.content.data?.screen;
+        const nid = response?.notification.request.identifier ?? null;
+        if (nid && lastHandledNotif.current === nid) return;
+        lastHandledNotif.current = nid;
         if (screen) setTimeout(() => router.push(`/${screen}` as any), 400);
       })
       .catch(() => {});
@@ -79,6 +83,9 @@ function RootLayoutNav() {
   useEffect(() => {
     const subscription = Notifications.addNotificationResponseReceivedListener((response) => {
       const data = response.notification.request.content.data;
+      const nid = response.notification.request.identifier;
+      if (nid && lastHandledNotif.current === nid) return; // already opened via the cold-start path
+      lastHandledNotif.current = nid;
       if (data?.screen) {
         router.push(`/${data.screen}` as any);
       }

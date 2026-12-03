@@ -1,5 +1,8 @@
 export const notifSettings = {
   tr: {
+    perm_off_title: 'Bildirim izni kapalı',
+    perm_off_msg: 'Hatırlatıcıları ve mesaj bildirimlerini almak için bildirim iznini cihaz ayarlarından açmalısın.',
+    perm_open: 'Ayarları Aç',
     test_set: '⚡ Test Bildirimi Kuruldu!',
     test_set_msg: 'Uygulamayı hemen arkaplana alın veya telefon ekranınızı kilitleyin. Bildirim 2 saniye içinde kilit ekranınıza düşecektir.',
     title: 'BİLDİRİM & HATIRLATICI',
@@ -28,6 +31,9 @@ export const notifSettings = {
     info: 'Zamanlanmış bildirimler mobil cihazınızın işletim sistemi (iOS/Android) arkaplan zamanlayıcısı tarafından yönetilir. Uygulamayı tamamen kapatsanız bile bildirimler vaktinde kilit ekranınıza ulaşır.',
   },
   en: {
+    perm_off_title: 'Notifications are turned off',
+    perm_off_msg: 'Turn on notification permission in your device settings to receive reminders and message alerts.',
+    perm_open: 'Open settings',
     test_set: '⚡ Test Notification Scheduled!',
     test_set_msg: 'Put the app in the background or lock your phone screen right now. The notification will arrive on your lock screen within 2 seconds.',
     title: 'NOTIFICATIONS & REMINDERS',

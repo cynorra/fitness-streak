@@ -8,7 +8,10 @@ import {
   Switch,
   Alert,
   ActivityIndicator,
+  Linking,
+  AppState,
 } from 'react-native';
+import * as Notifications from 'expo-notifications';
 import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
@@ -19,6 +22,7 @@ import GlassCard from '../components/GlassCard';
 import {
   getNotificationSettings,
   saveNotificationSettings,
+  syncNotificationSchedules,
   sendInstantTestNotification,
   NotificationSettings,
 } from '../lib/notifications';
@@ -62,6 +66,30 @@ export default function NotificationSettingsScreen() {
     workoutHour: 18,
     workoutMinute: 0,
   });
+
+  const [permGranted, setPermGranted] = useState<boolean>(true);
+
+  // Re-check the OS permission on open and whenever the user returns from system settings.
+  useEffect(() => {
+    let alive = true;
+    const check = async () => {
+      const perm: any = await Notifications.getPermissionsAsync().catch(() => null);
+      if (!alive || !perm) return;
+      const granted = !!perm.granted || perm.status === 'granted';
+      setPermGranted((prev) => {
+        if (!prev && granted) syncNotificationSchedules().catch(() => {});
+        return granted;
+      });
+    };
+    check();
+    const sub = AppState.addEventListener('change', (st) => {
+      if (st === 'active') check();
+    });
+    return () => {
+      alive = false;
+      sub.remove();
+    };
+  }, []);
 
   useEffect(() => {
     loadSettings();
@@ -132,6 +160,19 @@ export default function NotificationSettingsScreen() {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 40 }]}
       >
+        {!permGranted && (
+          <GlassCard style={styles.permCard}>
+            <Ionicons name="notifications-off" size={26} color="#B45309" />
+            <View style={{ flex: 1 }}>
+              <Text style={styles.permTitle}>{t('notifSettings.perm_off_title')}</Text>
+              <Text style={styles.permMsg}>{t('notifSettings.perm_off_msg')}</Text>
+            </View>
+            <TouchableOpacity style={styles.permBtn} onPress={() => Linking.openSettings().catch(() => {})}>
+              <Text style={styles.permBtnText}>{t('notifSettings.perm_open')}</Text>
+            </TouchableOpacity>
+          </GlassCard>
+        )}
+
         {/* Instant Test Banner Card */}
         <Animated.View entering={FadeInDown.delay(100).duration(400)}>
           <GlassCard style={styles.testCard}>
@@ -365,6 +406,21 @@ const styles = StyleSheet.create({
   headerSubtitle: { color: '#6B7468', fontSize: 12, marginTop: 2 },
   content: { padding: 20 },
 
+  permCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    padding: 16,
+    borderRadius: 16,
+    marginBottom: 16,
+    borderWidth: 1,
+    borderColor: '#F59E0B66',
+    backgroundColor: '#FEF3C7',
+  },
+  permTitle: { fontSize: 14, fontWeight: '700', color: '#92400E' },
+  permMsg: { fontSize: 12, color: '#92400E', marginTop: 2 },
+  permBtn: { backgroundColor: '#2E7D5B', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10 },
+  permBtnText: { color: '#fff', fontSize: 12, fontWeight: '700' },
   testCard: {
     padding: 20,
     borderRadius: 20,
