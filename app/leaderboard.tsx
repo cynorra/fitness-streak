@@ -60,7 +60,7 @@ export default function Leaderboard() {
       <AmbientBackground />
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Ionicons name="arrow-back" size={22} color="#fff" />
+          <Ionicons name="arrow-back" size={22} color="#1F2A24" />
         </TouchableOpacity>
         <Text style={styles.title}>{t('leaderboard.title')}</Text>
         <View style={{ width: 44 }} />
@@ -78,7 +78,7 @@ export default function Leaderboard() {
         data={tab === 'streak' ? users : dietitians}
         keyExtractor={(u) => u.id}
         contentContainerStyle={styles.content}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#10b981" />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#2E7D5B" />}
         ListFooterComponent={<AdMobBanner />}
         ListHeaderComponent={
           <View style={styles.infoBox}>
@@ -120,38 +120,38 @@ export default function Leaderboard() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#050607' },
+  container: { flex: 1, backgroundColor: '#FAF7F2' },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingBottom: 20 },
   backBtn: { width: 44, height: 44, justifyContent: 'center', alignItems: 'flex-start' },
-  backText: { color: '#fff', fontSize: 28 },
-  title: { color: '#fff', fontSize: 18, fontWeight: '900', letterSpacing: 1 },
-  tabs: { flexDirection: 'row', marginHorizontal: 20, marginBottom: 16, backgroundColor: 'rgba(255,255,255,0.05)', borderRadius: 14, padding: 4 },
+  backText: { color: '#1F2A24', fontSize: 28 },
+  title: { color: '#1F2A24', fontSize: 18, fontWeight: '900', letterSpacing: 1 },
+  tabs: { flexDirection: 'row', marginHorizontal: 20, marginBottom: 16, backgroundColor: '#FFFFFF', borderRadius: 14, padding: 4 },
   tabBtn: { flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: 11 },
-  tabBtnActive: { backgroundColor: '#10b981' },
-  tabText: { color: '#8b93a1', fontSize: 13, fontWeight: '800' },
+  tabBtnActive: { backgroundColor: '#2E7D5B' },
+  tabText: { color: '#6B7468', fontSize: 13, fontWeight: '800' },
   tabTextActive: { color: '#fff' },
   content: { padding: 20, paddingBottom: 100 },
   infoBox: { backgroundColor: '#10b98120', padding: 16, borderRadius: 12, marginBottom: 20, borderWidth: 1, borderColor: '#10b98150' },
-  infoText: { color: '#10b981', fontSize: 13, fontWeight: '800', lineHeight: 20 },
+  infoText: { color: '#2E7D5B', fontSize: 13, fontWeight: '800', lineHeight: 20 },
   
   card: {
-    backgroundColor: 'rgba(255,255,255,0.05)',
+    backgroundColor: '#FFFFFF',
     borderRadius: 16,
     padding: 16,
     marginBottom: 12,
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.09)',
+    borderColor: '#E6E0D6',
   },
   rankBadge: { width: 30, alignItems: 'center' },
-  rankText: { color: '#888', fontSize: 16, fontWeight: '900' },
-  avatar: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#10b981', justifyContent: 'center', alignItems: 'center', marginHorizontal: 12 },
+  rankText: { color: '#6B7468', fontSize: 16, fontWeight: '900' },
+  avatar: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#2E7D5B', justifyContent: 'center', alignItems: 'center', marginHorizontal: 12 },
   avatarText: { color: '#fff', fontSize: 20, fontWeight: '900' },
   userInfo: { flex: 1 },
-  name: { color: '#fff', fontSize: 16, fontWeight: '800' },
-  handle: { color: '#666', fontSize: 12, fontWeight: '600', marginTop: 2 },
-  streakBox: { flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(255,255,255,0.05)', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 20, borderWidth: 1, borderColor: '#333' },
+  name: { color: '#1F2A24', fontSize: 16, fontWeight: '800' },
+  handle: { color: '#6B7468', fontSize: 12, fontWeight: '600', marginTop: 2 },
+  streakBox: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#FFFFFF', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 20, borderWidth: 1, borderColor: '#E6E0D6' },
   streakIcon: { fontSize: 14, marginRight: 6 },
-  streakCount: { color: '#fff', fontSize: 16, fontWeight: '900' },
+  streakCount: { color: '#1F2A24', fontSize: 16, fontWeight: '900' },
 });

@@ -99,7 +99,7 @@ export default function SessionNotes({ visible, onClose, appointmentId, clientId
             <TextInput
               style={styles.input}
               placeholder={t('sessionNotes.placeholder')}
-              placeholderTextColor="#666"
+              placeholderTextColor="#9AA195"
               value={newNote}
               onChangeText={setNewNote}
               multiline
@@ -131,25 +131,25 @@ export default function SessionNotes({ visible, onClose, appointmentId, clientId
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#0a0a0a' },
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 20, borderBottomWidth: 1, borderBottomColor: '#222' },
-  title: { color: '#fff', fontSize: 16, fontWeight: '900' },
+  container: { flex: 1, backgroundColor: '#FAF7F2' },
+  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 20, borderBottomWidth: 1, borderBottomColor: '#E6E0D6' },
+  title: { color: '#1F2A24', fontSize: 16, fontWeight: '900' },
   closeBtn: { padding: 8 },
-  closeText: { color: '#10b981', fontSize: 14, fontWeight: '800' },
+  closeText: { color: '#2E7D5B', fontSize: 14, fontWeight: '800' },
   list: { padding: 20, flexGrow: 1 },
-  emptyText: { color: '#666', textAlign: 'center', marginTop: 40 },
-  noteCard: { backgroundColor: '#111', padding: 16, borderRadius: 12, marginBottom: 12, borderWidth: 1, borderColor: '#222' },
-  noteCardPrivate: { borderColor: '#f59e0b', backgroundColor: '#1a140a' },
+  emptyText: { color: '#6B7468', textAlign: 'center', marginTop: 40 },
+  noteCard: { backgroundColor: '#FFFFFF', padding: 16, borderRadius: 12, marginBottom: 12, borderWidth: 1, borderColor: '#E6E0D6' },
+  noteCardPrivate: { borderColor: '#f59e0b', backgroundColor: '#FFFFFF' },
   noteHeader: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 8 },
-  noteDate: { color: '#888', fontSize: 10, fontWeight: '800' },
+  noteDate: { color: '#6B7468', fontSize: 10, fontWeight: '800' },
   privateBadge: { color: '#f59e0b', fontSize: 9, fontWeight: '900', textTransform: 'uppercase', letterSpacing: 1 },
-  noteContent: { color: '#fff', fontSize: 14, lineHeight: 22 },
-  inputSection: { padding: 20, borderTopWidth: 1, borderTopColor: '#222', backgroundColor: '#0a0a0a', paddingBottom: Platform.OS === 'ios' ? 40 : 20 },
-  input: { backgroundColor: '#111', borderWidth: 1, borderColor: '#222', borderRadius: 12, padding: 16, color: '#fff', minHeight: 80, textAlignVertical: 'top', marginBottom: 12 },
+  noteContent: { color: '#1F2A24', fontSize: 14, lineHeight: 22 },
+  inputSection: { padding: 20, borderTopWidth: 1, borderTopColor: '#E6E0D6', backgroundColor: '#FAF7F2', paddingBottom: Platform.OS === 'ios' ? 40 : 20 },
+  input: { backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E6E0D6', borderRadius: 12, padding: 16, color: '#1F2A24', minHeight: 80, textAlignVertical: 'top', marginBottom: 12 },
   actions: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   toggleBtn: { padding: 8 },
-  toggleText: { color: '#888', fontSize: 12, fontWeight: '800' },
-  saveBtn: { backgroundColor: '#10b981', paddingHorizontal: 24, paddingVertical: 12, borderRadius: 20 },
+  toggleText: { color: '#6B7468', fontSize: 12, fontWeight: '800' },
+  saveBtn: { backgroundColor: '#2E7D5B', paddingHorizontal: 24, paddingVertical: 12, borderRadius: 20 },
   saveBtnDisabled: { opacity: 0.5 },
   saveText: { color: '#fff', fontWeight: '900' },
 });

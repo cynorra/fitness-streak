@@ -53,7 +53,7 @@ export default function WorkoutHistory() {
       <AmbientBackground />
       <View style={[styles.header, { paddingTop: insets.top + 16 }]}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Ionicons name="arrow-back" size={22} color="#fff" />
+          <Ionicons name="arrow-back" size={22} color="#1F2A24" />
         </TouchableOpacity>
         <Text style={styles.title}>{t('history.title')}</Text>
         <View style={{ width: 40 }} />
@@ -61,7 +61,7 @@ export default function WorkoutHistory() {
 
       <ScrollView
         contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 32 }]}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#10b981" />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#2E7D5B" />}
       >
         {Object.entries(groupedWorkouts).map(([month, items]) => (
           <View key={month} style={styles.monthSection}>
@@ -93,28 +93,28 @@ export default function WorkoutHistory() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#050607' },
+  container: { flex: 1, backgroundColor: '#FAF7F2' },
   header: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
     paddingHorizontal: 20, paddingBottom: 20,
-    backgroundColor: 'transparent', borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.08)',
+    backgroundColor: 'transparent', borderBottomWidth: 1, borderBottomColor: '#E6E0D6',
   },
   backBtn: { width: 40, height: 40, justifyContent: 'center' },
-  backText: { color: '#fff', fontSize: 24, fontWeight: '900' },
-  title: { color: '#fff', fontSize: 16, fontWeight: '900', letterSpacing: 2 },
+  backText: { color: '#1F2A24', fontSize: 24, fontWeight: '900' },
+  title: { color: '#1F2A24', fontSize: 16, fontWeight: '900', letterSpacing: 2 },
   content: { padding: 20 },
   monthSection: { marginBottom: 32 },
-  monthTitle: { color: '#444', fontSize: 10, fontWeight: '900', letterSpacing: 3, marginBottom: 16 },
+  monthTitle: { color: '#9AA195', fontSize: 10, fontWeight: '900', letterSpacing: 3, marginBottom: 16 },
   workoutRow: {
-    backgroundColor: 'rgba(255,255,255,0.05)', padding: 20, borderRadius: 20,
+    backgroundColor: '#FFFFFF', padding: 20, borderRadius: 20,
     marginBottom: 12, flexDirection: 'row',
     justifyContent: 'space-between', alignItems: 'center',
-    borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)',
+    borderWidth: 1, borderColor: '#E6E0D6',
   },
   workoutInfo: { flex: 1 },
-  workoutType: { color: '#fff', fontSize: 15, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.5 },
-  workoutDate: { color: '#444', fontSize: 11, fontWeight: '700', marginTop: 2 },
-  workoutDuration: { color: '#10b981', fontSize: 18, fontWeight: '900', letterSpacing: -0.5 },
+  workoutType: { color: '#1F2A24', fontSize: 15, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.5 },
+  workoutDate: { color: '#9AA195', fontSize: 11, fontWeight: '700', marginTop: 2 },
+  workoutDuration: { color: '#2E7D5B', fontSize: 18, fontWeight: '900', letterSpacing: -0.5 },
   empty: { paddingTop: 100, alignItems: 'center' },
-  emptyText: { color: '#444', fontSize: 12, fontWeight: '900', textTransform: 'uppercase', letterSpacing: 2 },
+  emptyText: { color: '#9AA195', fontSize: 12, fontWeight: '900', textTransform: 'uppercase', letterSpacing: 2 },
 });

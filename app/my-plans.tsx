@@ -106,17 +106,17 @@ export default function MyPlans() {
       <AmbientBackground />
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Ionicons name="arrow-back" size={24} color="#fff" />
+          <Ionicons name="arrow-back" size={24} color="#1F2A24" />
         </TouchableOpacity>
         <Text style={styles.title}>{t('dietitianCare.my_plans')}</Text>
       </View>
 
       <ScrollView
         contentContainerStyle={{ padding: 20, paddingBottom: insets.bottom + 40 }}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#10b981" />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#2E7D5B" />}
       >
         {loading ? (
-          <ActivityIndicator color="#10b981" style={{ marginTop: 40 }} />
+          <ActivityIndicator color="#2E7D5B" style={{ marginTop: 40 }} />
         ) : failed ? (
           <Text style={styles.empty}>{t('dietitianCare.loading_failed')}</Text>
         ) : plans.length === 0 ? (
@@ -199,35 +199,35 @@ export default function MyPlans() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#050607' },
+  container: { flex: 1, backgroundColor: '#FAF7F2' },
   header: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingBottom: 8 },
   backBtn: { width: 44, height: 44, justifyContent: 'center', alignItems: 'center' },
-  title: { color: '#fff', fontSize: 18, fontWeight: '900', letterSpacing: 0.5 },
-  empty: { color: '#888', textAlign: 'center', marginTop: 40, fontSize: 14 },
-  card: { backgroundColor: 'rgba(255,255,255,0.05)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)', borderRadius: 18, padding: 18, marginBottom: 16 },
-  planTitle: { color: '#fff', fontSize: 17, fontWeight: '900' },
-  planMeta: { color: '#10b981', fontSize: 12, fontWeight: '700', marginTop: 4, marginBottom: 12 },
-  shopBtn: { borderWidth: 1, borderColor: '#10b981', borderRadius: 12, paddingVertical: 10, alignItems: 'center', marginBottom: 6 },
-  shopBtnText: { color: '#10b981', fontSize: 13, fontWeight: '800' },
+  title: { color: '#1F2A24', fontSize: 18, fontWeight: '900', letterSpacing: 0.5 },
+  empty: { color: '#6B7468', textAlign: 'center', marginTop: 40, fontSize: 14 },
+  card: { backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E6E0D6', borderRadius: 18, padding: 18, marginBottom: 16 },
+  planTitle: { color: '#1F2A24', fontSize: 17, fontWeight: '900' },
+  planMeta: { color: '#2E7D5B', fontSize: 12, fontWeight: '700', marginTop: 4, marginBottom: 12 },
+  shopBtn: { borderWidth: 1, borderColor: '#2E7D5B', borderRadius: 12, paddingVertical: 10, alignItems: 'center', marginBottom: 6 },
+  shopBtnText: { color: '#2E7D5B', fontSize: 13, fontWeight: '800' },
   modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.75)', justifyContent: 'flex-end' },
-  modalCard: { backgroundColor: 'rgba(255,255,255,0.05)', borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)' },
-  modalTitle: { color: '#fff', fontSize: 17, fontWeight: '900' },
-  modalSub: { color: '#10b981', fontSize: 12, fontWeight: '700', marginTop: 2 },
+  modalCard: { backgroundColor: '#FFFFFF', borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, borderWidth: 1, borderColor: '#E6E0D6' },
+  modalTitle: { color: '#1F2A24', fontSize: 17, fontWeight: '900' },
+  modalSub: { color: '#2E7D5B', fontSize: 12, fontWeight: '700', marginTop: 2 },
   catTitle: { color: '#f59e0b', fontSize: 13, fontWeight: '900', marginBottom: 6 },
   itemRow: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 4, gap: 10 },
-  itemName: { color: '#fff', fontSize: 14, flex: 1 },
-  itemQty: { color: '#a1a1aa', fontSize: 13, fontWeight: '600' },
-  note: { color: '#71717a', fontSize: 11, marginTop: 12 },
+  itemName: { color: '#1F2A24', fontSize: 14, flex: 1 },
+  itemQty: { color: '#6B7468', fontSize: 13, fontWeight: '600' },
+  note: { color: '#6B7468', fontSize: 11, marginTop: 12 },
   modalActions: { flexDirection: 'row', gap: 10, marginTop: 14, paddingBottom: 8 },
-  closeBtn: { flex: 1, backgroundColor: 'rgba(255,255,255,0.05)', borderRadius: 12, paddingVertical: 13, alignItems: 'center' },
-  closeText: { color: '#aaa', fontWeight: '800' },
-  shareBtn: { flex: 1, backgroundColor: '#10b981', borderRadius: 12, paddingVertical: 13, alignItems: 'center' },
+  closeBtn: { flex: 1, backgroundColor: '#FFFFFF', borderRadius: 12, paddingVertical: 13, alignItems: 'center' },
+  closeText: { color: '#6B7468', fontWeight: '800' },
+  shareBtn: { flex: 1, backgroundColor: '#2E7D5B', borderRadius: 12, paddingVertical: 13, alignItems: 'center' },
   shareText: { color: '#fff', fontWeight: '900' },
   dayBlock: { marginTop: 8 },
   dayHeader: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 6 },
   dayTitle: { color: '#f59e0b', fontSize: 12, fontWeight: '900', letterSpacing: 1, textTransform: 'uppercase' },
-  dayKcal: { color: '#aaa', fontSize: 12, fontWeight: '700' },
-  meal: { backgroundColor: 'transparent', borderRadius: 12, padding: 12, marginBottom: 6, borderWidth: 1, borderColor: '#1c1c1c' },
+  dayKcal: { color: '#6B7468', fontSize: 12, fontWeight: '700' },
+  meal: { backgroundColor: 'transparent', borderRadius: 12, padding: 12, marginBottom: 6, borderWidth: 1, borderColor: '#E6E0D6' },
   mealType: { color: '#8b5cf6', fontSize: 11, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.5 },
-  mealContent: { color: '#fff', fontSize: 13, marginTop: 4 },
+  mealContent: { color: '#1F2A24', fontSize: 13, marginTop: 4 },
 });

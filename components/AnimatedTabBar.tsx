@@ -59,7 +59,7 @@ function TabButton({ tab, isActive, onPress }: { tab: typeof TABS[0]; isActive: 
         <Ionicons
           name={isActive ? tab.iconActive : tab.icon}
           size={22}
-          color={isActive ? '#10b981' : '#64748b'}
+          color={isActive ? '#2E7D5B' : '#64748b'}
         />
       </Animated.View>
       <Animated.Text numberOfLines={1} style={[styles.label, labelStyle, isActive && styles.labelActive]}>
@@ -125,13 +125,13 @@ const styles = StyleSheet.create({
   outer: {
     paddingHorizontal: 14,
     paddingTop: 8,
-    backgroundColor: '#0d0f12',
+    backgroundColor: '#FAF7F2',
   },
   bar: {
     borderRadius: 18,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.07)',
-    backgroundColor: '#151920',
+    borderColor: '#E6E0D6',
+    backgroundColor: '#FFFFFF',
     padding: BAR_PADDING,
   },
   row: { flexDirection: 'row', alignItems: 'center' },
@@ -144,9 +144,9 @@ const styles = StyleSheet.create({
   pillFill: {
     flex: 1,
     borderRadius: 13,
-    backgroundColor: 'rgba(16,185,129,0.14)',
+    backgroundColor: 'rgba(46,125,91,0.14)',
   },
   tabItem: { flex: 1, alignItems: 'center', gap: 3, paddingVertical: 8 },
-  label: { fontSize: 10, fontWeight: '700', color: '#64748b', letterSpacing: 0.3 },
-  labelActive: { color: '#10b981', fontWeight: '700' },
+  label: { fontSize: 10, fontWeight: '700', color: '#6B7468', letterSpacing: 0.3 },
+  labelActive: { color: '#2E7D5B', fontWeight: '700' },
 });

@@ -83,12 +83,12 @@ export default function PrivacySettings() {
 }
 
 const styles = StyleSheet.create({
-  box: { marginHorizontal: 20, marginTop: 16, padding: 16, borderRadius: 18, backgroundColor: 'rgba(255,255,255,0.05)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)' },
-  heading: { color: '#fff', fontSize: 15, fontWeight: '900', marginBottom: 4 },
-  label: { color: '#a1a1aa', fontSize: 12, fontWeight: '800', marginTop: 14, marginBottom: 6, textTransform: 'uppercase' },
-  sub: { color: '#71717a', fontSize: 11, marginVertical: 4 },
+  box: { marginHorizontal: 20, marginTop: 16, padding: 16, borderRadius: 18, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E6E0D6' },
+  heading: { color: '#1F2A24', fontSize: 15, fontWeight: '900', marginBottom: 4 },
+  label: { color: '#6B7468', fontSize: 12, fontWeight: '800', marginTop: 14, marginBottom: 6, textTransform: 'uppercase' },
+  sub: { color: '#6B7468', fontSize: 11, marginVertical: 4 },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  pill: { paddingVertical: 9, paddingHorizontal: 14, borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.07)' },
-  pillOn: { backgroundColor: '#10b981' },
-  pillText: { color: '#d4d4d8', fontWeight: '800', fontSize: 12 },
+  pill: { paddingVertical: 9, paddingHorizontal: 14, borderRadius: 12, backgroundColor: '#FFFFFF' },
+  pillOn: { backgroundColor: '#2E7D5B' },
+  pillText: { color: '#6B7468', fontWeight: '800', fontSize: 12 },
 });

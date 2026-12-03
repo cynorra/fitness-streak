@@ -10,6 +10,7 @@ import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../lib/auth';
 import { format } from 'date-fns';
 import { useTranslation } from '../../lib/i18n/i18n';
+import { softCase } from '../../lib/text';
 import { getDateLocale } from '../../lib/i18n/dateUtils';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AmbientBackground from '../../components/AmbientBackground';
@@ -117,7 +118,7 @@ export default function Notifications() {
   if (loading) {
     return (
       <View style={styles.center}>
-        <ActivityIndicator color="#10b981" />
+        <ActivityIndicator color="#2E7D5B" />
       </View>
     );
   }
@@ -127,24 +128,18 @@ export default function Notifications() {
       <AmbientBackground />
       <View style={[styles.header, { paddingTop: insets.top + 24 }]}>
         <View style={styles.logoRow}>
-          <View style={{flexDirection: 'row', alignItems: 'center', gap: 10, flex: 1}}>
-            <View style={styles.logoBox}>
-              <Text style={styles.logoLetter}>S</Text>
-            </View>
-            <Text style={styles.logoText}>DIETITIAN<Text style={{color: '#10b981'}}>FIT</Text></Text>
-          </View>
+          <Text style={styles.screenTitle}>{softCase(t('notifications.title'), locale)}</Text>
           <TouchableOpacity onPress={() => router.push('/messages' as any)} style={styles.msgBtn}>
-            <Ionicons name="paper-plane-outline" size={20} color="#10b981" />
+            <Ionicons name="paper-plane-outline" size={20} color="#2E7D5B" />
           </TouchableOpacity>
         </View>
-        <Text style={styles.title}>{t('notifications.title')}</Text>
       </View>
 
       <FlatList
         data={items}
         keyExtractor={i => i.id}
         contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#10b981" />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#2E7D5B" />}
         ListEmptyComponent={
           <View style={styles.empty}>
             <Text style={styles.emptyEmoji}>📭</Text>
@@ -171,27 +166,27 @@ export default function Notifications() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#050607' },
-  center: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#0a0a0a' },
+  container: { flex: 1, backgroundColor: '#FAF7F2' },
+  center: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#FAF7F2' },
   header: { padding: 24, gap: 12 },
   logoRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
-  msgBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: 'rgba(255,255,255,0.045)', justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)' },
+  msgBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#FFFFFF', justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: '#E6E0D6' },
   msgIcon: { fontSize: 20 },
-  logoBox: { width: 32, height: 32, backgroundColor: '#10b981', borderRadius: 8, justifyContent: 'center', alignItems: 'center' },
+  logoBox: { width: 32, height: 32, backgroundColor: '#2E7D5B', borderRadius: 8, justifyContent: 'center', alignItems: 'center' },
   logoLetter: { color: '#fff', fontWeight: '900', fontSize: 18 },
-  logoText: { color: '#fff', fontSize: 24, fontWeight: '900', letterSpacing: -1.5 },
-  title: { color: '#666', fontSize: 11, fontWeight: '900', letterSpacing: 2, textTransform: 'uppercase' },
+  screenTitle: { color: '#1F2A24', fontSize: 28, fontWeight: '700' },
+  title: { color: '#6B7468', fontSize: 11, fontWeight: '900', letterSpacing: 2, textTransform: 'uppercase' },
   empty: { padding: 48, alignItems: 'center' },
   emptyEmoji: { fontSize: 56, marginBottom: 16, opacity: 0.2 },
-  emptyText: { color: '#666', fontSize: 14, fontWeight: '900', textTransform: 'uppercase', letterSpacing: 2 },
+  emptyText: { color: '#6B7468', fontSize: 14, fontWeight: '900', textTransform: 'uppercase', letterSpacing: 2 },
   card: {
     flexDirection: 'row', alignItems: 'center', gap: 16,
     marginHorizontal: 16, marginBottom: 8, padding: 16,
-    backgroundColor: 'rgba(255,255,255,0.045)', borderRadius: 24, borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)',
+    backgroundColor: '#FFFFFF', borderRadius: 24, borderWidth: 1, borderColor: '#E6E0D6',
   },
-  cardUnread: { borderColor: '#10b98133', backgroundColor: 'rgba(255,255,255,0.06)' },
+  cardUnread: { borderColor: '#10b98133', backgroundColor: '#FFFFFF' },
   iconBox: { width: 48, height: 48, borderRadius: 16, justifyContent: 'center', alignItems: 'center' },
   icon: { fontSize: 20 },
-  message: { color: '#fff', fontSize: 14, fontWeight: '700', lineHeight: 20 },
-  date: { color: '#444', fontSize: 10, fontWeight: '900', letterSpacing: 1.5, marginTop: 4 },
+  message: { color: '#1F2A24', fontSize: 14, fontWeight: '700', lineHeight: 20 },
+  date: { color: '#9AA195', fontSize: 10, fontWeight: '900', letterSpacing: 1.5, marginTop: 4 },
 });

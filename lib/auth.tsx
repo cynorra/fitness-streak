@@ -30,11 +30,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // Offline-friendly: remember the last profile so a missing connection never looks like "no profile".
   const loadProfile = async (userId: string) => {
     try {
-      const { data, error } = await supabase
-        .from('profiles')
-        .select('*')
-        .eq('id', userId)
-        .single();
+      // A hanging connection must not block the app: after 8s fall through to the cached profile.
+      const { data, error } = await Promise.race([
+        supabase.from('profiles').select('*').eq('id', userId).single(),
+        new Promise<never>((_, reject) => setTimeout(() => reject(new Error('profile timeout')), 8000)),
+      ]);
       if (data) {
         // Cache first: notification scheduling reads the role from it.
         await AsyncStorage.setItem(PROFILE_CACHE_KEY, JSON.stringify(data)).catch(() => {});
@@ -67,16 +67,42 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   useEffect(() => {
+    let settled = false;
+    const done = () => {
+      settled = true;
+      setLoading(false);
+    };
+
+    // getSession() refreshes an expired token over the network; on a hanging connection it never returns and
+    // the app sat on the splash forever. After 8s use the session saved on the device and carry on.
+    const guard = setTimeout(async () => {
+      if (settled) return;
+      console.log('[Auth] getSession timed out, using stored session');
+      try {
+        const host = new URL(process.env.EXPO_PUBLIC_SUPABASE_URL || '').hostname.split('.')[0];
+        const raw = await AsyncStorage.getItem(`sb-${host}-auth-token`);
+        const stored = raw ? JSON.parse(raw) : null;
+        if (stored?.user && !settled) {
+          setSession(stored as Session);
+          await loadProfile(stored.user.id);
+        }
+      } catch {}
+      if (!settled) done();
+    }, 8000);
+
     supabase.auth.getSession().then(({ data: { session } }) => {
+      if (settled) return;
       setSession(session);
       if (session?.user) {
-        loadProfile(session.user.id).finally(() => setLoading(false));
+        loadProfile(session.user.id).finally(() => { clearTimeout(guard); done(); });
       } else {
-        setLoading(false);
+        clearTimeout(guard);
+        done();
       }
     }).catch((e) => {
       console.log('[Auth] getSession failed:', e);
-      setLoading(false);
+      clearTimeout(guard);
+      done();
     });
 
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
@@ -90,7 +116,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     });
 
-    return () => listener.subscription.unsubscribe();
+    return () => {
+      clearTimeout(guard);
+      listener.subscription.unsubscribe();
+    };
   }, []);
 
   return (

@@ -8,6 +8,7 @@ import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../lib/auth';
 import { useTranslation } from '../../lib/i18n/i18n';
 import { friendlyError } from '../../lib/useOnline';
+import { hasHealthConsent, recordHealthConsent } from '../../lib/consent';
 import StarRating from '../../components/StarRating';
 import { fetchDietitianScores, trustColor, DietitianScore } from '../../lib/dietitianScores';
 
@@ -67,9 +68,18 @@ export default function UserProfileScreen() {
     })();
   }, [id]);
 
-  const requestDietitian = async () => {
+  const requestDietitian = () => {
+    if (!me || !user || requesting) return;
+    Alert.alert(t('care.confirm_title'), t('care.confirm_body'), [
+      { text: t('care.confirm_cancel'), style: 'cancel' },
+      { text: t('care.confirm_send'), onPress: doRequestDietitian },
+    ]);
+  };
+
+  const doRequestDietitian = async () => {
     if (!me || !user || requesting) return;
     setRequesting(true);
+    if (!(await hasHealthConsent(me.id))) await recordHealthConsent(me.id);
     const { error } = await supabase.from('dietitian_clients').insert({ dietitian_id: user.id, client_id: me.id, status: 'pending' });
     setRequesting(false);
     // 23505 = a request already exists: just reflect it.
@@ -120,14 +130,14 @@ export default function UserProfileScreen() {
     <View style={styles.container}>
       <View style={[styles.header, { paddingTop: insets.top + 12 }]}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Ionicons name="arrow-back" size={22} color="#fff" />
+          <Ionicons name="arrow-back" size={22} color="#1F2A24" />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>{t('userProfile.title')}</Text>
         <View style={{ width: 40 }} />
       </View>
 
       {loading ? (
-        <View style={styles.center}><ActivityIndicator color="#10b981" /></View>
+        <View style={styles.center}><ActivityIndicator color="#2E7D5B" /></View>
       ) : !user ? (
         <View style={styles.center}><Text style={styles.muted}>{t('userProfile.not_found')}</Text></View>
       ) : (
@@ -139,25 +149,27 @@ export default function UserProfileScreen() {
           <Text style={styles.handle}>@{user.username}</Text>
           {user.role === 'dietitian' && (
             <View style={styles.badge}>
-              <Ionicons name="medkit" size={12} color="#10b981" />
+              <Ionicons name="medkit" size={12} color="#2E7D5B" />
               <Text style={styles.badgeText}>{t('feed2.badge_dietitian')}</Text>
             </View>
           )}
           {!!user.specialty && <Text style={styles.specialty}>{user.specialty}</Text>}
           {!!user.bio && <Text style={styles.bio}>{user.bio}</Text>}
 
+          {user.role !== 'dietitian' && (
           <View style={styles.statsRow}>
             <View style={styles.stat}>
-              <Ionicons name="flame" size={22} color="#f97316" />
+              <Ionicons name="flame" size={22} color="#D9822B" />
               <Text style={styles.statVal}>{user.current_streak || 0}</Text>
               <Text style={styles.statLbl}>{t('userProfile.current_streak')}</Text>
             </View>
             <View style={styles.stat}>
-              <Ionicons name="trophy" size={22} color="#eab308" />
+              <Ionicons name="trophy" size={22} color="#D9822B" />
               <Text style={styles.statVal}>{user.longest_streak || 0}</Text>
               <Text style={styles.statLbl}>{t('userProfile.longest_streak')}</Text>
             </View>
           </View>
+          )}
 
           {user.role === 'dietitian' && (
             <View style={styles.dtBox}>
@@ -221,37 +233,37 @@ export default function UserProfileScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#0a0a0a' },
+  container: { flex: 1, backgroundColor: '#FAF7F2' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  muted: { color: '#888', fontSize: 15 },
+  muted: { color: '#6B7468', fontSize: 15 },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingBottom: 12 },
-  backBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: '#161616', alignItems: 'center', justifyContent: 'center' },
-  headerTitle: { color: '#fff', fontSize: 16, fontWeight: '800', letterSpacing: 1 },
+  backBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' },
+  headerTitle: { color: '#1F2A24', fontSize: 17, fontWeight: '700' },
   content: { alignItems: 'center', padding: 24, gap: 8 },
-  avatar: { width: 96, height: 96, borderRadius: 48, backgroundColor: '#10b98122', borderWidth: 2, borderColor: '#10b981', alignItems: 'center', justifyContent: 'center', marginBottom: 8 },
-  avatarText: { color: '#10b981', fontSize: 40, fontWeight: '900' },
-  name: { color: '#fff', fontSize: 24, fontWeight: '800' },
-  handle: { color: '#888', fontSize: 14 },
+  avatar: { width: 96, height: 96, borderRadius: 48, backgroundColor: '#E5F1EA', alignItems: 'center', justifyContent: 'center', marginBottom: 8 },
+  avatarText: { color: '#1F5C42', fontSize: 40, fontWeight: '700' },
+  name: { color: '#1F2A24', fontSize: 24, fontWeight: '700' },
+  handle: { color: '#6B7468', fontSize: 14 },
   badge: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: '#10b98118', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 10, marginTop: 4 },
-  badgeText: { color: '#10b981', fontSize: 12, fontWeight: '700' },
+  badgeText: { color: '#2E7D5B', fontSize: 12, fontWeight: '700' },
   dtBox: { alignSelf: 'stretch', marginTop: 20 },
   dtStats: { flexDirection: 'row', gap: 10 },
-  dtStat: { flex: 1, alignItems: 'center', backgroundColor: 'rgba(255,255,255,0.05)', borderRadius: 14, paddingVertical: 12, borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)' },
-  dtStatVal: { color: '#fff', fontSize: 22, fontWeight: '900' },
-  dtStatLbl: { color: '#8b93a1', fontSize: 11, fontWeight: '700', marginTop: 4 },
-  dtPrimary: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: '#10b981', borderRadius: 14, paddingVertical: 14, marginTop: 14 },
+  dtStat: { flex: 1, alignItems: 'center', backgroundColor: '#FFFFFF', borderRadius: 14, paddingVertical: 12, borderWidth: 1, borderColor: '#E6E0D6' },
+  dtStatVal: { color: '#1F2A24', fontSize: 22, fontWeight: '700' },
+  dtStatLbl: { color: '#6B7468', fontSize: 11, fontWeight: '700', marginTop: 4 },
+  dtPrimary: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: '#2E7D5B', borderRadius: 14, paddingVertical: 14, marginTop: 14 },
   dtStatus: { backgroundColor: '#f59e0b22', borderRadius: 14, paddingVertical: 12, alignItems: 'center', marginTop: 14 },
-  dtStatusText: { color: '#f59e0b', fontWeight: '800' },
-  dtReviewsTitle: { color: '#fff', fontSize: 12, fontWeight: '900', letterSpacing: 1.5, marginTop: 22, marginBottom: 10 },
-  review: { backgroundColor: 'rgba(255,255,255,0.05)', borderRadius: 14, padding: 12, marginBottom: 8 },
-  reviewName: { color: '#fff', fontSize: 13, fontWeight: '800' },
-  reviewText: { color: '#aaa', fontSize: 13, marginTop: 6, lineHeight: 18 },
-  specialty: { color: '#aaa', fontSize: 14, marginTop: 4 },
-  bio: { color: '#ccc', fontSize: 15, textAlign: 'center', marginTop: 8, lineHeight: 22 },
+  dtStatusText: { color: '#8A5A00', fontWeight: '600' },
+  dtReviewsTitle: { color: '#6B7468', fontSize: 13, fontWeight: '700', marginTop: 22, marginBottom: 10 },
+  review: { backgroundColor: '#FFFFFF', borderRadius: 14, padding: 14, marginBottom: 8, borderWidth: 1, borderColor: '#E6E0D6' },
+  reviewName: { color: '#1F2A24', fontSize: 13, fontWeight: '800' },
+  reviewText: { color: '#6B7468', fontSize: 13, marginTop: 6, lineHeight: 18 },
+  specialty: { color: '#6B7468', fontSize: 14, marginTop: 4 },
+  bio: { color: '#3F4A43', fontSize: 15, textAlign: 'center', marginTop: 8, lineHeight: 22 },
   statsRow: { flexDirection: 'row', gap: 12, marginTop: 20, alignSelf: 'stretch' },
-  stat: { flex: 1, backgroundColor: '#141414', borderRadius: 16, padding: 16, alignItems: 'center', gap: 4, borderWidth: 1, borderColor: '#222' },
-  statVal: { color: '#fff', fontSize: 26, fontWeight: '900' },
-  statLbl: { color: '#777', fontSize: 11, fontWeight: '700', letterSpacing: 0.5, textTransform: 'uppercase' },
-  dmBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, backgroundColor: '#10b981', borderRadius: 16, paddingVertical: 14, alignSelf: 'stretch', marginTop: 20 },
-  dmText: { color: '#fff', fontSize: 16, fontWeight: '800' },
+  stat: { flex: 1, backgroundColor: '#FFFFFF', borderRadius: 16, padding: 16, alignItems: 'center', gap: 4, borderWidth: 1, borderColor: '#E6E0D6' },
+  statVal: { color: '#1F2A24', fontSize: 26, fontWeight: '700' },
+  statLbl: { color: '#6B7468', fontSize: 12, fontWeight: '600' },
+  dmBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, backgroundColor: '#2E7D5B', borderRadius: 16, paddingVertical: 14, alignSelf: 'stretch', marginTop: 20 },
+  dmText: { color: '#fff', fontSize: 16, fontWeight: '700' },
 });

@@ -33,12 +33,12 @@ export default function WorkoutPlayerScreen() {
 
   return (
     <View style={styles.container}>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
       
       {/* Top Header */}
       <SafeAreaView style={styles.header}>
         <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
-          <Ionicons name="chevron-down" size={28} color="#fff" />
+          <Ionicons name="chevron-down" size={28} color="#1F2A24" />
         </TouchableOpacity>
         <Text style={styles.headerTitle} numberOfLines={1}>{title}</Text>
         <View style={{ width: 44 }} />
@@ -92,7 +92,7 @@ export default function WorkoutPlayerScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0a0a0a',
+    backgroundColor: '#FAF7F2',
   },
   header: {
     flexDirection: 'row',
@@ -101,18 +101,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingTop: 10,
     paddingBottom: 20,
-    backgroundColor: '#0a0a0a',
+    backgroundColor: '#FAF7F2',
   },
   backButton: {
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: 'rgba(255,255,255,0.1)',
+    backgroundColor: '#F1ECE3',
     justifyContent: 'center',
     alignItems: 'center',
   },
   headerTitle: {
-    color: '#fff',
+    color: '#1F2A24',
     fontSize: 16,
     fontWeight: 'bold',
     flex: 1,
@@ -121,13 +121,13 @@ const styles = StyleSheet.create({
   },
   videoContainer: {
     width: '100%',
-    backgroundColor: '#000',
+    backgroundColor: '#FAF7F2',
   },
   loadingContainer: {
     ...StyleSheet.absoluteFillObject,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#111',
+    backgroundColor: '#FFFFFF',
     zIndex: 1,
   },
   detailsContainer: {
@@ -141,23 +141,23 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#1F2A24',
     marginBottom: 12,
   },
   description: {
     fontSize: 15,
-    color: '#aaa',
+    color: '#6B7468',
     lineHeight: 22,
   },
   finishButton: {
-    backgroundColor: '#10b981', // Premium Green for completion
+    backgroundColor: '#2E7D5B', // Premium Green for completion
     flexDirection: 'row',
     width: '100%',
     height: 60,
     borderRadius: 30,
     justifyContent: 'center',
     alignItems: 'center',
-    shadowColor: '#10b981',
+    shadowColor: '#2E7D5B',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0,
     shadowRadius: 8,

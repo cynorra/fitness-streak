@@ -79,7 +79,7 @@ export default function Measurements() {
       <AmbientBackground />
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Ionicons name="arrow-back" size={22} color="#fff" />
+          <Ionicons name="arrow-back" size={22} color="#1F2A24" />
         </TouchableOpacity>
         <Text style={styles.title}>{t('measurements.title')}</Text>
         <View style={{ width: 44 }} />
@@ -90,15 +90,15 @@ export default function Measurements() {
           <Text style={styles.sectionTitle}>{t('measurements.new')} ({format(new Date(), 'dd MMM', { locale: getDateLocale(locale) })})</Text>
 
           <View style={styles.row}>
-            <TextInput style={[styles.input, styles.flex1]} placeholder={t('measurements.weight')} placeholderTextColor="#666" keyboardType="numeric" value={weight} onChangeText={setWeight} />
-            <TextInput style={[styles.input, styles.flex1]} placeholder={t('measurements.waist')} placeholderTextColor="#666" keyboardType="numeric" value={waist} onChangeText={setWaist} />
+            <TextInput style={[styles.input, styles.flex1]} placeholder={t('measurements.weight')} placeholderTextColor="#9AA195" keyboardType="numeric" value={weight} onChangeText={setWeight} />
+            <TextInput style={[styles.input, styles.flex1]} placeholder={t('measurements.waist')} placeholderTextColor="#9AA195" keyboardType="numeric" value={waist} onChangeText={setWaist} />
           </View>
           <View style={styles.row}>
-            <TextInput style={[styles.input, styles.flex1]} placeholder={t('measurements.hips')} placeholderTextColor="#666" keyboardType="numeric" value={hips} onChangeText={setHips} />
-            <TextInput style={[styles.input, styles.flex1]} placeholder={t('measurements.neck')} placeholderTextColor="#666" keyboardType="numeric" value={neck} onChangeText={setNeck} />
+            <TextInput style={[styles.input, styles.flex1]} placeholder={t('measurements.hips')} placeholderTextColor="#9AA195" keyboardType="numeric" value={hips} onChangeText={setHips} />
+            <TextInput style={[styles.input, styles.flex1]} placeholder={t('measurements.neck')} placeholderTextColor="#9AA195" keyboardType="numeric" value={neck} onChangeText={setNeck} />
           </View>
           <View style={styles.row}>
-            <TextInput style={[styles.input, styles.flex1]} placeholder={t('measurements.fat')} placeholderTextColor="#666" keyboardType="numeric" value={fat} onChangeText={setFat} />
+            <TextInput style={[styles.input, styles.flex1]} placeholder={t('measurements.fat')} placeholderTextColor="#9AA195" keyboardType="numeric" value={fat} onChangeText={setFat} />
           </View>
 
           <TouchableOpacity style={styles.saveBtn} onPress={handleSave} disabled={loading}>
@@ -127,24 +127,24 @@ export default function Measurements() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#050607' },
+  container: { flex: 1, backgroundColor: '#FAF7F2' },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingBottom: 20 },
   backBtn: { width: 44, height: 44, justifyContent: 'center', alignItems: 'flex-start' },
-  backText: { color: '#fff', fontSize: 28 },
-  title: { color: '#fff', fontSize: 18, fontWeight: '900', letterSpacing: 1 },
+  backText: { color: '#1F2A24', fontSize: 28 },
+  title: { color: '#1F2A24', fontSize: 18, fontWeight: '900', letterSpacing: 1 },
   content: { padding: 20, paddingBottom: 100 },
-  formCard: { backgroundColor: 'rgba(255,255,255,0.05)', padding: 20, borderRadius: 20, borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)' },
-  sectionTitle: { color: '#fff', fontSize: 16, fontWeight: '800', marginBottom: 16 },
+  formCard: { backgroundColor: '#FFFFFF', padding: 20, borderRadius: 20, borderWidth: 1, borderColor: '#E6E0D6' },
+  sectionTitle: { color: '#1F2A24', fontSize: 16, fontWeight: '800', marginBottom: 16 },
   row: { flexDirection: 'row', gap: 12, marginBottom: 12 },
-  input: { backgroundColor: '#0a0a0a', borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)', borderRadius: 12, padding: 16, color: '#fff' },
+  input: { backgroundColor: '#FAF7F2', borderWidth: 1, borderColor: '#E6E0D6', borderRadius: 12, padding: 16, color: '#1F2A24' },
   flex1: { flex: 1 },
-  saveBtn: { backgroundColor: '#10b981', padding: 16, borderRadius: 12, alignItems: 'center', marginTop: 8 },
+  saveBtn: { backgroundColor: '#2E7D5B', padding: 16, borderRadius: 12, alignItems: 'center', marginTop: 8 },
   saveBtnText: { color: '#fff', fontSize: 14, fontWeight: '900', letterSpacing: 1 },
-  emptyText: { color: '#666', textAlign: 'center', marginTop: 24 },
-  logCard: { backgroundColor: 'rgba(255,255,255,0.05)', padding: 16, borderRadius: 16, marginBottom: 12, borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)' },
+  emptyText: { color: '#6B7468', textAlign: 'center', marginTop: 24 },
+  logCard: { backgroundColor: '#FFFFFF', padding: 16, borderRadius: 16, marginBottom: 12, borderWidth: 1, borderColor: '#E6E0D6' },
   logHeader: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 8 },
-  logDate: { color: '#888', fontSize: 12, fontWeight: '800', letterSpacing: 1 },
-  logWeight: { color: '#10b981', fontSize: 18, fontWeight: '900' },
+  logDate: { color: '#6B7468', fontSize: 12, fontWeight: '800', letterSpacing: 1 },
+  logWeight: { color: '#2E7D5B', fontSize: 18, fontWeight: '900' },
   macrosRow: { flexDirection: 'row', gap: 16, flexWrap: 'wrap' },
-  macroText: { color: '#aaa', fontSize: 12, fontWeight: '700' }
+  macroText: { color: '#6B7468', fontSize: 12, fontWeight: '700' }
 });

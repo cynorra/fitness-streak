@@ -196,7 +196,7 @@ export default function GymsScreen() {
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Ionicons name="arrow-back" size={24} color="#fff" />
+          <Ionicons name="arrow-back" size={24} color="#1F2A24" />
         </TouchableOpacity>
         <View style={styles.headerTitles}>
           <Text style={styles.headerTitle}>{t('gyms.title')}</Text>
@@ -217,11 +217,11 @@ export default function GymsScreen() {
 
       {/* Search Input */}
       <View style={styles.searchBar}>
-        <Ionicons name="search" size={18} color="#64748b" />
+        <Ionicons name="search" size={18} color="#6B7468" />
         <TextInput
           style={styles.searchInput}
           placeholder={t('gyms.search')}
-          placeholderTextColor="#64748b"
+          placeholderTextColor="#9AA195"
           value={search}
           onChangeText={setSearch}
         />
@@ -252,10 +252,10 @@ export default function GymsScreen() {
 
       <ScrollView
         contentContainerStyle={styles.scrollContent}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#10b981" />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#2E7D5B" />}
       >
         {loading ? (
-          <ActivityIndicator size="large" color="#10b981" style={{ marginTop: 40 }} />
+          <ActivityIndicator size="large" color="#2E7D5B" style={{ marginTop: 40 }} />
         ) : filteredGyms.length === 0 ? (
           <GlassCard style={styles.emptyCard}>
             <Text style={{ fontSize: 40, marginBottom: 12 }}>🏋️‍♂️</Text>
@@ -291,7 +291,7 @@ export default function GymsScreen() {
 
               {gym.discount_code && (
                 <View style={styles.discountBanner}>
-                  <Ionicons name="pricetag" size={14} color="#10b981" />
+                  <Ionicons name="pricetag" size={14} color="#2E7D5B" />
                   <Text style={styles.discountText}>
                     {t('gyms.discount')} <Text style={styles.codeText}>{gym.discount_code}</Text>
                   </Text>
@@ -306,8 +306,8 @@ export default function GymsScreen() {
                 </TouchableOpacity>
 
                 <TouchableOpacity style={styles.mapBtn} onPress={() => handleMapDirections(gym.address)}>
-                  <Ionicons name="navigate-circle" size={18} color="#10b981" />
-                  <Text style={[styles.btnText, { color: '#10b981' }]}>{t('gyms.directions')}</Text>
+                  <Ionicons name="navigate-circle" size={18} color="#2E7D5B" />
+                  <Text style={[styles.btnText, { color: '#2E7D5B' }]}>{t('gyms.directions')}</Text>
                 </TouchableOpacity>
               </View>
             </GlassCard>
@@ -322,7 +322,7 @@ export default function GymsScreen() {
             <View style={styles.modalHeader}>
               <Text style={styles.modalTitle}>{t('gyms.modal_title')}</Text>
               <TouchableOpacity onPress={() => setAddModalVisible(false)}>
-                <Ionicons name="close-circle" size={24} color="#64748b" />
+                <Ionicons name="close-circle" size={24} color="#6B7468" />
               </TouchableOpacity>
             </View>
 
@@ -331,7 +331,7 @@ export default function GymsScreen() {
               <TextInput
                 style={styles.input}
                 placeholder={t('gyms.name_ph')}
-                placeholderTextColor="#64748b"
+                placeholderTextColor="#9AA195"
                 value={newName}
                 onChangeText={setNewName}
               />
@@ -340,7 +340,7 @@ export default function GymsScreen() {
               <TextInput
                 style={styles.input}
                 placeholder={t('gyms.city_ph')}
-                placeholderTextColor="#64748b"
+                placeholderTextColor="#9AA195"
                 value={newCity}
                 onChangeText={setNewCity}
               />
@@ -349,7 +349,7 @@ export default function GymsScreen() {
               <TextInput
                 style={styles.input}
                 placeholder={t('gyms.district_ph')}
-                placeholderTextColor="#64748b"
+                placeholderTextColor="#9AA195"
                 value={newDistrict}
                 onChangeText={setNewDistrict}
               />
@@ -358,7 +358,7 @@ export default function GymsScreen() {
               <TextInput
                 style={styles.input}
                 placeholder={t('gyms.phone_ph')}
-                placeholderTextColor="#64748b"
+                placeholderTextColor="#9AA195"
                 keyboardType="phone-pad"
                 value={newPhone}
                 onChangeText={setNewPhone}
@@ -368,7 +368,7 @@ export default function GymsScreen() {
               <TextInput
                 style={styles.input}
                 placeholder={t('gyms.address_ph')}
-                placeholderTextColor="#64748b"
+                placeholderTextColor="#9AA195"
                 value={newAddress}
                 onChangeText={setNewAddress}
               />
@@ -377,7 +377,7 @@ export default function GymsScreen() {
               <TextInput
                 style={styles.input}
                 placeholder="DIETITIANFIT20"
-                placeholderTextColor="#64748b"
+                placeholderTextColor="#9AA195"
                 value={newDiscount}
                 onChangeText={setNewDiscount}
               />
@@ -398,17 +398,17 @@ export default function GymsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#050607' },
+  container: { flex: 1, backgroundColor: '#FAF7F2' },
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 14, gap: 12 },
   backBtn: { padding: 4 },
   headerTitles: { flex: 1 },
-  headerTitle: { color: '#fff', fontSize: 16, fontWeight: '900', letterSpacing: 0.5 },
-  headerSub: { color: '#64748b', fontSize: 11, fontWeight: '600' },
+  headerTitle: { color: '#1F2A24', fontSize: 16, fontWeight: '900', letterSpacing: 0.5 },
+  headerSub: { color: '#6B7468', fontSize: 11, fontWeight: '600' },
   addTriggerBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#10b981',
+    backgroundColor: '#2E7D5B',
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: 12,
@@ -417,7 +417,7 @@ const styles = StyleSheet.create({
   searchBar: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    backgroundColor: '#FFFFFF',
     marginHorizontal: 20,
     marginBottom: 10,
     borderRadius: 14,
@@ -425,31 +425,31 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     gap: 10,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
+    borderColor: '#E6E0D6',
   },
-  searchInput: { flex: 1, color: '#fff', fontSize: 14 },
+  searchInput: { flex: 1, color: '#1F2A24', fontSize: 14 },
   filterScroll: { maxHeight: 40, marginBottom: 12 },
   facChip: {
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    backgroundColor: '#FFFFFF',
     paddingHorizontal: 14,
     paddingVertical: 8,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
+    borderColor: '#E6E0D6',
   },
-  facChipActive: { backgroundColor: '#10b98120', borderColor: '#10b981' },
-  facChipText: { color: '#64748b', fontSize: 12, fontWeight: '700' },
-  facChipTextActive: { color: '#10b981' },
+  facChipActive: { backgroundColor: '#10b98120', borderColor: '#2E7D5B' },
+  facChipText: { color: '#6B7468', fontSize: 12, fontWeight: '700' },
+  facChipTextActive: { color: '#2E7D5B' },
   scrollContent: { paddingHorizontal: 20, paddingBottom: 40, gap: 14 },
   emptyCard: { padding: 32, alignItems: 'center', marginTop: 20 },
-  emptyTitle: { color: '#fff', fontSize: 16, fontWeight: '800', marginBottom: 6 },
-  emptyDesc: { color: '#64748b', fontSize: 12, textAlign: 'center' },
+  emptyTitle: { color: '#1F2A24', fontSize: 16, fontWeight: '800', marginBottom: 6 },
+  emptyDesc: { color: '#6B7468', fontSize: 12, textAlign: 'center' },
   gymCard: { padding: 18 },
   cardHeader: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 12 },
   emojiIcon: { fontSize: 32 },
   gymInfo: { flex: 1 },
-  gymName: { color: '#fff', fontSize: 16, fontWeight: '800' },
-  gymLoc: { color: '#64748b', fontSize: 12, marginTop: 2 },
+  gymName: { color: '#1F2A24', fontSize: 16, fontWeight: '800' },
+  gymLoc: { color: '#6B7468', fontSize: 12, marginTop: 2 },
   ratingBadge: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -461,8 +461,8 @@ const styles = StyleSheet.create({
   },
   ratingText: { color: '#f59e0b', fontSize: 12, fontWeight: '900' },
   facRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 12 },
-  facTag: { backgroundColor: 'rgba(255, 255, 255, 0.05)', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 8 },
-  facTagText: { color: '#94a3b8', fontSize: 11, fontWeight: '600' },
+  facTag: { backgroundColor: '#FFFFFF', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 8 },
+  facTagText: { color: '#6B7468', fontSize: 11, fontWeight: '600' },
   discountBanner: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -474,8 +474,8 @@ const styles = StyleSheet.create({
     borderColor: '#10b98140',
     marginBottom: 14,
   },
-  discountText: { color: '#cbd5e1', fontSize: 11, fontWeight: '600' },
-  codeText: { color: '#10b981', fontWeight: '900' },
+  discountText: { color: '#3F4A43', fontSize: 11, fontWeight: '600' },
+  codeText: { color: '#2E7D5B', fontWeight: '900' },
   actionsRow: { flexDirection: 'row', gap: 10 },
   callBtn: {
     flex: 1,
@@ -483,7 +483,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
-    backgroundColor: '#10b981',
+    backgroundColor: '#2E7D5B',
     paddingVertical: 12,
     borderRadius: 12,
   },
@@ -495,7 +495,7 @@ const styles = StyleSheet.create({
     gap: 6,
     backgroundColor: '#10b98120',
     borderWidth: 1,
-    borderColor: '#10b981',
+    borderColor: '#2E7D5B',
     paddingVertical: 12,
     borderRadius: 12,
   },
@@ -503,17 +503,17 @@ const styles = StyleSheet.create({
   modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.8)', justifyContent: 'center', padding: 20 },
   modalContent: { padding: 24, maxHeight: '85%' },
   modalHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 },
-  modalTitle: { color: '#fff', fontSize: 16, fontWeight: '900' },
-  label: { color: '#94a3b8', fontSize: 10, fontWeight: '900', letterSpacing: 1 },
+  modalTitle: { color: '#1F2A24', fontSize: 16, fontWeight: '900' },
+  label: { color: '#6B7468', fontSize: 10, fontWeight: '900', letterSpacing: 1 },
   input: {
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    backgroundColor: '#F1ECE3',
     borderRadius: 12,
     padding: 12,
-    color: '#fff',
+    color: '#1F2A24',
     fontSize: 14,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
+    borderColor: '#E6E0D6',
   },
-  saveBtn: { backgroundColor: '#10b981', padding: 14, borderRadius: 12, alignItems: 'center', marginTop: 12 },
+  saveBtn: { backgroundColor: '#2E7D5B', padding: 14, borderRadius: 12, alignItems: 'center', marginTop: 12 },
   saveBtnText: { color: '#fff', fontSize: 14, fontWeight: '900' },
 });

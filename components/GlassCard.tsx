@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
   glass: {
     borderRadius: 16,
     borderWidth: 1,
-    backgroundColor: '#151920',
+    backgroundColor: '#FFFFFF',
     padding: 16,
     overflow: 'hidden',
   },

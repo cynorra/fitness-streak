@@ -120,7 +120,7 @@ export default function DietitianVerification() {
       value={value}
       onChangeText={set}
       placeholder={ph}
-      placeholderTextColor="#666"
+      placeholderTextColor="#9AA195"
       editable={!locked}
       {...extra}
     />
@@ -131,13 +131,13 @@ export default function DietitianVerification() {
       <AmbientBackground />
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Ionicons name="arrow-back" size={24} color="#fff" />
+          <Ionicons name="arrow-back" size={24} color="#1F2A24" />
         </TouchableOpacity>
         <Text style={styles.title}>{t('platform.vf_title')}</Text>
       </View>
 
       {loading ? (
-        <ActivityIndicator color="#10b981" style={{ marginTop: 40 }} />
+        <ActivityIndicator color="#2E7D5B" style={{ marginTop: 40 }} />
       ) : (
         <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: insets.bottom + 40 }} keyboardShouldPersistTaps="handled">
           <View style={[styles.badge, status === 'approved' && styles.badgeOk, status === 'rejected' && styles.badgeNo]}>
@@ -180,20 +180,20 @@ export default function DietitianVerification() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#050607' },
+  container: { flex: 1, backgroundColor: '#FAF7F2' },
   header: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingBottom: 8 },
   backBtn: { width: 44, height: 44, justifyContent: 'center', alignItems: 'center' },
-  title: { color: '#fff', fontSize: 18, fontWeight: '900' },
-  intro: { color: '#a1a1aa', fontSize: 13, marginVertical: 12 },
-  input: { backgroundColor: 'rgba(255,255,255,0.05)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)', borderRadius: 12, padding: 14, color: '#fff', marginBottom: 10 },
-  upBtn: { flex: 1, borderWidth: 1, borderColor: '#10b981', borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
-  upText: { color: '#10b981', fontWeight: '800', fontSize: 13 },
+  title: { color: '#1F2A24', fontSize: 18, fontWeight: '900' },
+  intro: { color: '#6B7468', fontSize: 13, marginVertical: 12 },
+  input: { backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E6E0D6', borderRadius: 12, padding: 14, color: '#1F2A24', marginBottom: 10 },
+  upBtn: { flex: 1, borderWidth: 1, borderColor: '#2E7D5B', borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
+  upText: { color: '#2E7D5B', fontWeight: '800', fontSize: 13 },
   note: { color: '#f59e0b', fontSize: 12, marginTop: 4, marginBottom: 8 },
   badge: { backgroundColor: '#f59e0b22', borderRadius: 12, paddingVertical: 10, alignItems: 'center' },
   badgeOk: { backgroundColor: '#10b98122' },
   badgeNo: { backgroundColor: '#ef444422' },
   badgeText: { color: '#fff', fontSize: 13, fontWeight: '800' },
   reason: { color: '#ef4444', fontSize: 12, marginTop: 8 },
-  submit: { backgroundColor: '#10b981', borderRadius: 12, paddingVertical: 14, alignItems: 'center', marginTop: 8 },
+  submit: { backgroundColor: '#2E7D5B', borderRadius: 12, paddingVertical: 14, alignItems: 'center', marginTop: 8 },
   submitText: { color: '#fff', fontWeight: '900', fontSize: 14 },
 });

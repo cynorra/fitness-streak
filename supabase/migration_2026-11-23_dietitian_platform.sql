@@ -36,6 +36,8 @@ language plpgsql stable security definer set search_path = public as $$
 begin
   return exists (select 1 from public.user_consents where user_id = p_user and kind = p_kind and revoked_at is null);
 end $$;
+revoke all on function public.has_consent(uuid, text) from public, anon;
+grant execute on function public.has_consent(uuid, text) to authenticated;
 
 -- ============================================================
 -- 1. Dietitian professional profile + manual verification
@@ -320,6 +322,7 @@ begin
     and not exists (select 1 from public.dietitian_time_off o where o.dietitian_id = p_dietitian and s.st >= o.starts_at and s.st < o.ends_at)
   order by s.st;
 end $$;
+revoke all on function public.get_available_slots(uuid,date,date) from public, anon;
 grant execute on function public.get_available_slots(uuid,date,date) to authenticated;
 
 -- ============================================================
@@ -428,7 +431,8 @@ create or replace function public.client_weekly_progress(p_client uuid, p_weeks 
 returns table (week_start date, avg_calories numeric, logged_days int, avg_weight_kg numeric, water_ml_per_day numeric)
 language plpgsql stable security definer set search_path = public as $$
 begin
-  if p_client <> auth.uid() then
+  if auth.uid() is null then raise exception 'not allowed'; end if;
+  if p_client is distinct from auth.uid() then
     if not exists (select 1 from public.dietitian_clients c where c.client_id = p_client and c.dietitian_id = auth.uid() and c.status = 'approved')
        or not public.has_consent(p_client, 'health_data') then
       raise exception 'not allowed';
@@ -446,6 +450,7 @@ begin
          (select round(ml,0) from wa where wa.ws = wk.ws)
   from wk order by wk.ws;
 end $$;
+revoke execute on function public.client_weekly_progress(uuid,int) from public, anon;
 grant execute on function public.client_weekly_progress(uuid,int) to authenticated;
 
 -- ============================================================

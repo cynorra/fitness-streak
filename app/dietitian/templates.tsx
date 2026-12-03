@@ -77,18 +77,18 @@ export default function Templates() {
       <AmbientBackground />
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Ionicons name="arrow-back" size={24} color="#fff" />
+          <Ionicons name="arrow-back" size={24} color="#1F2A24" />
         </TouchableOpacity>
         <Text style={styles.title}>{t('platform.tpl_title')}</Text>
       </View>
       {loading ? (
-        <ActivityIndicator color="#10b981" style={{ marginTop: 40 }} />
+        <ActivityIndicator color="#2E7D5B" style={{ marginTop: 40 }} />
       ) : (
         <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: insets.bottom + 40 }} keyboardShouldPersistTaps="handled">
-          <TextInput style={styles.input} value={title} onChangeText={setTitle} placeholder={t('platform.tpl_title_ph')} placeholderTextColor="#666" maxLength={60} />
-          <TextInput style={[styles.input, { height: 90 }]} value={body} onChangeText={setBody} placeholder={t('platform.tpl_body_ph')} placeholderTextColor="#666" multiline maxLength={1000} />
+          <TextInput style={styles.input} value={title} onChangeText={setTitle} placeholder={t('platform.tpl_title_ph')} placeholderTextColor="#9AA195" maxLength={60} />
+          <TextInput style={[styles.input, { height: 90 }]} value={body} onChangeText={setBody} placeholder={t('platform.tpl_body_ph')} placeholderTextColor="#9AA195" multiline maxLength={1000} />
           <View style={{ flexDirection: 'row', gap: 8 }}>
-            <TouchableOpacity style={[styles.btn, { backgroundColor: '#10b981' }]} onPress={save}>
+            <TouchableOpacity style={[styles.btn, { backgroundColor: '#2E7D5B' }]} onPress={save}>
               <Text style={styles.btnText}>{t('common.save')}</Text>
             </TouchableOpacity>
             <TouchableOpacity style={[styles.btn, { backgroundColor: '#6366f1' }, (!body.trim() || sending) && { opacity: 0.45 }]} disabled={!body.trim() || sending} onPress={() => sendAll(body.trim())}>
@@ -120,16 +120,16 @@ export default function Templates() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#050607' },
+  container: { flex: 1, backgroundColor: '#FAF7F2' },
   header: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingBottom: 8 },
   backBtn: { width: 44, height: 44, justifyContent: 'center', alignItems: 'center' },
-  title: { color: '#fff', fontSize: 18, fontWeight: '900' },
-  input: { backgroundColor: 'rgba(255,255,255,0.05)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)', borderRadius: 12, padding: 14, color: '#fff', marginBottom: 10, textAlignVertical: 'top' },
+  title: { color: '#1F2A24', fontSize: 18, fontWeight: '900' },
+  input: { backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E6E0D6', borderRadius: 12, padding: 14, color: '#1F2A24', marginBottom: 10, textAlignVertical: 'top' },
   btn: { flex: 1, borderRadius: 12, paddingVertical: 13, alignItems: 'center' },
   btnText: { color: '#fff', fontWeight: '900', fontSize: 13 },
-  card: { backgroundColor: 'rgba(255,255,255,0.05)', borderRadius: 14, padding: 14, marginTop: 12, borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)' },
-  cardTitle: { color: '#fff', fontWeight: '800' },
-  cardBody: { color: '#a1a1aa', fontSize: 13, marginTop: 4 },
-  mini: { paddingVertical: 8, paddingHorizontal: 12, borderRadius: 10, backgroundColor: 'rgba(255,255,255,0.07)' },
-  miniText: { color: '#d4d4d8', fontWeight: '800', fontSize: 12 },
+  card: { backgroundColor: '#FFFFFF', borderRadius: 14, padding: 14, marginTop: 12, borderWidth: 1, borderColor: '#E6E0D6' },
+  cardTitle: { color: '#1F2A24', fontWeight: '800' },
+  cardBody: { color: '#6B7468', fontSize: 13, marginTop: 4 },
+  mini: { paddingVertical: 8, paddingHorizontal: 12, borderRadius: 10, backgroundColor: '#FFFFFF' },
+  miniText: { color: '#6B7468', fontWeight: '800', fontSize: 12 },
 });

@@ -217,7 +217,7 @@ const MAX_CONTENT_WIDTH = 720;
 function AppContent() {
   const { loading } = useAuth();
   return (
-    <View style={{ flex: 1, backgroundColor: '#050607' }}>
+    <View style={{ flex: 1, backgroundColor: '#FAF7F2' }}>
       {/* Tablet/large screens: keep a centered phone-width column instead of stretching layouts */}
       <View style={{ flex: 1, width: '100%', maxWidth: MAX_CONTENT_WIDTH, alignSelf: 'center' }}>
         <RootLayoutNav />

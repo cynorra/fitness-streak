@@ -268,7 +268,7 @@ export default function Learn() {
               </TouchableOpacity>
             ) : (
               <TouchableOpacity style={styles.actionBtn} onPress={() => report(item.author_id, item.id, 'post')}>
-                <Ionicons name="flag-outline" size={22} color="#a1a1aa" />
+                <Ionicons name="flag-outline" size={22} color="#6B7468" />
               </TouchableOpacity>
             )}
           </View>
@@ -282,7 +282,7 @@ export default function Learn() {
       <AmbientBackground />
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Ionicons name="arrow-back" size={24} color="#fff" />
+          <Ionicons name="arrow-back" size={24} color="#1F2A24" />
         </TouchableOpacity>
         <Text style={styles.title}>{t('learn.title')}</Text>
         <View style={{ width: 44 }} />
@@ -297,7 +297,7 @@ export default function Learn() {
       </View>
 
       {loading ? (
-        <ActivityIndicator color="#10b981" style={{ marginTop: 40 }} />
+        <ActivityIndicator color="#2E7D5B" style={{ marginTop: 40 }} />
       ) : tab === 'feed' ? (
         <View style={{ flex: 1 }} onLayout={(e: LayoutChangeEvent) => setPageHeight(e.nativeEvent.layout.height)}>
           {pageHeight > 0 && (
@@ -310,7 +310,7 @@ export default function Learn() {
               decelerationRate="fast"
               showsVerticalScrollIndicator={false}
               getItemLayout={(_, index) => ({ length: pageHeight, offset: pageHeight * index, index })}
-              refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#10b981" />}
+              refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#2E7D5B" />}
               ListEmptyComponent={
                 <View style={{ height: pageHeight, justifyContent: 'center', padding: 30 }}>
                   <Text style={styles.empty}>{failed ? t('learn.load_failed') : t('learn.empty_feed')}</Text>
@@ -331,7 +331,7 @@ export default function Learn() {
           <ScrollView
             contentContainerStyle={{ padding: 20, paddingBottom: insets.bottom + 40 }}
             keyboardShouldPersistTaps="handled"
-            refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#10b981" />}
+            refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#2E7D5B" />}
           >
             <View style={styles.askBox}>
               <TextInput
@@ -339,7 +339,7 @@ export default function Learn() {
                 value={askText}
                 onChangeText={setAskText}
                 placeholder={t('learn.ask_ph')}
-                placeholderTextColor="#666"
+                placeholderTextColor="#9AA195"
                 multiline
                 maxLength={300}
               />
@@ -361,7 +361,7 @@ export default function Learn() {
                     </TouchableOpacity>
                   ) : (
                     <TouchableOpacity onPress={() => report(q.asker_id, q.id, 'comment')}>
-                      <Ionicons name="flag-outline" size={18} color="#71717a" />
+                      <Ionicons name="flag-outline" size={18} color="#6B7468" />
                     </TouchableOpacity>
                   )}
                 </View>
@@ -380,7 +380,7 @@ export default function Learn() {
                           </TouchableOpacity>
                         ) : (
                           <TouchableOpacity onPress={() => report(a.author_id, a.id, 'comment')}>
-                            <Ionicons name="flag-outline" size={16} color="#71717a" />
+                            <Ionicons name="flag-outline" size={16} color="#6B7468" />
                           </TouchableOpacity>
                         )}
                       </View>
@@ -415,9 +415,9 @@ export default function Learn() {
               ))}
             </View>
             <Text style={styles.label}>{t('learn.f_title')}</Text>
-            <TextInput style={styles.input} value={title} onChangeText={setTitle} maxLength={80} placeholder={t('learn.f_title_ph')} placeholderTextColor="#555" />
+            <TextInput style={styles.input} value={title} onChangeText={setTitle} maxLength={80} placeholder={t('learn.f_title_ph')} placeholderTextColor="#9AA195" />
             <Text style={styles.label}>{t('learn.f_body')}</Text>
-            <TextInput style={[styles.input, { minHeight: 110, textAlignVertical: 'top' }]} value={body} onChangeText={setBody} multiline maxLength={800} placeholder={t('learn.f_body_ph')} placeholderTextColor="#555" />
+            <TextInput style={[styles.input, { minHeight: 110, textAlignVertical: 'top' }]} value={body} onChangeText={setBody} multiline maxLength={800} placeholder={t('learn.f_body_ph')} placeholderTextColor="#9AA195" />
             <Text style={styles.charCount}>{body.length}/800</Text>
             <View style={styles.modalActions}>
               <TouchableOpacity style={styles.cancelBtn} onPress={() => setComposeOpen(false)}>
@@ -444,7 +444,7 @@ export default function Learn() {
               multiline
               maxLength={800}
               placeholder={t('learn.answer_ph')}
-              placeholderTextColor="#555"
+              placeholderTextColor="#9AA195"
             />
             <View style={styles.modalActions}>
               <TouchableOpacity style={styles.cancelBtn} onPress={() => setAnswerFor(null)}>
@@ -462,64 +462,64 @@ export default function Learn() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#050607' },
+  container: { flex: 1, backgroundColor: '#FAF7F2' },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 12, paddingBottom: 8 },
   backBtn: { width: 44, height: 44, justifyContent: 'center', alignItems: 'center' },
-  title: { color: '#fff', fontSize: 18, fontWeight: '900', letterSpacing: 1 },
+  title: { color: '#1F2A24', fontSize: 18, fontWeight: '900', letterSpacing: 1 },
   tabs: { flexDirection: 'row', gap: 8, paddingHorizontal: 20, marginBottom: 8 },
-  tab: { flex: 1, paddingVertical: 10, alignItems: 'center', borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.05)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)' },
-  tabActive: { backgroundColor: '#10b98120', borderColor: '#10b981' },
-  tabText: { color: '#71717a', fontSize: 12, fontWeight: '800' },
-  tabTextActive: { color: '#10b981' },
-  empty: { color: '#888', textAlign: 'center', marginTop: 30, fontSize: 14 },
+  tab: { flex: 1, paddingVertical: 10, alignItems: 'center', borderRadius: 12, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E6E0D6' },
+  tabActive: { backgroundColor: '#10b98120', borderColor: '#2E7D5B' },
+  tabText: { color: '#6B7468', fontSize: 12, fontWeight: '800' },
+  tabTextActive: { color: '#2E7D5B' },
+  empty: { color: '#6B7468', textAlign: 'center', marginTop: 30, fontSize: 14 },
 
   postCenter: { flex: 1, justifyContent: 'center' },
-  kindChip: { alignSelf: 'flex-start', backgroundColor: 'rgba(255,255,255,0.12)', borderRadius: 999, paddingVertical: 6, paddingHorizontal: 14, marginBottom: 18 },
+  kindChip: { alignSelf: 'flex-start', backgroundColor: '#F1ECE3', borderRadius: 999, paddingVertical: 6, paddingHorizontal: 14, marginBottom: 18 },
   kindText: { color: '#fff', fontSize: 12, fontWeight: '800' },
-  postTitle: { color: '#fff', fontSize: 28, fontWeight: '900', lineHeight: 34, marginBottom: 14 },
-  postBody: { color: '#e4e4e7', fontSize: 17, lineHeight: 26 },
-  disclaimer: { color: '#71717a', fontSize: 10, marginTop: 22 },
+  postTitle: { color: '#1F2A24', fontSize: 28, fontWeight: '900', lineHeight: 34, marginBottom: 14 },
+  postBody: { color: '#1F2A24', fontSize: 17, lineHeight: 26 },
+  disclaimer: { color: '#6B7468', fontSize: 10, marginTop: 22 },
   postFooter: { flexDirection: 'row', alignItems: 'flex-end', paddingBottom: 24, gap: 10 },
-  author: { color: '#fff', fontSize: 15, fontWeight: '800' },
+  author: { color: '#1F2A24', fontSize: 15, fontWeight: '800' },
   authorRole: { color: '#a78bfa', fontSize: 11, fontWeight: '700', marginTop: 2 },
   actions: { flexDirection: 'row', gap: 6, alignItems: 'center' },
   actionBtn: { alignItems: 'center', justifyContent: 'center', minWidth: 44, minHeight: 44 },
   actionEmoji: { fontSize: 24 },
-  actionCount: { color: '#d4d4d8', fontSize: 11, fontWeight: '800' },
-  swipeHint: { position: 'absolute', top: 6, alignSelf: 'center', color: '#52525b', fontSize: 11, fontWeight: '700' },
+  actionCount: { color: '#6B7468', fontSize: 11, fontWeight: '800' },
+  swipeHint: { position: 'absolute', top: 6, alignSelf: 'center', color: '#6B7468', fontSize: 11, fontWeight: '700' },
   fab: { position: 'absolute', alignSelf: 'center', flexDirection: 'row', gap: 6, backgroundColor: '#8b5cf6', borderRadius: 999, paddingVertical: 12, paddingHorizontal: 18, alignItems: 'center' },
   fabText: { color: '#fff', fontSize: 13, fontWeight: '900' },
 
-  askBox: { backgroundColor: 'rgba(255,255,255,0.05)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)', borderRadius: 16, padding: 12, marginBottom: 16 },
-  askInput: { color: '#fff', minHeight: 60, textAlignVertical: 'top' },
-  askBtn: { alignSelf: 'flex-end', backgroundColor: '#10b981', borderRadius: 10, paddingVertical: 10, paddingHorizontal: 20, marginTop: 6 },
+  askBox: { backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E6E0D6', borderRadius: 16, padding: 12, marginBottom: 16 },
+  askInput: { color: '#1F2A24', minHeight: 60, textAlignVertical: 'top' },
+  askBtn: { alignSelf: 'flex-end', backgroundColor: '#2E7D5B', borderRadius: 10, paddingVertical: 10, paddingHorizontal: 20, marginTop: 6 },
   askBtnText: { color: '#fff', fontWeight: '900' },
-  qCard: { backgroundColor: 'rgba(255,255,255,0.05)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)', borderRadius: 16, padding: 16, marginBottom: 14 },
+  qCard: { backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E6E0D6', borderRadius: 16, padding: 16, marginBottom: 14 },
   qHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  qAsker: { color: '#a1a1aa', fontSize: 12, fontWeight: '700' },
-  qBody: { color: '#fff', fontSize: 15, fontWeight: '700', marginTop: 6, lineHeight: 22 },
+  qAsker: { color: '#6B7468', fontSize: 12, fontWeight: '700' },
+  qBody: { color: '#1F2A24', fontSize: 15, fontWeight: '700', marginTop: 6, lineHeight: 22 },
   unanswered: { color: '#f59e0b', fontSize: 11, fontWeight: '800', marginTop: 10 },
   answer: { backgroundColor: '#8b5cf61a', borderLeftWidth: 3, borderLeftColor: '#8b5cf6', borderRadius: 8, padding: 10, marginTop: 10 },
   aAuthor: { color: '#a78bfa', fontSize: 11, fontWeight: '800' },
-  aBody: { color: '#e4e4e7', fontSize: 13, marginTop: 4, lineHeight: 19 },
+  aBody: { color: '#1F2A24', fontSize: 13, marginTop: 4, lineHeight: 19 },
   answerBtn: { alignSelf: 'flex-start', marginTop: 12, borderWidth: 1, borderColor: '#8b5cf6', borderRadius: 10, paddingVertical: 8, paddingHorizontal: 16 },
   answerBtnText: { color: '#a78bfa', fontWeight: '800', fontSize: 12 },
-  disclaimerSmall: { color: '#52525b', fontSize: 10, textAlign: 'center', marginTop: 8 },
+  disclaimerSmall: { color: '#6B7468', fontSize: 10, textAlign: 'center', marginTop: 8 },
 
   modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.75)', justifyContent: 'flex-end' },
-  modalCard: { backgroundColor: 'rgba(255,255,255,0.05)', borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)' },
-  modalTitle: { color: '#fff', fontSize: 17, fontWeight: '900', marginBottom: 6 },
-  label: { color: '#94a3b8', fontSize: 10, fontWeight: '900', letterSpacing: 1, marginTop: 10, marginBottom: 6 },
-  input: { backgroundColor: '#0a0a0a', borderWidth: 1, borderColor: 'rgba(255,255,255,0.09)', borderRadius: 12, padding: 12, color: '#fff' },
-  charCount: { color: '#52525b', fontSize: 10, textAlign: 'right', marginTop: 4 },
+  modalCard: { backgroundColor: '#FFFFFF', borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, borderWidth: 1, borderColor: '#E6E0D6' },
+  modalTitle: { color: '#1F2A24', fontSize: 17, fontWeight: '900', marginBottom: 6 },
+  label: { color: '#6B7468', fontSize: 10, fontWeight: '900', letterSpacing: 1, marginTop: 10, marginBottom: 6 },
+  input: { backgroundColor: '#FAF7F2', borderWidth: 1, borderColor: '#E6E0D6', borderRadius: 12, padding: 12, color: '#1F2A24' },
+  charCount: { color: '#6B7468', fontSize: 10, textAlign: 'right', marginTop: 4 },
   chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { paddingVertical: 8, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1, borderColor: '#334155' },
-  chipActive: { borderColor: '#10b981', backgroundColor: '#10b98122' },
-  chipText: { color: '#94a3b8', fontSize: 12, fontWeight: '700' },
-  chipTextActive: { color: '#10b981' },
+  chip: { paddingVertical: 8, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1, borderColor: '#E6E0D6' },
+  chipActive: { borderColor: '#2E7D5B', backgroundColor: '#10b98122' },
+  chipText: { color: '#6B7468', fontSize: 12, fontWeight: '700' },
+  chipTextActive: { color: '#2E7D5B' },
   modalActions: { flexDirection: 'row', gap: 10, marginTop: 14, paddingBottom: 8 },
-  cancelBtn: { flex: 1, backgroundColor: 'rgba(255,255,255,0.05)', borderRadius: 12, paddingVertical: 13, alignItems: 'center' },
-  cancelText: { color: '#aaa', fontWeight: '800' },
+  cancelBtn: { flex: 1, backgroundColor: '#FFFFFF', borderRadius: 12, paddingVertical: 13, alignItems: 'center' },
+  cancelText: { color: '#6B7468', fontWeight: '800' },
   saveBtn: { flex: 1, backgroundColor: '#8b5cf6', borderRadius: 12, paddingVertical: 13, alignItems: 'center' },
   saveText: { color: '#fff', fontWeight: '900' },
 });

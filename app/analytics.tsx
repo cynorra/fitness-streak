@@ -91,7 +91,7 @@ export default function AnalyticsScreen() {
             router.back();
           }}
         >
-          <Ionicons name="arrow-back" size={24} color="#fff" />
+          <Ionicons name="arrow-back" size={24} color="#1F2A24" />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>{t('analytics.title')}</Text>
         <View style={{ width: 44 }} />
@@ -102,10 +102,10 @@ export default function AnalyticsScreen() {
         contentContainerStyle={styles.scrollContent}
       >
         {loading ? (
-          <ActivityIndicator color="#10b981" style={{ marginTop: 40 }} />
+          <ActivityIndicator color="#2E7D5B" style={{ marginTop: 40 }} />
         ) : rows.length === 0 ? (
           <View style={styles.emptyBox}>
-            <Ionicons name="bar-chart-outline" size={40} color="#64748b" />
+            <Ionicons name="bar-chart-outline" size={40} color="#6B7468" />
             <Text style={styles.emptyText}>{t('analytics.empty')}</Text>
           </View>
         ) : (
@@ -121,7 +121,7 @@ export default function AnalyticsScreen() {
             <Text style={styles.statLbl}>{t('analytics.count')}</Text>
           </GlassCard>
           <GlassCard style={styles.statCard}>
-            <Ionicons name="time" size={24} color="#10b981" />
+            <Ionicons name="time" size={24} color="#2E7D5B" />
             <Text style={styles.statVal}>{totalMinutes}</Text>
             <Text style={styles.statLbl}>{t('analytics.min')}</Text>
           </GlassCard>
@@ -202,7 +202,7 @@ export default function AnalyticsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#050607' },
+  container: { flex: 1, backgroundColor: '#FAF7F2' },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -214,16 +214,16 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    backgroundColor: '#F1ECE3',
     justifyContent: 'center',
     alignItems: 'center',
   },
-  headerTitle: { color: '#fff', fontSize: 18, fontWeight: '900', letterSpacing: 2 },
+  headerTitle: { color: '#1F2A24', fontSize: 18, fontWeight: '900', letterSpacing: 2 },
   scrollContent: { padding: 20, gap: 24, paddingBottom: 40 },
   statsGrid: { flexDirection: 'row', gap: 12 },
   statCard: { flex: 1, gap: 8, padding: 16 },
-  statVal: { color: '#fff', fontSize: 28, fontWeight: '900', letterSpacing: -1 },
-  statLbl: { color: '#64748b', fontSize: 9, fontWeight: '900', letterSpacing: 1 },
+  statVal: { color: '#1F2A24', fontSize: 28, fontWeight: '900', letterSpacing: -1 },
+  statLbl: { color: '#6B7468', fontSize: 9, fontWeight: '900', letterSpacing: 1 },
   section: { gap: 14 },
   sectionHeader: {
     flexDirection: 'row',
@@ -231,7 +231,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   sectionTitle: {
-    color: '#64748b',
+    color: '#6B7468',
     fontSize: 11,
     fontWeight: '900',
     letterSpacing: 2,
@@ -239,13 +239,13 @@ const styles = StyleSheet.create({
   },
   toggleRow: {
     flexDirection: 'row',
-    backgroundColor: 'rgba(255,255,255,0.05)',
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     padding: 2,
   },
   toggleBtn: { paddingVertical: 4, paddingHorizontal: 10, borderRadius: 10 },
   toggleBtnActive: { backgroundColor: '#3b82f6' },
-  toggleText: { color: '#64748b', fontSize: 10, fontWeight: '900' },
+  toggleText: { color: '#6B7468', fontSize: 10, fontWeight: '900' },
   toggleTextActive: { color: '#fff' },
   matrixGrid: {
     flexDirection: 'row',
@@ -257,14 +257,14 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 8,
-    backgroundColor: 'rgba(255, 255, 255, 0.06)',
+    backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.08)',
+    borderColor: '#E6E0D6',
   },
   matrixSquareActive: {
-    backgroundColor: '#10b981',
-    borderColor: '#10b981',
+    backgroundColor: '#2E7D5B',
+    borderColor: '#2E7D5B',
   },
   emptyBox: { alignItems: 'center', gap: 12, paddingVertical: 60 },
-  emptyText: { color: '#64748b', fontSize: 14, textAlign: 'center', lineHeight: 20 },
+  emptyText: { color: '#6B7468', fontSize: 14, textAlign: 'center', lineHeight: 20 },
 });

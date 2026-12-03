@@ -67,7 +67,7 @@ export default function TrackerScreen() {
 
   return (
     <View style={styles.container}>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
       
       {/* Map Background */}
       <MapTracker locations={locations} isTracking={isTracking} />
@@ -141,7 +141,7 @@ export default function TrackerScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#000',
+    backgroundColor: '#FAF7F2',
   },
   header: {
     position: 'absolute',
@@ -163,7 +163,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   headerTitle: {
-    color: '#fff',
+    color: '#1F2A24',
     fontSize: 18,
     fontWeight: 'bold',
     textShadowColor: 'rgba(0, 0, 0, 0.75)',
@@ -191,14 +191,14 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   metricValue: {
-    color: '#fff',
+    color: '#1F2A24',
     fontSize: 32,
     fontWeight: '800',
     marginBottom: 4,
     fontVariant: ['tabular-nums']
   },
   metricLabel: {
-    color: '#888',
+    color: '#6B7468',
     fontSize: 12,
     textTransform: 'uppercase',
     fontWeight: '600',
@@ -261,7 +261,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   stopButton: {
-    backgroundColor: '#333',
+    backgroundColor: '#F1ECE3',
     height: 60,
     borderRadius: 30,
     justifyContent: 'center',

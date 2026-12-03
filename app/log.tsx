@@ -83,10 +83,10 @@ export default function LogWorkout() {
             <View style={styles.logoBox}>
               <Text style={styles.logoLetter}>S</Text>
             </View>
-            <Text style={styles.logoText}>DIETITIAN<Text style={{color: '#10b981'}}>FIT</Text></Text>
+            <Text style={styles.logoText}>DIETITIAN<Text style={{color: '#2E7D5B'}}>FIT</Text></Text>
           </View>
           <TouchableOpacity onPress={() => router.push('/messages' as any)} style={styles.msgBtn}>
-            <AppIcon name="paper-plane-outline" color="#10b981" size={20} bare />
+            <AppIcon name="paper-plane-outline" color="#2E7D5B" size={20} bare />
           </TouchableOpacity>
         </View>
         <Text style={styles.title}>{t('log.title')}</Text>
@@ -116,7 +116,7 @@ export default function LogWorkout() {
       <TextInput
         style={styles.input}
         placeholder="30"
-        placeholderTextColor="#666"
+        placeholderTextColor="#9AA195"
         value={duration}
         onChangeText={setDuration}
         keyboardType="number-pad"
@@ -126,7 +126,7 @@ export default function LogWorkout() {
       <TextInput
         style={[styles.input, styles.textarea]}
         placeholder={t('log.note_placeholder')}
-        placeholderTextColor="#666"
+        placeholderTextColor="#9AA195"
         value={note}
         onChangeText={setNote}
         multiline
@@ -148,41 +148,41 @@ export default function LogWorkout() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#0a0a0a' },
+  container: { flex: 1, backgroundColor: '#FAF7F2' },
   content: { padding: 24 },
   header: { gap: 12, marginBottom: 32 },
   logoRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
-  msgBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#111', justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: '#222' },
+  msgBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#FFFFFF', justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: '#E6E0D6' },
   msgIcon: { fontSize: 20 },
-  logoBox: { width: 32, height: 32, backgroundColor: '#10b981', borderRadius: 8, justifyContent: 'center', alignItems: 'center' },
+  logoBox: { width: 32, height: 32, backgroundColor: '#2E7D5B', borderRadius: 8, justifyContent: 'center', alignItems: 'center' },
   logoLetter: { color: '#fff', fontWeight: '900', fontSize: 18 },
-  logoText: { color: '#fff', fontSize: 24, fontWeight: '900', letterSpacing: -1.5 },
-  title: { color: '#fff', fontSize: 32, fontWeight: '900', letterSpacing: -1.5 },
-  subtitle: { color: '#666', fontSize: 10, fontWeight: '900', letterSpacing: 3, textTransform: 'uppercase' },
+  logoText: { color: '#1F2A24', fontSize: 24, fontWeight: '900', letterSpacing: -1.5 },
+  title: { color: '#1F2A24', fontSize: 32, fontWeight: '900', letterSpacing: -1.5 },
+  subtitle: { color: '#6B7468', fontSize: 10, fontWeight: '900', letterSpacing: 3, textTransform: 'uppercase' },
   typeGrid: {
     flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 24,
   },
   typeCard: {
-    width: '23.5%', aspectRatio: 1, backgroundColor: '#1a1a1a',
+    width: '23.5%', aspectRatio: 1, backgroundColor: '#F1ECE3',
     borderRadius: 12, justifyContent: 'center', alignItems: 'center',
-    borderWidth: 1, borderColor: '#2a2a2a',
+    borderWidth: 1, borderColor: '#E6E0D6',
   },
-  typeCardSelected: { backgroundColor: '#10b981', borderColor: '#10b981' },
+  typeCardSelected: { backgroundColor: '#2E7D5B', borderColor: '#2E7D5B' },
   typeEmoji: { fontSize: 28 },
-  typeLabel: { color: '#888', fontSize: 10, marginTop: 4, textAlign: 'center' },
+  typeLabel: { color: '#6B7468', fontSize: 10, marginTop: 4, textAlign: 'center' },
   typeLabelSelected: { color: '#fff', fontWeight: '700' },
   label: {
-    color: '#888', fontSize: 11, fontWeight: '700',
+    color: '#6B7468', fontSize: 11, fontWeight: '700',
     letterSpacing: 1.5, marginBottom: 8, marginTop: 8,
   },
   input: {
-    backgroundColor: '#1a1a1a', borderWidth: 1, borderColor: '#2a2a2a',
-    borderRadius: 12, padding: 16, color: '#fff', fontSize: 16,
+    backgroundColor: '#F1ECE3', borderWidth: 1, borderColor: '#E6E0D6',
+    borderRadius: 12, padding: 16, color: '#1F2A24', fontSize: 16,
     marginBottom: 16,
   },
   textarea: { minHeight: 80, textAlignVertical: 'top' },
   button: {
-    backgroundColor: '#10b981', padding: 20, borderRadius: 12,
+    backgroundColor: '#2E7D5B', padding: 20, borderRadius: 12,
     alignItems: 'center', marginTop: 16,
   },
   buttonDisabled: { opacity: 0.5 },

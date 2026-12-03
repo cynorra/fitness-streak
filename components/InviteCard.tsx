@@ -69,7 +69,7 @@ export default function InviteCard({ isDietitian }: { isDietitian: boolean }) {
               value={enterCode}
               onChangeText={(v) => setEnterCode(v.toUpperCase())}
               placeholder={t('referral.enter_ph')}
-              placeholderTextColor="#555"
+              placeholderTextColor="#9AA195"
               autoCapitalize="characters"
               autoCorrect={false}
               maxLength={12}
@@ -85,21 +85,21 @@ export default function InviteCard({ isDietitian }: { isDietitian: boolean }) {
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: '#111', borderWidth: 1, borderColor: '#10b98140', borderRadius: 20, padding: 18, marginBottom: 20 },
-  title: { color: '#fff', fontSize: 16, fontWeight: '900', marginBottom: 12 },
-  label: { color: '#94a3b8', fontSize: 10, fontWeight: '900', letterSpacing: 1 },
-  code: { color: '#10b981', fontSize: 30, fontWeight: '900', letterSpacing: 4, marginTop: 4 },
-  hint: { color: '#71717a', fontSize: 11, marginTop: 2 },
+  card: { backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#10b98140', borderRadius: 20, padding: 18, marginBottom: 20 },
+  title: { color: '#1F2A24', fontSize: 16, fontWeight: '900', marginBottom: 12 },
+  label: { color: '#6B7468', fontSize: 10, fontWeight: '900', letterSpacing: 1 },
+  code: { color: '#2E7D5B', fontSize: 30, fontWeight: '900', letterSpacing: 4, marginTop: 4 },
+  hint: { color: '#6B7468', fontSize: 11, marginTop: 2 },
   statsRow: { flexDirection: 'row', gap: 10, marginTop: 14 },
-  stat: { flex: 1, backgroundColor: '#0a0a0a', borderRadius: 12, paddingVertical: 10, alignItems: 'center' },
-  statValue: { color: '#fff', fontSize: 20, fontWeight: '900' },
-  statLabel: { color: '#71717a', fontSize: 10, fontWeight: '700', marginTop: 2 },
-  reward: { color: '#a1a1aa', fontSize: 12, marginTop: 12, lineHeight: 18 },
-  shareBtn: { backgroundColor: '#10b981', borderRadius: 12, paddingVertical: 13, alignItems: 'center', marginTop: 14 },
+  stat: { flex: 1, backgroundColor: '#FAF7F2', borderRadius: 12, paddingVertical: 10, alignItems: 'center' },
+  statValue: { color: '#1F2A24', fontSize: 20, fontWeight: '900' },
+  statLabel: { color: '#6B7468', fontSize: 10, fontWeight: '700', marginTop: 2 },
+  reward: { color: '#6B7468', fontSize: 12, marginTop: 12, lineHeight: 18 },
+  shareBtn: { backgroundColor: '#2E7D5B', borderRadius: 12, paddingVertical: 13, alignItems: 'center', marginTop: 14 },
   shareText: { color: '#fff', fontSize: 14, fontWeight: '900' },
-  enterBox: { marginTop: 18, borderTopWidth: 1, borderTopColor: '#222', paddingTop: 14 },
+  enterBox: { marginTop: 18, borderTopWidth: 1, borderTopColor: '#E6E0D6', paddingTop: 14 },
   enterRow: { flexDirection: 'row', gap: 8, marginTop: 8 },
-  input: { flex: 1, backgroundColor: '#0a0a0a', borderWidth: 1, borderColor: '#222', borderRadius: 10, padding: 10, color: '#fff', letterSpacing: 2, fontWeight: '800' },
+  input: { flex: 1, backgroundColor: '#FAF7F2', borderWidth: 1, borderColor: '#E6E0D6', borderRadius: 10, padding: 10, color: '#1F2A24', letterSpacing: 2, fontWeight: '800' },
   applyBtn: { backgroundColor: '#8b5cf6', borderRadius: 10, paddingHorizontal: 16, justifyContent: 'center' },
   applyText: { color: '#fff', fontWeight: '900', fontSize: 13 },
 });
