@@ -4,7 +4,7 @@
     "slug": "vitatribe",
     "scheme": "vitatribe",
     "owner": "ernsmsr",
-    "version": "1.0.16",
+    "version": "1.0.17",
     "description": "Book real dietitians, follow diet plans, track workouts & streaks with friends.",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -29,7 +29,7 @@
         "backgroundColor": "#2E7D5B"
       },
       "package": "com.vitatribe.fitness.spor.diyet.diyetisyen",
-      "versionCode": 19,
+      "versionCode": 20,
       "googleServicesFile": "./android/app/google-services.json",
       "permissions": [
         "INTERNET",
