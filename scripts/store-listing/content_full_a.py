@@ -4,19 +4,21 @@
 
 FULL_A = {
 "en-US": dict(
- intro="DietitianFit brings real dietitians and your workouts into one app. Book certified dietitians for weight loss and healthy eating plans, then track every gym session, workout and streak with friends.",
- s=[("REAL DIETITIANS, NOT GENERIC PLANS", ["Browse rated dietitians and send a request in one tap", "Meal plans, appointments and 1:1 chat for weight loss and healthy eating", "Dietitians get their own dashboard to build plans and manage clients"]),
-    ("WORKOUT & GYM TRACKER", ["Log any workout in seconds: gym, abs, legs, biceps, running and more", "Find gyms nearby with member discounts and follow guided workout videos", "Weekly stats and charts show your progress"]),
-    ("STREAKS WITH FRIENDS", ["Keep your daily streak alive with smart reminders", "Add friends, send kudos and climb the leaderboard", "Join challenges and share your progress cards"]),
-    ("NUTRITION TOOLS", ["Calorie and meal log, water tracker and intermittent fasting timer", "Tips, articles and Q&A from dietitians", "Export your nutrition plan as a PDF"])],
- close="Download DietitianFit and start your fitness and nutrition journey with a real dietitian by your side. DietitianFit does not replace professional medical advice."),
+ intro="Looking for a dietitian online? DietitianFit connects you with real, rated dietitians who build a personal diet plan for your goal: weight loss, muscle gain or healthy eating. Chat with them, book appointments and follow your meal plan, all in one app, while a built-in workout and calorie tracker keeps you consistent.",
+ s=[("FIND A REAL DIETITIAN", ["Browse dietitians by rating, specialty and reviews, then send a request in one tap", "Get a personalized meal plan and diet list made for your goal, not a generic template", "Book appointments and message your dietitian 1:1, any time", "Rate and review your dietitian so others can choose with confidence"]),
+    ("WEIGHT LOSS & HEALTHY EATING TOOLS", ["Calorie counter and meal log with a daily overview", "Water tracker with reminders", "Intermittent fasting timer (16:8 and more)", "Export your nutrition plan as a PDF", "Tips, articles and Q&A from dietitians"]),
+    ("WORKOUT & GYM TRACKER", ["Log any workout in seconds: gym, abs, legs, biceps, running, home workouts", "Guided workout videos for every muscle group", "Find gyms near you with member discounts", "Weekly stats and charts to see your progress"]),
+    ("STAY MOTIVATED WITH STREAKS", ["Build a daily streak and keep it alive with smart reminders", "Add friends, send kudos and climb the leaderboard", "Join challenges and share your progress cards"]),
+    ("ARE YOU A DIETITIAN?", ["Free professional dashboard to manage clients and appointments", "Build and send meal plans, chat with clients, grow your practice"])],
+ close="Download DietitianFit and start your diet and fitness journey with a real dietitian by your side. DietitianFit does not replace professional medical advice."),
 "tr-TR": dict(
- intro="DietitianFit, gerçek diyetisyenleri ve antrenmanlarını tek uygulamada buluşturur. Kilo verme ve sağlıklı beslenme planları için diyetisyenlerle çalış; spor salonu, antrenman ve serilerini arkadaşlarınla takip et.",
- s=[("GERÇEK DİYETİSYENLER, HAZIR LİSTELER DEĞİL", ["Puanlı diyetisyenleri incele ve tek dokunuşla talep gönder", "Kilo verme ve sağlıklı beslenme için plan, randevu ve birebir mesajlaşma", "Diyetisyenler için danışan paneli: plan hazırla, randevuları yönet"]),
-    ("ANTRENMAN & SPOR SALONU TAKİBİ", ["Salon, karın, bacak, biceps, koşu gibi antrenmanları saniyeler içinde kaydet", "Yakınındaki spor salonlarını indirimlerle bul, rehberli antrenman videolarını izle", "Haftalık istatistik ve grafiklerle gelişimini gör"]),
-    ("ARKADAŞLARLA SERİ", ["Akıllı hatırlatmalarla günlük serini koru", "Arkadaş ekle, alkış gönder, liderlik tablosunda yüksel", "Görevlere katıl, ilerleme kartlarını paylaş"]),
-    ("BESLENME ARAÇLARI", ["Kalori ve öğün günlüğü, su takibi, aralıklı oruç zamanlayıcısı", "Diyetisyenlerden ipuçları, yazılar ve soru-cevap", "Beslenme planını PDF olarak dışa aktar"])],
- close="DietitianFit'i indir, yanında gerçek bir diyetisyenle spor ve beslenme yolculuğuna başla. DietitianFit tıbbi tavsiyenin yerini tutmaz."),
+ intro="Online diyetisyen mi arıyorsun? DietitianFit, hedefine göre kişiye özel diyet listesi hazırlayan gerçek ve puanlı diyetisyenlerle seni buluşturur: kilo verme, kas kazanma veya sağlıklı beslenme. Diyetisyenine yaz, randevu al, beslenme planını takip et. Dahili spor ve kalori takibiyle de düzenini kaybetme.",
+ s=[("GERÇEK DİYETİSYEN BUL", ["Diyetisyenleri puan, uzmanlık ve yorumlara göre incele, tek dokunuşla talep gönder", "Hazır şablon değil, hedefine özel kişisel diyet listesi ve beslenme planı al", "Randevu oluştur, diyetisyeninle birebir mesajlaş", "Diyetisyenini puanla ve yorumla, diğer kullanıcılara yol göster"]),
+    ("KİLO VERME & SAĞLIKLI BESLENME ARAÇLARI", ["Kalori sayacı ve öğün günlüğü, günlük özet", "Su takibi ve hatırlatmalar", "Aralıklı oruç (16:8 ve diğerleri) zamanlayıcısı", "Beslenme planını PDF olarak dışa aktar", "Diyetisyenlerden ipuçları, yazılar ve soru-cevap"]),
+    ("SPOR & ANTRENMAN TAKİBİ", ["Spor salonu, karın, bacak, biceps, koşu, evde antrenman: saniyeler içinde kaydet", "Her kas grubu için rehberli antrenman videoları", "Yakınındaki spor salonlarını üyelik indirimleriyle bul", "Haftalık istatistik ve grafiklerle gelişimini gör"]),
+    ("SERİLERLE MOTİVASYONUNU KORU", ["Günlük seri oluştur, akıllı hatırlatmalarla bozma", "Arkadaş ekle, alkış gönder, liderlik tablosunda yüksel", "Görevlere katıl, ilerleme kartlarını paylaş"]),
+    ("DİYETİSYEN MİSİN?", ["Danışanlarını ve randevularını yönetmek için ücretsiz profesyonel panel", "Diyet listesi hazırla ve gönder, danışanlarınla yaz, kliniğini büyüt"])],
+ close="DietitianFit'i indir, yanında gerçek bir diyetisyenle diyet ve spor yolculuğuna başla. DietitianFit tıbbi tavsiyenin yerini tutmaz."),
 "es-ES": dict(
  intro="DietitianFit une dietistas reales y tus entrenamientos en una sola app. Reserva dietistas titulados para planes de adelgazamiento y alimentación saludable y registra tus sesiones de gimnasio y rachas con amigos.",
  s=[("DIETISTAS REALES, NO PLANES GENÉRICOS", ["Explora dietistas valorados y envía una solicitud con un toque", "Planes de comidas, citas y chat 1:1 para adelgazar y comer sano", "Los dietistas tienen su propio panel para crear planes y gestionar clientes"]),
