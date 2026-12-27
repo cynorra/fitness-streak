@@ -1,4 +1,4 @@
-import { View, Text, TouchableOpacity, StyleSheet, Alert, ScrollView, Linking, Modal, TextInput } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, Alert, ScrollView, Linking, Modal, TextInput, Platform } from 'react-native';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../lib/auth';
 import { useState } from 'react';
@@ -344,13 +344,18 @@ export default function Profile() {
       </TouchableOpacity>
 
       <View style={styles.legalLinks}>
-        <TouchableOpacity onPress={() => Linking.openURL('https://vitatribe.com/privacy')}>
+        <TouchableOpacity onPress={() => Linking.openURL('https://cynorra.github.io/fitness-streak/')}>
           <Text style={styles.legalText}>{t('profile.privacy_policy')}</Text>
         </TouchableOpacity>
-        <Text style={styles.legalDot}>•</Text>
-        <TouchableOpacity onPress={() => Linking.openURL('https://vitatribe.com/terms')}>
-          <Text style={styles.legalText}>{t('profile.terms_of_use')}</Text>
-        </TouchableOpacity>
+        {/* No own terms page yet: iOS uses Apple's standard EULA. */}
+        {Platform.OS === 'ios' && (
+          <>
+            <Text style={styles.legalDot}>•</Text>
+            <TouchableOpacity onPress={() => Linking.openURL('https://www.apple.com/legal/internet-services/itunes/dev/stdeula/')}>
+              <Text style={styles.legalText}>{t('profile.terms_of_use')}</Text>
+            </TouchableOpacity>
+          </>
+        )}
       </View>
 
       <PrivacySettings />
