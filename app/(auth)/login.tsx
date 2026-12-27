@@ -11,6 +11,7 @@ import {
   ScrollView,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import * as AppleAuthentication from 'expo-apple-authentication';
 import * as Haptics from 'expo-haptics';
 import * as WebBrowser from 'expo-web-browser';
 import { Ionicons } from '@expo/vector-icons';
@@ -40,7 +41,8 @@ export default function Login() {
   // Returns true if handled natively (success or user cancel), false to fall back to the web flow.
   const nativeGoogleSignIn = async (): Promise<boolean> => {
     const webClientId = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID;
-    if (Platform.OS === 'web' || !webClientId) return false;
+    // iOS uses the web OAuth flow below (native iOS ID tokens need extra Supabase setup).
+    if (Platform.OS !== 'android' || !webClientId) return false;
     let GS: typeof import('@react-native-google-signin/google-signin');
     try {
       GS = require('@react-native-google-signin/google-signin');
@@ -122,6 +124,30 @@ export default function Login() {
     } catch (err: any) {
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
       Alert.alert(t('common.error'), friendlyError(err.message, t) || t('login.err_google_start'));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleAppleSignIn = async () => {
+    setLoading(true);
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    try {
+      const credential = await AppleAuthentication.signInAsync({
+        requestedScopes: [
+          AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
+          AppleAuthentication.AppleAuthenticationScope.EMAIL,
+        ],
+      });
+      if (!credential.identityToken) throw new Error(t('login.err_sign_in'));
+      const { error } = await supabase.auth.signInWithIdToken({ provider: 'apple', token: credential.identityToken });
+      if (error) throw error;
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      track.login('apple');
+    } catch (err: any) {
+      if (err?.code === 'ERR_REQUEST_CANCELED') return;
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+      Alert.alert(t('common.error'), friendlyError(err.message, t) || t('login.err_sign_in'));
     } finally {
       setLoading(false);
     }
@@ -237,6 +263,16 @@ export default function Login() {
               <Ionicons name="logo-google" size={20} color="#ea4335" />
               <Text style={styles.googleBtnText}>{t('login.google')}</Text>
             </TouchableOpacity>
+
+            {Platform.OS === 'ios' && (
+              <AppleAuthentication.AppleAuthenticationButton
+                buttonType={AppleAuthentication.AppleAuthenticationButtonType.CONTINUE}
+                buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
+                cornerRadius={12}
+                style={{ height: 50, marginTop: 10 }}
+                onPress={() => { if (!loading) handleAppleSignIn(); }}
+              />
+            )}
 
             {/* Divider */}
             <View style={styles.dividerRow}>

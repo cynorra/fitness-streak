@@ -16,11 +16,13 @@
     },
     "ios": {
       "supportsTablet": true,
+      "bundleIdentifier": "com.vitatribe.fitness",
+      "buildNumber": "1",
+      "googleServicesFile": "./GoogleService-Info.plist",
+      "usesAppleSignIn": true,
       "infoPlist": {
-        "UIBackgroundModes": [
-          "location",
-          "fetch"
-        ]
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleAllowMixedLocalizations": true
       }
     },
     "android": {
@@ -59,7 +61,9 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "DietitianFit uses your location while the app is open to measure your activities."
+          "locationWhenInUsePermission": "DietitianFit uses your location while the app is open to measure your activities.",
+          "locationAlwaysAndWhenInUsePermission": false,
+          "locationAlwaysPermission": false
         }
       ],
       "expo-localization",
@@ -67,13 +71,42 @@
         "react-native-google-mobile-ads",
         {
           "androidAppId": "ca-app-pub-4674211063760769~2310207755",
-          "iosAppId": "ca-app-pub-4674211063760769~2310207755"
+          "iosAppId": "ca-app-pub-4674211063760769~1554060018",
+          "skAdNetworkItems": [
+            "cstr6suwn9.skadnetwork"
+          ]
         }
       ],
       "@react-native-firebase/app",
       "expo-sharing",
       "expo-web-browser",
-      "@react-native-google-signin/google-signin"
+      [
+        "@react-native-google-signin/google-signin",
+        {
+          "iosUrlScheme": "com.googleusercontent.apps.497414685156-9srggpaj4ue69gd6f9rar348i6b3lh9g"
+        }
+      ],
+      "expo-apple-authentication",
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "useFrameworks": "static",
+            "forceStaticLinking": [
+              "RNFBApp",
+              "RNFBAnalytics"
+            ]
+          }
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "DietitianFit needs access to your photos so you can attach pictures in chats with your dietitian and friends.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

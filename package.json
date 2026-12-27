@@ -19,6 +19,8 @@
     "@supabase/supabase-js": "^2.39.0",
     "date-fns": "^4.1.0",
     "expo": "~55.0.31",
+    "expo-apple-authentication": "~55.0.17",
+    "expo-build-properties": "~55.0.18",
     "expo-constants": "~55.0.16",
     "expo-device": "~55.0.21",
     "expo-document-picker": "~55.0.17",

@@ -3,8 +3,13 @@ import { Platform } from 'react-native';
 
 export const ADMOB_CONFIG = {
   // Always the real AdMob units, in every build type.
-  BANNER_ID: (process.env.EXPO_PUBLIC_ADMOB_BANNER_ID || '').trim() || 'ca-app-pub-4674211063760769/3783071528',
-  INTERSTITIAL_ID: (process.env.EXPO_PUBLIC_ADMOB_INTERSTITIAL_ID || '').trim() || 'ca-app-pub-4674211063760769/1969570638',
+  // iOS has its own AdMob app; the env overrides are the Android units.
+  BANNER_ID: Platform.OS === 'ios'
+    ? 'ca-app-pub-4674211063760769/2206319217'
+    : (process.env.EXPO_PUBLIC_ADMOB_BANNER_ID || '').trim() || 'ca-app-pub-4674211063760769/3783071528',
+  INTERSTITIAL_ID: Platform.OS === 'ios'
+    ? 'ca-app-pub-4674211063760769/3044758165'
+    : (process.env.EXPO_PUBLIC_ADMOB_INTERSTITIAL_ID || '').trim() || 'ca-app-pub-4674211063760769/1969570638',
 };
 
 let adsInitialized = false;

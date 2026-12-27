@@ -39,7 +39,7 @@ export function logEvent(name: string, params?: Record<string, string | number |
 // conversion actions; sign_up and onboarding_completed are the install-quality conversions).
 export const track = {
   signUp: (method: 'email' | 'google') => logEvent('sign_up', { method }),
-  login: (method: 'email' | 'google') => logEvent('login', { method }),
+  login: (method: 'email' | 'google' | 'apple') => logEvent('login', { method }),
   onboardingCompleted: () => logEvent('onboarding_completed'),
   workoutLogged: (minutes: number) => logEvent('workout_logged', { duration_minutes: minutes }),
   appointmentBooked: () => logEvent('appointment_booked'),
