@@ -254,15 +254,17 @@ export default function Login() {
 
         <GlassCard style={styles.card}>
           <View style={styles.form}>
-            {/* Primary Google Sign-In Button */}
-            <TouchableOpacity
-              style={styles.googleBtn}
-              onPress={handleGoogleSignIn}
-              disabled={loading}
-            >
-              <Ionicons name="logo-google" size={20} color="#ea4335" />
-              <Text style={styles.googleBtnText}>{t('login.google')}</Text>
-            </TouchableOpacity>
+            {/* Google sign-in is Android/web only for now; iOS offers Apple and email. */}
+            {Platform.OS !== 'ios' && (
+              <TouchableOpacity
+                style={styles.googleBtn}
+                onPress={handleGoogleSignIn}
+                disabled={loading}
+              >
+                <Ionicons name="logo-google" size={20} color="#ea4335" />
+                <Text style={styles.googleBtnText}>{t('login.google')}</Text>
+              </TouchableOpacity>
+            )}
 
             {Platform.OS === 'ios' && (
               <AppleAuthentication.AppleAuthenticationButton
